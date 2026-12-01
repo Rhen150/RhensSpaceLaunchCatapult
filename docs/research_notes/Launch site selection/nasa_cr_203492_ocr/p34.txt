@@ -1,0 +1,43 @@
+There are a number of trades. There's a whole series of trades that | think we
+need to look at from the very basic, of what should be the exit velocity? Should it
+be subsonic, supersonic, hypersonic? How do you trade weight versus speed
+and payload? Should it be a manned or unmanned system? And then that has
+a lot of connotations not only with the cost, but with how you build it. If we would
+summarize, | think the basic schedule appears to be user driven, and that tends
+to result in a schedule, especially the prototype schedule that appears to be too
+optimistic. | said once before that in that one year, you've got to design it, so that
+you can fabricate it, so you can install it, and so you can test it, and the best any
+systems have done is around two years for flight vehicles and that did not have
+all the system integration issues here. We need to spend some more time
+defining the systems requirements for the various component levels. The basic,
+| believe that the basic concept of MagLifter is feasible. | don't have any problem
+with it being an unfeasible system, but | think we need to understand what the
+technology readiness is and how that relates to risk and how that develops into
+building an overall schedule. And so, therefore, | think we need to take another
+look at the plan, to sit down and lay out some other schedules. We looked at the
+cost and we had some discussion on the cost, but | don't think we have a
+consensus about the cost. | do think we have a consensus on the schedules,
+especially the prototype being requested. And that's all I've got. Any questions?
+Be happy to dance around the answer. Yes?
+
+DR. HUMBLE: Ron Humble. You said you didn't have a consensus on the cost.
+Did you have a consensus on the range of cost?
+
+MR. HANEY: The reason we didn't have a consensus on the cost is we looked
+at it and people voiced their opinion that maybe the cost was too low, but we
+really didn't discuss it, so we don't have a consensus, because | just don't think
+we discussed it enough. Would you agree, Pam, that it was just sort of, we
+looked at it, people made comments but we really didn't discuss it.
+
+MR. CASSETTI: | don't think there was anybody in our group that thought it
+could be done for the cost. | think we were skeptical.
+
+MR. HANEY: The cost was very aggressive. | think you can do a prototype
+system. You don't need $2 billion to do a prototype system. You may be able to
+do a prototype system, in fact, | would probably say you could do a prototype
+system for $150 million, but you've got to pick one of the right prototype systems.
+$150 million is a lot of dollars in anybody's book.
+
+MR. RODRIGUEZ: Gary Rodriguez. If we're going to use the tunnel in some
+form and we want to evaluate that, does it make sense then in the prototype
+stage to maybe stick it inside a pipe if we don't want to go dig a tunnel for that?

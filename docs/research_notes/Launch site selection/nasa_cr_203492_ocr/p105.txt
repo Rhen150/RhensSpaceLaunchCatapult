@@ -1,0 +1,43 @@
+DR. BLOW: Yes, sir?
+
+UNIDENTIFIED SPEAKER: Why do you have to have a rocket on during this
+acceleration other than make the idle conditions, make sure they're operating?
+
+MR. CHISHOLM: Well, the main thing we want is to get ignition just prior to
+release and verify that we've got ignition before we commit to a release from the
+cradle. If we don't get ignition, you know, we want to ride the cradle on down
+into abort mode without ever releasing. We don't need to go to full power | don't
+think, unless we get to studying it and we find out there's a potential failure mode
+in throttle. If there's a potential failure mode in throttle, then we have to
+reexamine it, but | think all we want is to verify ignition.
+
+UNIDENTIFIED SPEAKER: Two points. You know, if you're a solid, it's
+probably a very, very small percentage of the times it's not going to ignite.
+Secondly, if it does ignite, whether it's a solid or a liquid, there's a finite possibility
+it's going to explode after it goes into full power. The bottom line is, is that to
+constrain in any significant manner at all the design of the tube or the housing
+system or external seems to be premature at this point in time, and furthermore,
+you certainly will not want to waste the rocket fuel that we've got, you know,
+accelerant, that's essentially for -- we want that for the delta v beyond it. So an
+idle condition if it's a liquid system, fine. Make sure everything is running so
+we're ready to go, but other than that, | don't know you need it. And as far as
+riding the rail on down, now you've got to take all this mass, which is, you know,
+several times what the sled is, and accommodate that with design of the
+recovery system.
+
+UNIDENTIFIED SPEAKER: It's better than just throwing it out there across the
+wild blue yonder.
+
+UNIDENTIFIED SPEAKER: Because you've got population out there.
+UNIDENTIFIED SPEAKER: It's not going to go that far at 600 feet per second.
+
+MR. CHISHOLM: Another thing, | admit it's an important consideration, but it's
+very bad public relations when we send them off and you fail.
+
+UNIDENTIFIED SPEAKER: If it crashes.
+
+MR. CHISHOLM: Yes, unfortunately it's business. You can be sure it would be
+in the New York Times.
+
+MR. MUELLER: Don Mueller, Colorado Tech. There is another reason | think
+why you may not want to ignite the engine while it's on the guide rails. If you're

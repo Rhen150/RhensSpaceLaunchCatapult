@@ -1,0 +1,47 @@
+{
+  "kilimanjaro": {
+    "name": "Kilimanjaro (Kibo)",
+    "lat": -3.0758,
+    "lon": 37.3533
+  },
+  "mount_kenya": {
+    "name": "Mount Kenya",
+    "lat": -0.1521,
+    "lon": 37.3084
+  },
+  "rwenzori": {
+    "name": "Rwenzori (Margherita Peak)",
+    "lat": 0.3861,
+    "lon": 29.8717
+  },
+  "chimborazo": {
+    "name": "Chimborazo",
+    "lat": -1.4692,
+    "lon": -78.8175
+  },
+  "cayambe": {
+    "name": "Cayambe",
+    "lat": 0.0292,
+    "lon": -77.9863
+  },
+  "mauna_kea": {
+    "name": "Mauna Kea",
+    "lat": 19.8207,
+    "lon": -155.4681
+  },
+  "pico_de_orizaba": {
+    "name": "Pico de Orizaba",
+    "lat": 19.0303,
+    "lon": -97.2683
+  },
+  "puncak_jaya": {
+    "name": "Puncak Jaya",
+    "lat": -4.0789,
+    "lon": 137.1583
+  },
+  "kilimanjaro_ksa": {
+    "name": "Kilimanjaro (KSA game terrain)",
+    "lat": -3.0758,
+    "lon": 37.3533
+  }
+}

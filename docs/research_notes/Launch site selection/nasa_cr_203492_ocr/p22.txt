@@ -1,0 +1,38 @@
+depending on what the relative costs and investment required to get there is. To
+beat-up the vehicle weight to make the vehicle smaller requires, again, the
+application of more advanced technologies. If you have a specific payload
+requirement of 5,000 pounds and you want the vehicle to reduce itself in gross
+weight, there are advanced technologies investment required to make that
+happen, so at some point the investments balance between MagLifter
+infrastructure, the electromagnetic portion of the system on one side, and the
+vehicle design on the other side trade-off, and there is plausibly an optimum
+point, depending on the technology mix and so forth to do it, and | think that an
+objective of the first study that you do with your transfer of money in the
+MagLifter Research Consortium should be to isolate what that point is, or at least
+what ballpark it lies under, at least what state or continent or geographical
+region. Now, I'm not probably going to get to that today, but -- So here is a short
+list in no particular order of our conclusions.
+
+O.V. HAS PAYLOAD 1 - 4 % OF GLOW
+NEED TO UNDERSTAND VEHICLE DESIGN
+MAGLIFTER - MAGDRIVER
+ISOLATE DIFFERENCES
+TECHNOLOGY FOR INFRASTRUCTURE (SCALE)
+INFRASTRUCTURE/VEHICLE INTERACTIONS CRITICAL
+PROGRAMMATIC INTERACTIONS
+
+PICK THE RIGHT SIZE
+
+SUBSYSTEM RISK MUST BE EVALUATED / DEMONSTRATED
+
+The first is that the orbital vehicle has payload between 1 and 4 percent of its
+gross lift-off or light-off weight, if you like, and we need to understand the vehicle
+design issues better. For example, using advanced propulsion technology may
+allow you to use more conventional structural technologies permitting the
+structural design of the vehicle to be less expensive and it could be that applying
+the advanced propulsion technology is a net win, that it's actually less expensive
+to build a 4 percent GLOW vehicle than a 1 percent GLOW vehicle, assuming
+the rabbit does come out of the hat on the propulsion technology. There is a
+distinction in the electromagnetic side of the thing between MagLifter and
+MagDriver. The lifting part, the suspension part is a different problem
+technologically speaking from the acceleration part, and there are scale effects in

@@ -1,0 +1,87 @@
+Page 2
+
+4. Operation:
+
+a.
+b.
+
+Cc.
+
+Flight Mode:
+
+Unmanned
+Single stage operation after separation from catapult sled
+Teleoperation capability for initial stages of flight
+
+1. Single stage to orbit
+
+2. Flight vehicle returns to site on own power and either lands vertically or
+on runway as does a conventional airplane.
+
+3. No ferry for vehicle unless alternate landing site chosen
+
+MagLifter Configuration:
+
+1. The MagLifter catapult will comprise the following:
+
+a.
+c.
+d.
+
+Sled to carry launch vehicle on a track
+
+Track about three miles long in a tunnel
+
+Tunnel to be a cut into the mountain with a cover where possible and
+a tunnel bore where necessary
+
+. Initial span of tunnel slightly inclined or horizontal
+
+Final span of tunnel inclined equal to or greater than 45°
+
+e
+f.
+g. Continuation of track beyond the tunnel exit for sled deceleration: 1 to 2 miles
+h.
+i.
+j.
+k
+
+Magnetic levitation and momentum source for flight vehicle
+Tunnel muzzle or escape velocity of vehicle - 600 mph
+South polar and equatorial tunnel orientations: 150° to 180° azimuth
+
+. Tunnel enclosure with back-flow protection at escape end.
+
+2. Catapult/Vehicle forces will not exceed the following:
+
+a.
+
+b.
+
+Braking forces not to exceed 3.0 g's
+Curvature of tunnel and track to limit lateral load to 1.5 g's
+
+Ground Support System:
+
+1
+
+No
+
+Ww
+
+Nn
+
+a
+
+. Launch track as defined above
+
+. Initial processing facilities located on flat ground away from track
+
+. Final processing facilities located near entry of launch track
+
+. Refurbishment/Repair facilities on flat ground
+
+. Fuel storage on or in flat ground
+
+Emergency landing/abort "runway" directly down range of tunnel exit

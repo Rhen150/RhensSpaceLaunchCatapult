@@ -1,0 +1,45 @@
+Breakout Session #2 -- Development and Integration
+
+The Development and Integration panel identified five (5) major topic areas for
+discussion and assessment: 1) Market; 2) System Requirements; 3) Prototype
+System; 4) Tunnel; and 5) Flight Vehicle Development and System Integration.
+
+The Market will drive both the schedule and the risk. Potential customers will
+require both reliability and low relative cost. The current mini-business plan
+addresses one near term customer that drives the MagLifter program schedule
+and cost. Will this customer (Teledesic) devote sufficient business to MagLifter?
+Other market-related issues to be resolved include identifying other post-RLV
+target customers, payload capability with other launch systems, determining if
+there is a benefit in addressing non-launch user technologies. Also to be
+addressed is the issue of failure/back-up coupled with launch rate requirements
+-- is there a need for two launch systems?
+
+In the area of System Requirements the panel determined that these are still
+being defined and are the critical next steps in the MagLifter development
+process. Some major issues identified relative to the development of system
+requirements (and “flow-down” to element, subsystem, and component
+requirements) include design life (system and element), payload(s), evolutionary
+vs. revolutionary growth/upgrade, RMA (reliability/maintainability/availability), and
+failure issues and back-up approach.
+
+The major point of concern related to the Prototype System is the definition of
+the objectives for the prototype. Specifically, the panel defined the following
+topics for further study/definition: requirements for the prototype; technical
+demonstration vs. value-added operations system; acceptable projected costs,
+schedule, risks to be associated with the prototype; design issues such as
+identification of the driver or “forcing function” for a demonstration; and
+determination of the level of technical “scalability” to the final function.
+Additionally, the issues related to results need to be addressed. These include:
+whether to include a tunnel or use existing other facilities; location for the
+demonstration; overflight; component vs. total system demonstration(s);
+purpose of the demonstration related to ‘who & why’ for funding (the demo
+funding may differ from the operational system funding, i.e. as a technology
+proof-of-concept vs. early stage of operational system; and alternative uses of
+the prototype.
+
+The Tunnel issues centered around schedule, maintenance, location, and growth
+capability for the launch facility. These included questions related to whether a
+tunnel (i.e. a bored tunnel in a mountain) vs. a ‘notch’ (cut-and-covered, or
+uncovered along the side of a mountain) was the appropriate form for the launch
+facility; proximity of recovery/landing site for reusable launch vehicle; rocket vs.
+aerodynamic vehicle impacts; and transportation and logistics support.

@@ -1,0 +1,37 @@
+something on the order of three times ten to the minus fifth, and DOT has a
+figure tucked away that's ten to the minus sixth.
+
+UNIDENTIFIED SPEAKER: Under investigation, | might add.
+MR. CHISHOLM: Yes. So let me talk first to our -- look at the range layout
+
+problem, and what I'm stealing here are some very good slides that were
+provided to me by Jeff Samella, who is a member of our group.
+
+Ground Trace of Selected Flight Azimuths for Maglifter
+Colorado Launch Site
+
+oN a
+60° N GROUND RULES
+
+r + Planar ascent to 100 nmi circular orbit
+
++ Colorado launch site (37.6° N, 105.4° W)
+- Vehicle GLOW = 1,350,000 Ib
+
+- Liftoff altitude = 14,042 ft
+
+- Liftoff velocity = 600 mph (880 fu/sec)
+
++ Liftoff elevation angle = 75°
+
+20° No po fs Ai 4
+130°W =-120° W 110°W 100° W 90° W 80° W 70° W
+
+Longitude
+
+What you have here is going from zero to 180 degrees launching out of
+Colorado. These are impact point traces, and you'll notice that they end out
+here. Given the launch, that's the point at which if the vehicle achieves orbit,
+there's no more chance of an impact down here. Now, the catch to it is these
+impact point traces do not bear a direct relationship to the ground track of the
+vehicle. Let me show you.

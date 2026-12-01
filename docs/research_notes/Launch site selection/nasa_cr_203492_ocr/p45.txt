@@ -1,0 +1,47 @@
+ASSUMPTIONS/GROUND RULES
+
+MARK II VEHICLE (MODIFIED PAYLOAD)
+CASE I
+
+BUILT ON BEDROCK
+
+SMES FEASIBLE AND FURNISHED BY OTHERS
+A MARKET TO SUPPORT FSD
+
+5,000 LBS LEO
+
+45 50 DEGREES INCLINATION (BALLISTIC)
+REUSABLE VEHICLES
+
+10 METER TUNNEL (3 METER VEHICLE)
+
+DOWN RANGE TRACKING etc. BY OTHERS
+
+This is the case. Case | is 45 to 50 degree inclination, the ballistic one,
+reusable vehicles, and a ten-meter tunnel is one of the things we talked about.
+The vehicle itself only needs a three-meter diameter tunnel, but because of the
+power systems and the maintenance around it, we got four engineers together
+and said, "Tell me your thoughts here." Downrange tracking, et cetera by others,
+we will have on-range tracking and telemetry support, but obviously siting is
+always a question. Depending on where you put this down-range tracking, may
+or may not be an issue. May be able to just utilize the Western Test Range or
+Eastern Test Range.
+
+ASSUMPTIONS/GROUND RULES
+
+MARK II VEHICLE (MODIFIED PAYLOAD)
+CASE Il
+
++ 37 METER TUNNEL (30 METER VEHICLE)
+(CUT & COVER)
+
+° 20 DEGREE INCLINATION/AERODYNAMIC
+
+¢ LANDING SITE ADJACENT (< 20 MILES)
+
+Case Il is slightly different. It's a larger vehicle. It’s a larger tunnel. How do we
+get that number? 30 meters to take care of the wing span of the vehicle, and
+then seven meters is the same seven meters we used before on the allowance
+of around the vehicle for the tunnel. 20 degree inclination. This particular
+vehicle is aerodynamic. We believe the landing site needs to be adjacent within
+20 miles, and we put that in the cost.

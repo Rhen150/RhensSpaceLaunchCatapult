@@ -1,0 +1,41 @@
+launch systems, or how do we demonstrate to the user that we are a low-cost,
+reliable, risk-free or an appropriate risk-taking system? The other idea that we
+came up with is maybe we need another user, who is a nonlaunch user. Maybe
+the technology that's coming out of this, especially when we get the financing,
+would be supported by other users of the MagLift technology. And when we
+looked at that, we came to the sort of conclusion, | guess you would say, that
+asks are we being, by addressing a very near term market, are we creating a risk
+in the system that would cause that near term customer not to want our system?
+And so that was a predicament that we were in. So one of the alternatives would
+be maybe we would look at a further downstream user to do that. The other
+thing is because we're going to be in most people's eyes, a near term or a high-
+risk system, we can't impose any payload requirements that are going to be
+unique to our system, because if they want to have a backup system, they don't
+want to design a payload that only works on this system, but works on a number
+of systems, so we're going to have to in doing this, make our system compatible
+with other launch systems relative to payload interfaces. We looked at the
+schedule in the first six months and due to the feasibility or hopefully out of the
+feasibility would come some of the requirements, and some of the approaches
+and maybe some of the trade studies.
+
+PROTOTYPE SYSTEM
+REQUIREMENTS FOR PROTOTYPE
+
+TECH DEMO vs VALUE-ADDED OPS SYSTEM
+
+COST, SCHEDULE, RISK
+
+“SCALABILITY”
+DEMO “FORCING FUNCTIONS”
+
+- WHAT IS THE DRIVER?
+
+What we looked at next was the prototype system, which in the business plan is
+about a year long, and if we look at that, the first questions that we came up with
+are, what are the requirements for the prototype system? Normally your
+prototype system is to help you over some of the risk reductions and allow you
+some understanding before you go to the full system, but as far as what those
+requirements are for the prototype, we didn't have all the answers and we don't
+think those have been really resolved yet, and what it really got into is whether
+the purpose of the prototype system to demonstrate technology. In other words,
+what are the critical technologies in a MagLifter? Is it demonstrating magnetic

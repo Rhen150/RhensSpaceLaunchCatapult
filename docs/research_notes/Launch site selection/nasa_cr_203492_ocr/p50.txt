@@ -1,0 +1,44 @@
+MR. CHRISTIE: One thing we looked at was the cost of some recent launch
+complexes that have been built, and if you pare back the MST and the launch
+complex itself, and look at all the support infrastructure around it, we kind of
+looked at it that way. That the bulk of that cost was construction of the MST and
+all the launch complex cost. We're talking about just the support facilities around
+it, and quite frankly, that is a SWAG. That is an absolute SWAG, but you're right.
+
+MR. SULLIVAN: Again, you've got to be careful, if you SWAG low, then you're
+going to go over the wrong number.
+
+MR. CHRISTIE: Well, we've increased John's number about 40 percent. Go
+ahead.
+
+MR. HENNESSEY: Mike Hennessey, Intermagnetics. Did you say that the
+SMES was not included in the price?
+
+MR. CHRISTIE: Right. We had a tough time costing that. We were hoping
+maybe that Jim Lowe or someone else could help us on the cost side of the
+SMES. We've got some costs in here for foundations and site preparation, but
+SMES itself, we believe is a big number, and no one in the room felt comfortable
+throwing out a number.
+
+MR. WOODRING: Marv Woodring, General Atomics. You might want to take a
+look at the alternative, and other than just SMES, part of the problem on this
+thing, | think, is going to be power of distribution if you have one single SMES
+unit you're doing. The real problem getting very far away from that, you might
+want to look at a distributed array of motor generated or something like that,
+would keep you clean and they're reliable and if used, least expensive.
+
+MR. CHRISTIE: Thank you.
+
+DR. BEER: | have a question, Neil Beer, on tunneling cost. Is that high, $400
+million, because this is a 37-meter tunnel? This is only three miles long and
+Swiss metro is --
+
+UNIDENTIFIED SPEAKER: It's a ten-meter tunnel.
+
+MR. CHRISTIE: Yes, we used costs from a couple of different companies on our
+task force. They ran some numbers. They ran a lot of recent projects on a dollar
+per mile basis based on cubic meters removed, and then we also backed it up.
+We also did a sanity check for people that live in Colorado. The last 15 years
+they have been talking about building a tunnel under Berthoud Pass to get to
+Winter Park, and if you track that over the years, the last number that they have
+been talking about is $350 to $400 million, about twice that long, that they, again,

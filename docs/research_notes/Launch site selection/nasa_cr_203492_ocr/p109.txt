@@ -1,0 +1,40 @@
+the Delta Clipper operation concept. So there's a precedent for doing it the other
+way also, fly off and there could be other more simple mechanisms for possibly,
+not necessarily a hold down, but allow you to do the abort in that case.
+
+DR. BLOW: My watch says we've got somewhere around five minutes to be
+right about on time. Are there any questions before we hear from the General?
+
+UNIDENTIFIED SPEAKER: Something about the abort. If you're aborting the
+full contents, the aerodynamics are the same, but your ability to maneuver the
+vehicle is a lot different and your performance, so that would envision that you
+would have to have a quick way of getting rid of these sometimes nasty
+propellants, sometimes very nasty in terms of explosives. If they come in contact
+with some other subsystem that's burning something back there, it gives you
+your hydraulic power and so forth, and so | think it's a better idea, but the
+question is, what can you do or consider it?
+
+UNIDENTIFIED SPEAKER: On the abort rail, | haven't seen quite what that
+looks like yet and | don't picture it in my mind very well, but we are going up this
+hill at 45 degrees or something like that at 600 miles an hour or close to it, we
+decide to abort, where's the rail for that abort?
+
+DR. BLOW: Well, I've seen it. It's called a decelerator guide rail. That's the
+overt negative G and then down, and it's sort of ends there.
+
+UNIDENTIFIED SPEAKER: Another mile or two?
+
+DR. BLOW: Yes.
+
+UNIDENTIFIED SPEAKER: It would be about the same?
+UNIDENTIFIED SPEAKER: It's like turning off a roller coaster.
+MR. CASSETTI: What's the lateral acceleration at the rollover?
+
+UNIDENTIFIED SPEAKER: And for the passengers that are going up to the
+hotel in space?
+
+DR. BLOW: Gentlemen, that's a tough issue, isn't it, that decelerator thing?
+That's going to linger for a while, | think, and the conceptual diagram that you
+see, it's easy to sort of tail off there, but --
+
+MR. HOWELL: The conceptual diagram part, at 90 degrees we do not. So --

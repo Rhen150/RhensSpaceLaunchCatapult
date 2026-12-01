@@ -1,0 +1,23 @@
+MR. de ROCHEMONT: But it may be less expensive to keep them on the
+ground --
+
+MR. CASSETTI: Obviously, they can't stand the outage. They can't even stand
+a day delayed launch or a few days. They still | think --
+
+DR. BEER: We put something in there for replenishment, I'm not sure what that
+number was, maybe we should look at that.
+
+MS. BURKE: We also looked at not only using Teledesic. What we need to
+consider is a vehicle that has more than one user, so that -- and prototyping
+them would get us into being able to say we've got a series of users, by doing a
+good job of maintaining requirement by definition, that's incorporating more than
+just a single user driving the whole technology. That reduces the risk.
+
+MR. HANEY: I'm getting the time hook.
+DR. BLOW: Yes. Could we hold the questions?
+
+MR. HANEY: |'m going to make one closing comment. | think what we just need
+to do, Neil, is go back, look at the schedules, and answer some fundamental
+questions, you know, what are we trying to get out of the prototype, who is the
+customer, and how much risk should we impose on the customer, and then see
+how the schedule comes out, or how much is he willing to take?

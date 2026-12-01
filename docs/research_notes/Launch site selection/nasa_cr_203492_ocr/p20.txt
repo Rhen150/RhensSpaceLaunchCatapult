@@ -1,0 +1,41 @@
+accelerate the vehicle. There certainly is a lot more civil engineering involved,
+and I'm sure the civil engineering related group, the construction people will want
+to address that. We didn't have any person working on that in the people in our
+group, so we kind of punted that to you all. But there's some upsides to it, too,
+that's our happy faces here. One, is that the scale of this vehicle at about a half
+a million pounds GLOW is the approximate scale of the X-33 that is currently
+under development. All the contractors seem to be within that ballpark for the X-
+33 vehicles, and it gives us potentially an opportunity to leverage some of that
+investment. We talked a little bit about the technology challenges, and just
+taking the X-33 stock, slapping it on the sled, filling it up with liquid hydrogen and
+liquid oxygen and firing the thing in space, and for a lot of technical reasons, that
+probably won't work, but the idea is that of that scale, the material, the
+technologies and so forth developed for that purpose may have a lot of
+transferability, and the point is, that there are significant investments being made
+right now in the NASA program for reusable launch vehicles are germane to the
+vehicle side of the MagLifter flight system. Is there a question hanging out
+there?
+
+MR. HENNESSEY: Yes, Mike Hennessey. You already mentioned delta v. |
+guess what I'm concerned about is they're starting from ground zero. They're
+starting from flat on the ground with the X-33. Why does your vehicle weigh the
+same amount theirs does?
+
+CAPT. CLAPP: Because our vehicle --
+
+MR. HENNESSEY: Because they've got propellant and they've got a lot of
+vehicle weight associated with just getting to 600 miles an hour at 20,000 feet.
+
+CAPT. CLAPP: The answer is that the X-33 vehicles are these research
+vehicles, which have no payload and no mission other than to accumulate
+knowledge, have no payload to orbit, and what MagLifter gets you is the ability to
+take a payloadless vehicle that maybe doesn't quite achieve orbit, and actually
+make a vehicle of that scale a payload-delivering machine. In other words, the
+payload leverage is infinite.
+
+MR. HENNESSEY: | was mistaken. | thought the X-33 did have initial payload
+for orbit requirements.
+
+CAPT. CLAPP: No, no, not at all. In fact, that's specifically restricted from the X-
+33, because it tends to operationalize what should be a research system. It's not
+X-ness, if you want to use a hideous term to describe a hideous reality.

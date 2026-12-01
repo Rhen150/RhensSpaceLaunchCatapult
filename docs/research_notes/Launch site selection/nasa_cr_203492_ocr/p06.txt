@@ -1,0 +1,45 @@
+Page 4
+Task 1.1 - Initial Site Selection Criteria
+
+Based on the foregoing specifications of required facilities for MagLifter, site criteria are presented
+in the following sections. Criteria are developed for several physical site attributes: geology, ge-
+ography, topography, climate and weather, transporatation, power, and proximity to support
+services.
+
+Geology of the Mountain Launch Site:
+
+Geological stability for the track and support facilities is the critical criterion for the MagLifter site.
+To insure stability, the site should have the following positive and negative attributes.
+
+1. The country rock (subsoil rock or bedrock) should be "crystalline:" igneous or metamor-
+phic, preferably granite or granodiorite or their metamorphic equivalents, for maximum compe-
+tency. If sedimentary, thick limestone, dolomite or competent sandstone might be suitable.
+
+2. The formations on which the track is built must be massive and uniform in composition,
+mineralogy, texture, mechanical strength and weatherability to sustain static and dynamic loads:
+weight, vibration and seismic activity.
+
+3. If the country rock is sedimentary, the foundation bed should have thickness of at least
+100 feet below the track of uniformly competent and mechanically strong rock.
+
+4. There should be minimal crossing of lithologic boundaries along the length of the track.
+
+5. There must be no shales, mudstones or similar incompetent beds immediately below the
+track site to jeopardize track stability. If bedrock is sedimentary, there must be no significant
+amounts of clay minerals, particularly smectites and/or illite-smectites or other clays in the bedrock
+to cause instability. Acceptable depths below the track for shales will depend on strength and water
+saturation properties of the shales or other materials.
+
+6. There must be minimal fractures and faults in the bedrock. Fractures and faults represent
+rock weakness and become conduits for weathering. Weathering produces clays or dissolution,
+leading to incompetency. Fractures, which are nearly always present, should have their main
+direction parallel to the track if possible.
+
+7. The bedrock at the rail site should have minimal weathering at depth and show no evidence
+of current hydrothermal activity. Weathered and hydrothermally altered material has low mechani-
+cal strength and competency. Acceptable weathering depth depends on location and distance from
+the track.
+
+8. The bedrock must be stable. There should be no seismic activity (earthquakes) in the area
+greater than "4" on the Richter scale. There should be no volcanic activity in close proximity, nor
+significant explosive, ash-producing, volcanic activity in the direction of the prevailing wind.

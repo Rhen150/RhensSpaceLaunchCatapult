@@ -1,0 +1,19 @@
+This report summarizes the results and initial conclusions of
+the MagLifter Implementation Strategies Meeting. It provides
+no tasking for the follow-on Implementation Planning Meeting
+scheduled for 20-22 March 1996.
+
+Enclosures:
+
+1) Transcripts and Viewgraphs
+¢ Session 1 - Critical Technologies & Research Issues
+¢« Session 2 - Development & Integration
+* Session 3 - Construction & Engineering
+¢ Session 4 - Operations
+* Session 5 - Implementation Plan
+Q&A Panel Session
+
+2) Presentation by Dr. Neville Marzwell
+3) Meeting Summary & Conclusions
+
+4) List of Participants

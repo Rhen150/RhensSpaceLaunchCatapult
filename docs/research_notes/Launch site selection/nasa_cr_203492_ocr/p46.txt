@@ -1,0 +1,39 @@
+CASES 1& Il
+
+TECHNICAL FEASIBILITY
+
+10 METER TUNNEL
+- FEASIBLE FOR BORING
+- ASSUME GEOLOGY IS ACCEPTABLE
+-- IGNEOUS/METAMORPHIC
+
+HIGH MAINTENANCE ISSUES:
+- DEWATERING SYSTEM
+- WALLS MAINTAINED ‘I SOLUTIONS AVAILABLE
+- CORROSION/WEATHERING
+
+SITING: IDENTIFY AREA LESS EARTHQUAKE PRONE
+
+LINING MATERIAL TO SATISFY:
+- OVERPRESSURE
+- ACOUSTICS
+- HEAT
+
+So this is the basis for everything we addressed on the engineering construction
+side. It's not rocket science as John said. We can build this, but there are some
+issues that need to be evaluated. We need to take a good engineering approach
+to it, and then go do it. Ten-meter tunnel for the first case is feasible for boring.
+We made the assumptions the geology is acceptable, igneous or metamorphic
+rock is preferable, according to our geologist, in order to get to the bedrock type
+of material that we want. High maintenance is something that does need to be
+looked at, as John indicated, but that the O&M costs cannot be ignored. We've
+got to look at total life cycle costs. From a construction standpoint, the best way
+to drive this cost down is to look at some dewatering systems, maintaining the
+walls looking at the weather and corrosion issues and designing walls for that.
+We do have a cost allowance in here for wall containment. We do have
+solutions available. We're not suggesting that these are issues as much as
+probably should have put considerations. Siting, we identify an area which is not
+earthquake prone. Obviously, the higher the probability of earthquake, the
+higher the cost, so that's a siting issue. Lining material needs to satisfy
+overpressure, acoustics and heating, and we thought Coors would love to look at
+that.

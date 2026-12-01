@@ -1,0 +1,45 @@
+MR. HANEY: Well, it gets back to scalability. How big is your prototype and do
+you need to -- you know, the other approach to prototype testing is, do you have
+to do the whole system or can you break it up into component tests and still
+demonstrate that? So you might be able to do the tunnel in a smaller subscale,
+and some of the other components would be larger scale. Is that it? Oh, | knew
+you had one.
+
+DR. BEER: Neil Beer. Now, Joe, the prototype development test was 12
+months, and that's fairly short, but | didn't have in mind any kind of a full-up, full-
+scale release, launch, separation. | really had in mind what you had on that
+chart, which is a technology prototype kind of demo.
+
+MR. HANEY: Okay. But even with that, let's look at that. Let's say, what are we
+going to demonstrate? Definitely going to have to demonstrate magnetic
+levitation along with propulsion. Probably one of the critical elements is once
+you've got this thing zipping down a track, you've got to separate it. And so then
+it gets into scale, and how complex do you want to be, and how fast do you want
+to go with your prototype and that dictates how long your track should be. One
+of the things that we talked about maybe as a prototype approach, would be to
+take the Holloman track. It's got three legs. You take the high speed leg, which
+doesn't get used as much, and you put a guideway over that, because now your
+foundation is, you don't have to worry about developing a foundation, it's already
+there, it's already straight, and then all you have to do is build the carrier vehicle
+to go over that. You could maybe separate the, just as Holloman is doing,
+separate the magnetic propulsion from the levitation, and do it in certain steps or
+stages, but | think we really need to sit down and say, "What do we want to get
+out of the prototype system? What's the purpose of the prototype?” You know,
+if the purpose of the prototype is to go to a funding source and say, "Hey, we
+want you to contribute several hundred million dollars and you should give us
+that and have confidence that we can build this system because we've done this
+prototype,” then that sort of puts us in the situation of saying, "If | was going to
+give you some money, what would | want that prototype to do?" And | think
+we've got to go through that thought process, and understand that and say, "Can
+that be done in a year?" For the prototype myself personally, | don't think that
+the dollar amount is in question for me. You want to give me a $150 million, I'll
+go prototype something.
+
+DR. BEER: | really don't see any need to have anything but a dummy load. It
+really is the magnetic levitation and propulsion and that can carry the kind of
+gross weights that Mitch Clapp was talking about. | mean, | think that is the
+prototype demo. | see nothing risky, you know, about the release from the
+MagLifter carrier vehicle of the booster vehicle and the light-off and so on. |
+mean, | hadn't even thought about the booster vehicle being available that soon.
+| guess we could define a candidate to put on the prototype demo, but | don't see
+why that would be of interest.

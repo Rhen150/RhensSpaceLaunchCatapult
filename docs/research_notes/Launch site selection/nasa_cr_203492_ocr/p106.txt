@@ -1,0 +1,44 @@
+using MagLev, the clearances are not that large, and if the thrust axis is not
+aligned perfectly with the rails, you're going to generate side forces that may
+cause you to kiss the rails inadvertently, and, you know, you're going to have the
+same problem if you have an aerodynamic lifting vehicle also ride those rails,
+you're going to have the problem of containing the clearance on the Mag Lift
+system with unpredictable side forces.
+
+DR. BLOW: Well, when you say small, you're talking about the lateral
+clearances?
+
+MR. MUELLER: Well, I'm talking about the whole reason you're going to
+MagLev is to avoid bumping the rails, otherwise you go steel on steel, right? So
+what I'm saying, if you light an engine and its thrust access is not perfectly
+aligned with the rails, you're going to generate side forces that you don't want
+and may not be able to handle.
+
+MR. CASSETTI: The other aspect that you have is if you have a liquid fueled
+vehicle that's being accelerated down this track and it exits out the mountain,
+what is the first thing that is going to happen to it? It's going to decelerate pretty
+quickly because of drag. All the propellants are going to go rushing out away
+from the engine, so you've got to have a pretty complex way of keeping fluid flow
+to the engines and keep from adjusting vapor. That's a tough problem. So
+you've got to somehow moderate the acceleration provided by the rocket part to
+overcome the drag as soon as you hit the atmosphere or as soon as -- | should
+say, not as soon as you hit the atmosphere, you're going to be in it most of the
+time, but as soon as you stop accelerating with the magnetic carriage. With the
+carriage, as soon as you get off of that carriage, you're going to be sliding
+propellants from the front of the vehicle. Now, it's just the laws of physics, so
+you've got to have an extra complication on there unless you've got a way of
+positively accelerating off of that carriage with the rocket. More than the drag is
+accelerant.
+
+UNIDENTIFIED SPEAKER: It sounds to me like you're making an argument for
+solid propellant.
+
+MR. CASSETTI: There's another argument with solids, though, they tend to be
+dirty and people don't want them in their state or their tunnels.
+
+UNIDENTIFIED SPEAKER: Some of them don't want them in our space ships.
+
+MR. CASSETTI: So it's not an easy solution. In fact, in the early days of ICBMs,
+they destroyed a lot of ICBMs before they realized they had propellant slamming
+to the front of the tanks when they shut the engines off. So, you know, for safety
+and so forth.

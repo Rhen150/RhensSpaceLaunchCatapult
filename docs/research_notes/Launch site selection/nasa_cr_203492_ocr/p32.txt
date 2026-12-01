@@ -1,0 +1,39 @@
+system, or maybe we can get an additional funding source to fund this prototype
+demo, because it may have added values to a whole wide-range of magnetic
+levitations as opposed to just the orbital system.
+
+WHAT TO DEMO?
+
+TUNNEL vs NOT
+
+DESIGN, SCHEDULE, COST
+
+COMPONENT vs SYSTEM
+
+USES OF PROTOTYPE
+
+SUCCESS CRITERIA
+
+One of the other issues, or some of the things that came up is, what do you need
+to demo? If you're going to have a tunnel, do you need to demonstrate that in
+the prototype system? Obviously, you don't need to demonstrate that you could
+build a tunnel, but do you need to demonstrate that this vehicle goes through the
+tunnel with all the aerodynamic forces and so forth, and that really gets into the
+schedule, the cost issues. We personally were against a tunnel through a
+mountain, and I'll cover that in a little bit. When you do a demo or prototype, you
+want to declare success, and so part of that would be setting that prototype up
+so that it was successful. It wasn't something that you didn't have a chance in
+achieving and that got back to scheduling cost. We looked at a number of --
+trying to understand, we did not resolve any issues, raised issues.
+
+SYSTEM REQUIREMENTS
+DESIGN LIFE
+PAYLOAD
+EVOLUTIONARY vs REVOLUTIONARY
+
+RMA
+
+FAILURE ISSUES: BACKUP APPROACH
+
+And relative to systems requirements, one of the issues in developing and
+designing something is what's the life? How long should this survive? Should

@@ -1,0 +1,41 @@
+DR. BLOW: Kindly identify yourself, please.
+
+DR. SIEBENHAAR: Adam Siebenhaar. The reason it stays in orbit is horizontal,
+is parallel to the surface. Any component you have from the main direction is a
+total waste.
+
+MR. TURMAN: Just to get out of the atmosphere, you want to go as straight up
+as you can, going out of the atmosphere.
+
+DR. SIEBENHAAR: Well, you gain a little bit on your velocities.
+MR. TURMAN: Right.
+DR. SIEBENHAAR: And come up somewhere else.
+
+MR. SULLIVAN: Ron Sullivan, Lockheed Martin. There is a trade to be made
+and this point is well taken. If you could get up to geo, if you had enough
+acceleration and delta v to get the potential altitude to geo, you wouldn't have
+much problem getting an orbital synchronization with a small delta v. The
+problem is that potential energy is equivalent to kinetic energy which is hard to
+come by, that's why this isn't working. Bottom line is, | think his question is well
+put. | think the vertical integration versus 45 degrees or 35 degrees is not that
+big of a deal if you were in a situation where you just come in on a horizontal
+position and you install the satellite or whatever it is you were trying to put in
+orbit, and | think technically the MagLift part is just one more extra detail that you
+have to overcome, so that should not be a big deal. The problem is bringing it
+up vertical. The whole advantage is to give you longer length or vertical velocity,
+so Adam's right, but you do get the trade and you do get part of that energy back
+as you start accelerating. Zero losses, X losses in a horizontal operation.
+
+UNIDENTIFIED SPEAKER: And you have more customers with a better
+azimuth, flexibility.
+
+DR. BLOW: Mike, did you have a question?
+
+MR. HENNESSEY: Mike Hennessey, Intermagnetics. It's actually easier to do
+vertical from the MagLift standpoint, because your lateral forces are small, and
+you don't have the levitation problem.
+
+DR. BLOW: Maybe separation would be easier.
+
+UNIDENTIFIED SPEAKER: There's the power that's involved in here, too.
+You've got more Gs for propulsion and velocity. I'm assuming that just means

@@ -1,0 +1,38 @@
+BREAKOUT SESSION SUMMARIES
+Breakout Session #1 -- Critical Technologies and Research Issues
+
+The Critical Technologies and Research Issues panel based their assessment
+on a series of constraints and assumptions including using a pure rocket vehicle,
+as opposed to an aerodynamic vehicle; employing X-33 technology (leveraging
+X-33 investment and programmatic heritage); an upgrade path to larger vehicles;
+an assumed 5,000 Ib. payload to polar orbit resulting in a ‘big scale’ (700,000 |b.)
+total system; and a significant and challenging infrastructure development. It
+was noted that a winged SSTO vehicle (example offered by Aerojet) could
+significantly increase the payload mass fraction, or conversely, significantly
+decrease the gross liftoff weight (GLOW) requirement.
+
+Based on the pure rocket vehicle constraints and assumptions, the panel
+determined that the MagLifter concept vehicle was viable. The following
+conclusions and technology issues were identified:
+
+The orbital vehicle will have a payload of 1-4% GLOW
+-- There is a need to better understand vehicle issues and propulsion
+technologies.
+
+e MagLifter and MagDriver are different tasks and technologies
+-- “Lift” is insensitive to scale
+-- “Driver” is sensitive to scale
+-- It is imperative to isolate and understand these differences and the
+resultant implications
+
+e The technologies for the infrastructure may be a function of scale
+-- Infrastructure and vehicle interactions are critical to understanding
+and implementing the MagLifter concept
+
+¢ Programmatic interactions must be understood and managed
+
+¢ It is critical to “pick the right size” based on both market and infrastructure
+considerations
+
+e Subsystem risks must be evaluated and application technologies
+demonstrated

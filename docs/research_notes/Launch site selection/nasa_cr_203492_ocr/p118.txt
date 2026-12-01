@@ -1,0 +1,44 @@
+(Both Cases | & Il assumed SMES feasibility and externally supplied, downrange
+tracking compatible with existing facilities, a viable market to support FSD, and a
+5,000 Ib. payload-to-LEO capability.)
+
+Support and personnel facilities and investment scenarios/considerations were
+not considered in this initial assessment.
+
+Technical feasibility for each case was assessed, and the conclusions were: a
+10 meter tunnel was feasible assuming acceptable geology
+(igneous/metamorphic rock); the ‘cut-and-cover’ option, while not insensitive to
+geology, was less sensitive than the bored tunnel option to specific geologic
+conditions.
+
+e High maintenance issues were identified such as dewatering, wall
+maintenance, and corrosion/weathering issues however, solutions to these
+issues were available.
+
+e Siting for the facility was identified as a potential major issue, specifically,
+finding an area less earthquake prone would be desirable for construction
+and maintenance. Finally, lining material that satisfies overpressure,
+acoustic, and heat considerations was identified as a topic for investigation.
+
+Economic feasibility analysis favored Case II, predominantly due to the life cycle
+cost implications of the bored vs. ‘cut-and-cover’ tunnel architectures. However,
+both cases exceeded the projected costs in the initial mini-business plan.
+
+The programmatic feasibility assessment addressed activities ranging from
+performing a comprehensive feasibility study through full scale development,
+including a contingency margin. The panel determined that a target time span
+(incorporating as much parallel effort as possible) would be 5.5 years from
+NTP/ATP to ILC.
+
+The Engineering and Construction panel identified three major areas of open
+issues that need resolution to allow progress toward site/facility design. These
+were: power requirements and source; definition and validation of the market;
+and a better definition of the type and use of facilities (for example, a dual-use,
+government-civilian capability). The panel concluded that a feasibility study and
+market analysis should be performed as soon as possible to validate initial
+MagLifter concepts and options.
+
+Breakout Session #4 -- Operations
+
+The Operations panel concentrated on the critical issue for an inland launch --
+overflight/range safety. The panel employed a series of Instantaneous Impact

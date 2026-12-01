@@ -1,0 +1,45 @@
+that. The lift thing is relatively insensitive to scale and the drive thing begins to
+matter in terms of the investment requirement.
+
+MR. CASSETTI: Isn't it more correct that it should be MagLev as opposed to
+Mag Lift?
+
+CAPT. CLAPP: Well, you know, lift is against the gravity factor. Drive is the
+other direction. Again, you know, this is scroll, a piece of butcher paper, prefer
+whatever terminology you like, but, the point is that the suspension and the
+acceleration are different tasks. You use many of the same technologies to
+achieve them both. Obviously, we have application of high temperature, or
+excuse me, of high current, high magnetic fields, things like that are involved in
+both cases. The technology for infrastructure may be a function of scale. It's
+clear that you can do things with a magnetic launcher that you can't do with a
+magnetic railway, because of the transient nature of its operation, you can let
+yourself on the hook for some of the durability issues, some of the power storage
+issues. You don't have to run cars at 20 second headway, you can, you know,
+cryogenically cool aluminum composite, for example, to achieve temporary
+pseudo-superconductivity. It's not technically superconductivity, but it gets you
+the same kind of magnetic effects over a short span of time possibly sufficient to
+perform the mission. So there are infrastructure and vehicle interactions that are
+critical, and that needs to be studied. You can't isolate the vehicle from the
+MagLifter electromagnetic system, and that's an important point. And finally, or
+semi-finally, there are programmatic interactions, and this is part of the external,
+nontechnical context of the whole debate. Clearly, there are applications to high
+speed rail transport, medical imaging technology, the existence of the X-33
+program, the leveraged vehicle investment, you know, in a perfectly neutral
+world, it's not clear what the mix of investment on the vehicle side versus the
+MagLifter side itself, the electromagnetic side is, but given that investments are
+already being made in vehicle technologies, it allows you to maybe concentrate
+resources to some degree on the magnetic suspension side of things.
+
+Pick the right size. You can do an advanced technology vehicle that perhaps
+only weighs as much as 200,000 pounds with the carrier device that moves
+down the track, but if you do that, you may be at the end of the road, and have to
+do an entirely new track and infrastructure investment to support a 20,000
+payload mission if that materializes, so understanding the market is a key point.
+And there is risk in all of the subsystems involved with this, and these need to be
+evaluated and to some degree demonstrated, experimental in an X-like program
+to isolate and identify what the technological risks are with all these things. That,
+| believe, is everything | had to say. We talked about what it was. We talked
+about the various techniques to make it work. The raft of capabilities that can
+help. | have some packages that people in our group briefed that | can pass on
+to you that you can incorporate into the proceedings, and we don't really know
+how much it will cost, but we know to start that some of the right questions to

@@ -1,0 +1,44 @@
+are four basic systems as a part of the overall infrastructure, but just to put up
+the guideway, the issues associated with the guideway, what's the guideway
+look like? What's its shape? How long is it? How wide is it? How high is it?
+How is it made? What materials? How's it fabricated? How is it installed?
+What's the propulsion concept? What's the magnetic levitation concept? All of
+those things you've got to establish in the beginning so that you can then go and
+try to cost the system and put the system together. Whatever you do, this
+system has to be integrated, you know, the guideway, the carrier vehicle, the
+launch vehicle and the power system all have to be integrated. It's not going to
+be the optimum guideway with the optimum carrier vehicle with the optimum
+power system, and so, therefore, because it's a systems integration task, it may
+require a little longer time than is currently in the scheduling.
+
+MARKET
+
+ONE NEAR TERM CUSTOMER DRIVES PROGRAM SCHEDULE
+& RISK
+
+CUSTOMER WANTS RELIABILITY AS WELL AS LOW COST!
+
+WILL CUSTOMER PUT 100% OF BUSINESS IN ONE
+SYSTEM?
+
+DOES THIS DRIVE TWO LAUNCH SYSTEMS?
+
+IS THERE BENEFIT IN ADDRESSING NON-LAUNCH
+TECHNOLOGY?
+
+ADDRESS POST RLV TARGETS
+
+PAYLOAD COMPATABILITY WITH OTHER SYSTEMS
+
+The first activity that we really looked at was trying to look at the user, and what
+we thought that was doing to the development and integration, and this may not
+be correct, but this is our perception of what the reality is. It appears that the
+schedule is being driven by the main user, which in this case is Teledesic. If you
+look at the model, and when we do that, that drives the overall program
+schedule, and by driving the schedule, compressing the schedule, that drives the
+risk, and so if we add risk into it, then we go to the user and he says, "Gee, |
+don't know if | want this system. It's got a lot of risk in it," | have to look at
+alternative launch approaches. Would you get 100 percent, or would you get a
+high percentage of his business if he thought you were a high risk system? And
+so then that drove us to ask if we need two launch systems? One of the things
+that the user wants is low cost and high reliability. Do we have to have two

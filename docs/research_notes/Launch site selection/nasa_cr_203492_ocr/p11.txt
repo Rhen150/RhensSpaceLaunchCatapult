@@ -1,0 +1,44 @@
+Page 9
+
+1. There must be access by ground transportation (bus or car), to one or more towns with
+shopping, entertainment/recreation, and schools within 45-50 minutes.
+
+2. There must be access to emergency medical facilities by air within 50 to 60 minutes.
+
+3. The site environs must support at least limited personnel housing, communication for
+education and entertainment, possible limited schooling, and stores and cafes. This local population
+center must be within a few miles of the launch site.
+
+Conclusions
+
+The criteria for a MagLifter site as outlined above are reasonably strict, and will eliminate certain
+areas and mountains inside and outside of CONUS. For example, the criteria will probably eliminate
+sites suchas the Andes of Equador, the Coast Ranges of California, Oregon, and Washington because
+of earthquakes, volcanic activity, and other factors.
+
+With the resonably strict criteria, it is probable that there will be no more than 10 to 15 sites in the
+U. S. that can meet most of the criteria. There are those criteria that cannot be compromised, such
+as many of the geologic criteria and some of the topographic criteria. However, for criteria, such as
+those having to do with weather and climate, tradeoffs are possible.
+
+Some criteria have feasible alternatives. For example, for a mountain with relatively low relief,
+shafts could be bored to extend the length of the MagLifter track to give the proper acceleration to
+the flight vehicle, or to increase the angle of the track.
+
+This preliminary specification of site criteria for MagLifter omits some specific criteria. Some of the
+important criteria are those having to do with specific, down-range safety factors for both human and
+environmental safety. These specific criteria will depend on the type of flight vehicles and the
+character of the flight, which are not now known.
+
+In defining site criteria, is is clear that the site, MagLifter, and the flight vehicle will be mated to
+eachother. The criteria established in this report are primarily those to provide a site to launcha fixed
+wing, aerodymanic vehicle. However, when the criteria are considered together, other vehicle
+configurations could make the total MagLifter concept more feasible, more efficient, less expensive,
+and safer, at the same time increasing site and other options. For example, a flight vehicle concept
+similar to the DSX, using MagLifter for launch, would add capability and flexibility to the DSX
+concept, while reducing the cost per pound of payload, and significantly reducing the cost of the
+MagLifter facility. Such a concept would reduce the size and shape of the MagLifter tunnel from
+large elliptical size to a smaller more nearly circular size, reduce the space and cost of normal and
+emergency landing facilities, reduce hazards down range, increase the angle of launch, and incresase
+the quality of the site. The next phase of this study should consider sites with other vehicle concepts
+in mind.

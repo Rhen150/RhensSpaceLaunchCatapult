@@ -1,0 +1,46 @@
+point traces based on potential MagLifter flight azimuths (from a Colorado launch
+site) and developed a set of typical range safety analyses to assess the range
+safety/overflight issues for the MagLifter concept.
+
+Based on these analyses, the panel determined that inland launch safety is a
+problem, but that a work-around could be developed for relevant issues, and that
+this effort should be the first priority for a comprehensive study. The panel
+determined that there are two approaches to address this issue -- range layout
+and casualty expectancy. The panel noted that launch range safety casualty
+expectancy algorithm differs from the algorithm currently under investigation by
+the DoT, thus enhancing the conclusion that an investigation into DoT/FAA
+airport criteria should be performed.
+
+Other major points/issues related to overflight include: how to obtain valid and
+applicable reliability numbers (increasing ‘9s’ is costly); and whether the eastern
+launch trace requirements for lower casualty expectancy will drive azimuth
+options and the related impacts. The panel also determined that there is a need
+to better identify and understand failure modes and to determine flight
+termination modes and criteria. Also the panel addressed issues relative to
+prototype/demonstration siting to support range testing.
+
+The Operations panel identified several operations, issues to be considered.
+These included:
+
+e Environmental impacts on operations such as:
+- Weather
+-- Launch produced shock wave
+- Single launcher vs. dual systems
+
+e Maintenance requirements:
+- Servicing
+- Refurbishing
+- Upgrade
+- Alignment
+
+e Licensing/certification (DoT)
+
+e Personnel issues such as
+- training
+-- certification
+-- quantity
+
+~- type
+
+e Reentry/landing sites
+-- location(s)

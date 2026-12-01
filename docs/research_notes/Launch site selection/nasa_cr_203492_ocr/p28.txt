@@ -1,0 +1,36 @@
+SESSION 2: DEVELOPMENT & INTEGRATION
+
+Chair: Joe Haney, Rockwell
+
+DR. BLOW: The next session will be led by Joe Haney from Rockwell, and he's
+going to be talking about some of the development and integration issues.
+
+MR. HANEY: What we looked at was that we've got to now build this thing within
+schedule and the cost. Do we think we can do that? I'm not going to tell you the
+answer yet, but I'm going to put up a couple of charts just to set the stage that |
+did with the group, and I'm not going to go through all the agonizing processing,
+but there is a process that we would have to go through to develop an integrated
+system.
+
+DEVELOPMENT ISSUES
+MARKET: DRIVING SCHEDULE & RISK
+PROTOTYPE: OBJECTIVES
+
+SYSTEM REQUIREMENTS: YET TO BE DEFINED
+
+TUNNEL: SCHEDULE, MAINTENANCE, LOCATION, GROWTH
+
+FLIGHT VEHICLE DEVELOPMENT: SYSTEM INTEGRATION &
+cost
+
+And we looked at that and we got hung up on a couple of things. The first being
+who is the user and what are the requirements? And I'm going to talk about that
+a little bit more, and how we think that's driving schedule and risk. Requirements
+definition, what are they, and in that case there were a lot of TBDs. What are
+you going to build to? Scheduling and milestones, we didn't really touch on.
+Design options and trade, we talked about a few of those. Now I'll come back to
+those. Technology assessment was just discussed, but ostensibly to meet the
+schedule the technology has to exist today to meet the schedule in the business
+plan. Then developing the design, how do you reduce the risk, and then we
+talked quite a bit about the prototype system. One of the things that | struggled
+with and the group struggled with is if you look at the systems, and really there

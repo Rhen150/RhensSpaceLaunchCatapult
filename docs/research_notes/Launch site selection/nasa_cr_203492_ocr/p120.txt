@@ -1,0 +1,41 @@
+-- instrument flight conditions
+e Transportation and handling/logistic support
+
+In summary, the Operations panel identified several issues, with overflight being
+the most critical; however, none of these considerations appear to be
+insurmountable given the appropriate effort to ‘work’ the issue.
+
+Breakout Session #5 -- Implementation Plan
+
+The final of the five breakout sessions was the Implementation Plan panel. This
+group addressed issues concerning the MRC organization, critical programmatic
+concerns across all technical areas, investment and risks, public relations, and
+implementation approaches. The panel investigated the history of similar
+technology projects and proposals as the basis for their assessments.
+
+The panel proposed an amendment to the MRC bylaws ‘organization chart’ to
+emphasize areas for infrastructure, legal/risk management, the environment, and
+MagLifter external interfaces. The panel determined that, for private investment,
+return must be commensurate with perceived risk, thus identifying some related
+issues such as perceived technology risks, political risks and incumbent delay,
+equity return, and need for definitive revenue projections.
+
+In addition, the Implementation Plan panel identified a series of critical issues.
+These included: government assistance relative to assets transfer (land, orbits,
+etc.) and incentives; technical risk reduction approaches including the concept
+for and sizing of a prototype, the demonstration of ‘scalability,’ cost and schedule
+projections; and an ardent risk assessment program. This panel also addressed
+environmental issues, including overflight and launch abort considerations.
+These last two issues drove a preference for an aerodynamic vehicle
+configuration.
+
+A major set of issues for this panel were those related to legislative and policy
+concerns. The panel addressed the need for enabling legislation (at all levels),
+the relationship to regulatory agency/agencies, considerations for liability
+limitations related to both public and customers, and safety issues. In addition,
+there were several market-related policy issues discussed by the panel: the
+need (or desire) for an ‘anchor tenant(s),’ government (DoD, NASA) or
+commercial or both; the need for an incentive program for long term
+commitments; and the market education that MagLifter is an application of a
+mature technology; and the need for an effective public relations program that
+emphasizes safety, economic benefit, and international competitiveness.

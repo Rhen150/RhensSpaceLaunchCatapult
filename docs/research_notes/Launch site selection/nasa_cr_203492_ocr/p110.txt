@@ -1,0 +1,42 @@
+DR. BLOW: Now shouldn't there be some crossover from the Holloman effort,
+though, in that respect? Because they're going to have to slow down. Although,
+it's horizontal, they're going to be slowing down at much higher speeds.
+
+MR. HOWELL: | think there's probably a lot of things that Holloman is doing that
+we can use in our design, certainly.
+
+UNIDENTIFIED SPEAKER: Quick question for the Air Force representative, and
+that is on potential future tac sats, you know, Martin Marietta in the past has built
+systems that are done launched and so they've got thousands of Gs on
+electronics, sensors, seekers and so forth. The bottom line is, possibly it would
+make some sense to look at a trade study, future requirements in terms of
+sensors in space and what it takes to harden them to higher Gs and follow up on
+that, then use your magnetic system to really give you an advantage in terms of
+total energy. In other words, get up to ten, 15,000 feet per second at higher
+payload with much smaller packaging, but a very simple rocket system. I'll have
+some stuff that part of us with Aero got a few years ago, that | think would give
+extra incentive considering this technology developing. | think it gets back to
+what Jeff Samella said yesterday about assuring the access in space and
+vulnerability, et cetera.
+
+DR. BLOW: Mike, did you have one more question?
+
+MR. HENNESSEY: Just on the vertical propulsion, there is a problem and that is
+recovery in that we have to build some kind of a roller coaster out of the tunnel
+down to, if you wanted to maintain a carriage, otherwise you have to make it and
+not have a carriage. If you want to recover the rocket, you have to build
+something out of the hole.
+
+UNIDENTIFIED SPEAKER: Larry, I'd like to make a comment on the question
+about hardening the packages for smaller satellites and sensors into space. We
+looked at that as a tradeoff on the other end of the curve from what we're talking
+about with MagLifter. You can gain quite a bit from the electromagnetic launcher
+if you are willing to go to high Gs. High Gs being like a couple of thousand, in
+that range, but that is down below what the gun hardened electronics have
+already obtained. So that you can get payload performance improvements like
+ten, 15, 20 percent pretty easily by going up to very high velocities, so that's a
+good approach to take, but then you also have to worry about aerodynamics, the
+aero-thermodynamics of the high velocities.
+
+DR. BLOW: Sure. | think that's going to do it. Thanks very much, gentlemen. |
+appreciate it.

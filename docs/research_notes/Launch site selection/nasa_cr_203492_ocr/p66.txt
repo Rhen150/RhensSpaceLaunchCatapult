@@ -1,0 +1,41 @@
+OVERFLIGHT POINTS/ISSUES
+
+INCREASING “9s” VERY EXPENSIVE
+
+NEED TO IDENTIFY/UNDERSTAND FAILURE
+MODES
+
+NEED TO FIND OUT CRITERIA FOR AIRPORTS
+
+PROTOTYPE SITING TO SUPPORT RANGE
+TESTING
+
+FLIGHT TERMINATION MODES
+
+PUBLIC RELATIONS PROGRAM CRITICAL
+
+The other thing, you know, is start at the top of the list here. One of the things
+we look at when we start considering the vehicle, as perhaps the critical variable
+in achieving the type of safety we want, we start going for nines in reliability. We
+start driving the cost out of sight. It reaches a point where the curve goes
+asymptotic and we're up at the peak, so that's going to have to be an issue that
+has to be addressed. How many nines do we want to go to? We can't say at
+this point in time, but we need to find out.
+
+MR. HAYNER: You very quickly get to the point where the commercial airline
+industry can't work.
+
+MR. CHISHOLM: Yes.
+
+MR. HAYNER: We have to get the commercial airline industry mentality. If you
+keep talking rocket ship mentality and replay the people's hand, you're driven to
+the boundary and you're out of business.
+
+MR. CHISHOLM: Absolutely.
+MR. RODRIGUEZ: If we go to the premise that the reusable vehicle has to be
+
+manned, then we might have a problem, but if it be unmanned, why cannot we
+just torch these like we do with all of the rest of the systems?
+
+MR. CHISHOLM: Actually that makes your problem worse. That's the worst
+thing you can do is have a destructive flight termination. Because now when we

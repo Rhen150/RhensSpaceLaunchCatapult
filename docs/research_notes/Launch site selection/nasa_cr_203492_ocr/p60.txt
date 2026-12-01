@@ -1,0 +1,57 @@
+Vacuum Instantaneous Impact Point (IP) Traces for Maglifter
+Eastern Launch Azimuths
+Colorado Launch Site
+
+oS a GROUND RULES
++ Planar ascent to 100 nmi circular orbit
+a + Colorado launch site (37.6° N, 105.4° W)
+I on + Vehicle GLOW = 1,350,000 Ib
+aoe. * Liftoff altitude = 14,042 ft
+\: + Liftoff velocity = 600 mph (880 fl/sec)
++ Liftoff elevation angle = 75'
++ IIP traces as shown end within 1 sec of actual
+UP vanish point (2 sec for 170° and 180°)
+
+"1
+
+The orbital inclinations corresponding to the launch
+azimuths shown on the plot are given below:
+
+Launch Azimuth Inclination
+oe 87.5°
+
+‘ 10° 79.6°
+LS e AE
+tor 40° 57.69
+
+aN 4 50° 31.2°
+120% 60° 45.6°
+bj 70° 413°
+130°. g0° 38.5°
+
+sj 90° 37.6°
+
+~“140"__| 100° 38.7
+
+2 10°
+
+150" 120° 46.3°
+
+160°. 130° 51:9°
+4 140° 38.4
+
+150° 65.48
+
+160° 72:8
+
+170° 80.5°
+
+100° W 80°W 6O°W 40°W 20°W 0° 20°E 40°E 60°E 180° $8.4°
+Longitude
+
+See, here, what the impact point traces look like. This is where the vehicles
+launching out of Colorado would achieve orbit, so you see, they achieve orbit
+while they're still over CONUS. The problem is, you can get a launch failure,
+catastrophic launch failure back somewhere on one of these traces back along in
+this area, but the debris impacts out here, so obviously it's a function of the
+vector that it's on, and the velocity of that vector.

@@ -1,0 +1,11 @@
+# KSA reads this as a content mod, StarMap reads it as a code mod. One folder does both.
+name = "LaunchCatapult"
+
+# Listed one by one: a file left out of this list is never loaded, and nothing reports it.
+# LaunchCatapultAssets.xml is written by tools/make_ksa_mod.py.
+assets = [
+    "LaunchCatapultAssets.xml",
+]
+
+[StarMap]
+EntryAssembly = "LaunchCatapult"

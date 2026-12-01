@@ -1,0 +1,35 @@
+applied. How much will it cost? We have, basically, no idea, but we do have
+some suggestions about things that will help minimize the cost and strategies to
+trade things against one other, and how do we get there from here and embellish
+the concept once we get going, and we have a few things to say on that, too, so
+that's what I'm going to tell you. I'll come back to this identical saga | told you
+already, just like they taught me sometime before the Oreo incident.
+
+MAGLIFTER CONSTRAINTS
+
+“BIG” SCALE -- 7OOK #
+
+APPROXIMATELY 500,000 # GLOW
+
+MORE CHALLENGING INFRASTRUCTURE
+
+MORE CIVIL ENGINEERING
+
+MAYBE LEVERAGE X-33 INVESTMENT,
+PROGRAMMATICS
+
+UPGRADE PATH TO BIGGER VEHICLES
+
+We decided that the baseline vehicle was a pure rocket plane, which was
+accelerated to some subsonic, but not very subsonic Mach number by the
+magnetically elevated device and magnetically driven device. The scale for
+putting the 5,000 pound payload in orbit means that the flight itself is going to
+weigh of the order of half a million pounds GLOW. That's weight at engine
+ignition, if you like. That gives you approximately 50,000 pounds plus or minus
+three delta v injected into your reference orbit, of which perhaps 10 percent is
+payload. Now, that's an interesting size for a number of reasons, but it's big
+because when you consider the weight of the carrier, or the trolley or the shuttle
+or the accelerator, whatever you call the thing the vehicle sits on, you're talking
+about accelerating mass of about 700,000 pounds, which has some implications
+for the infrastructure investment that needs to be made. It's probably more
+challenging, especially for the amount of power that needs to be applied to

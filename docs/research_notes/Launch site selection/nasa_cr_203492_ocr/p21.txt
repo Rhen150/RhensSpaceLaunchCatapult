@@ -1,0 +1,28 @@
+5,000 # PAYLOAD
+
+INFRASTRUCTURE
+
+VEHICLE
+
+Okay. Another thing is, that if you do bite the bullet and build something this big,
+then using advanced vehicle technologies gives you the potential to upgrade
+your half a million GLOW vehicle to a payload delivery machine for payloads
+greater than 5,000 pounds. Dr. Siebenhaar from Aerojet spoke at some length
+about rocket based combined cycle engine that offers the potential to make the
+payload fraction of that gross liftoff weight rise from 1 percent to perhaps 4
+percent, and what that means is that with this infrastructure investment for sort of
+minimal conceptually simple vehicle, you have an upgrade path to a 20,000
+pound payload, which is right about where John Mankins is talking about for the
+highly reusable space transportation scheme and the presumed economies of
+scale. That's the thought from his mouth that he presented yesterday, so there's
+potential leverage. And, again, the idea is that there are investments being
+made in vehicle technologies in the context of the X-33 programs and other
+programs that have to do with space access. That doesn't mean that you can
+just take an X-33 and drop it on this thing, obviously, there are technical issues
+that would prevent that from being a real smart thing to do. This is a little
+controversial, and the group doesn't entirely agree on this, but the idea is that the
+investment required to make the MagLifter vehicle, excuse me, the MagLifter
+infrastructure bigger, rises as the scale rises. If you're going to move a million
+pounds, it's a bigger machine. There's a lot of infrastructure. At some point the
+amount of power required means that you might prefer more advanced
+technologies for doing the power management, the energy storage and so forth,

@@ -1,0 +1,51 @@
+Page 10
+
+Finally, when the preliminary siting criteria are taken together, The MagLifter concept not only
+appears feasible, but economically sound, with the right flight vehicle.
+
+Appendix - Phases of the Site Selection Process
+
+The following are the research phases to choose physical, geological and geographic sites suitable
+for launching single-stage space vehicles into equatorial and/or polar earth orbits. This report
+represents Tasks 1.A, the early research of the multi-phase project to locate and characterize suitable
+launch sites. Phase 1 tasks are to be accomplished as part of the MagLifter site Selections,
+Constructability Analysis, and Implementation Strategies Study. Phases 2 - 4 will be performed as
+future studies. Only the portions of Phases 1 - 4 related to site selection are documented below.
+
+Phase 1 - The following specific tasks constitute the preliminary site identification phase.
+
+Task 1.1 - Prelimininary Site Criteria: Meeting with NASA and others, followed by a
+written report to establish technical criteria for choosing a MagLifter launch site for launching single
+stage ballistic and/or aerodynamic vehicles for both prototype and full-scale operation. The meeting
+and report shall include establishing criteria for potential orbits, launch directions, trajectories,
+launch safety, vehicle manuverablity, and structural strength for launch under various physical con-
+ditions, etc. Other criteria to establish are down-range factors, launch site access, on-site facilities.
+
+Estimated time required: 10 days.
+
+Participants: NASA, Geologist and Principal Investigator (PI: M. Slaughter), Systems
+
+Engineer and Co-Principle Investigator (CPI: P. Burke), and others.
+
+Deliverables for Task 1.1: Written report documenting preliminary criteria for choosing a
+MagLifter flight vehicle mountain launch site.
+
+Task 1.2 - Map Study Site Selection: In conjunction with criteria specified in the report
+from Task 1.A (this report), identify through office and library research, approximately 10-15
+mountain sites in the United States and selected sites outside the U.S., potentially suitable for single
+stage launch sites for prototype and full-scale vehicles. Base identification on criteria established
+above: feasible trajectories, topography, geology, seismic activity, geography, overflight safety,
+preliminary geological tunneling and excavation feasiblity, environmental feasibility, weather and
+climate, access. Prepare report for Task 1.B for NASA.
+
+Time required: 5 months
+
+Participants: PI, CPI and Colorado School of Mines (CSM) tunneling/excavation expert
+
+consultant.
+Travel required: PI, local travel in Denver and Boulder, CO area
+
+Deliverables for Task 1.2: Report with maps and recommendations for the next phase of
+site investigation. The report shall contain maps and advantages and disadvantages of each site
+selected, with recommendations for follow-up studies. The report shall also list and give reasons to
+eliminate other sites.

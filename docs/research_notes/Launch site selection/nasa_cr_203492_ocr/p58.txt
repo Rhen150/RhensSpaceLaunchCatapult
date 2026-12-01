@@ -1,0 +1,40 @@
+SESSION 4: OPERATIONS
+Chair: Chris Chisholm, ANSER Corporation
+
+DR. BLOW: Chris Chisholm is going to talk about some of the operations
+considerations that they debated. Chris?
+
+MR. CHISHOLM: The Operations panel, we took the approach that what we
+
+would try to accomplish was identify some of the operational issues that would
+affect launch and system design.
+
+OPERATIONS PANEL
+e¢ INLAND LAUNCH SAFETY
+1ST PRIORITY FOR FEASIBILITY STUDY
+e TWO APPROACHES:
+
+- RANGE LAYOUT
+
+- CASUALTY EXPECTANCY (Ec)
+
+5
+
+-- RANGE: Ec = 3.0X 10
+-6
+
+-- DOT: Ec = 1.0X10
+
+What happened was something different. We got to one issue, namely, because
+it took us over two hours on just that issue, and we had 15 minutes where we
+kind of put together something at the end of what might be other issues. But the
+issue we took was the overflight considerations, and that is a potential show-
+stopper, so what we looked at is launch safety for inland launches, and the bad
+news about this is it's tough. The good news is, we still have some work-around
+room. That it's not a show-stopper yet, but we looked at two approaches. One
+was from the aspect of the range layout. Could we lay out a range in such a way
+that we could operate safely, and then the second approach was to look at it
+from the aspect of expected casualty estimates and was there some way we
+could work with the variables that you arrive at there. What we have as a basis
+for experience is currently what is used on the existing ranges, like launches out
+of the Cape, for example, is you need to achieve an expected casualty value of

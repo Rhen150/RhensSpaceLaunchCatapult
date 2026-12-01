@@ -1,0 +1,43 @@
+MAGLIFTER PANEL DISCUSSION
+MAY 24, 1995
+
+COLORADO SPRINGS, CO
+
+Panel: Bob Turman, Sandia National Laboratories
+Joe Haney, Rockwell International
+Ralph Christie, Jr., Merrick & Company
+Chris Chisholm, ANSER Corporation
+Jim Lowe, Raytheon Engineers & Constructors
+
+Moderator: Dr. Larry Blow
+
+DR. BLOW: As our last segment, could we have all the session chairmen please
+arrive here at the front table, and take any remaining questions that we might
+have from the group. | think it's been a very compelling session. The issues
+have been hard. The people have been smart and there's still a lot more to do. |
+think this is going to be a really excellent project. Are there any questions to
+start out with?
+
+COL. KIRKPATRICK: Yes, sir. Doug Kirkpatrick. We've looked at a variety of
+launch elevations, 20 degrees, 45 degrees. The Operations group had 75
+degrees. Is there anything technically wrong with going straight up, MagLift
+straight up? We accelerate a 1.3 million pound vehicle straight up.
+
+DR. BLOW: Does anybody want to take that one?
+
+MR. TURMAN: | guess that kind of falls into the technology area. Yes, | think
+there are problems with trying to accelerate straight up. For one thing, one of
+the concepts, one of the operational advantages of MagLifter that we've been
+talking about is the horizontal integration of packages, and if you throw that
+away, now you're looking like a launch pad once again with vertical integration. |
+think there is a big advantage to going somewhere in the 30 to 40 degree angle
+elevation. .
+
+DR. BLOW: Could | ask, sir, why do you ask that question?
+COL. KIRKPATRICK: The reason | asked that, from an operational standpoint, it
+would be nice to be able to take any azimuth. You know, start horizontal,
+
+accelerate up the tunnel vertically, then you could go any azimuth. Turn the
+vehicle to the azimuth that you want to take. It really makes it flexible.
+
+DR. SIEBENHAAR: Maybe | can give the answer to his question.

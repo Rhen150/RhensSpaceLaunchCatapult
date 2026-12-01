@@ -1,0 +1,44 @@
+put vectors cross range, back range, we scatter, and the problem becomes much
+worse. In fact, that's one of the things that we wanted to look at in terms of flight
+termination modes is --
+
+UNIDENTIFIED SPEAKER: | suppose a small nuke is out of the question?
+
+MR. CHISHOLM: Right. One of the things that starts driving us into, away from
+ballistic type vehicles and towards aerodynamic type vehicles where basically
+when we get to flight termination, we can basically shut the switches off, shut it
+down, and glide it to an impact zone or a safe area, or maybe, you know, again,
+once we vent the fuel on board, if we can dump the fuel, we dump a lot of the
+mass, maybe with at least the small launcher, we may have something that's
+parachute recoverable a la Apollo, and then that reduces us to only having to
+worry about the catastrophic failure, ie., the thing blows up on us, and that's
+something if we can get it down to that single type of failure mode that we're
+concerned about, now we can start working to get a lot of the nines for that
+particular failure.
+
+UNIDENTIFIED SPEAKER: [If your vehicle can glide then both of your northern
+and southern scenarios have a nice large body of water, Hudson Bay to the
+north and the Gulf of Mexico to the south.
+
+MR. CHISHOLM: Yes.
+UNIDENTIFIED SPEAKER: Those are actually a lot closer than they seem.
+
+MR. CHISHOLM: And the other thing, too, that we can look at, if we can
+maneuver it, maybe we can start playing also with some of the eastern launch
+scenarios. If we identify and understand fully all of the possible failure modes
+and what our procedures are for each of those modes, and if we can establish
+procedures that will get us into basically a safe out. So that's why | had as a
+second point, whatever vehicle we use, we've got to get in and understand,
+identify and understand what the failure modes are. We have to spend a lot of
+time on that. We talked earlier in the group about prototype, and coming back to
+establishing the overflight safety rules. We felt that the vehicle needs to be
+involved in prototype testing. Now, whether we do that with the prototype track
+or we take some other approach to doing prototype testing, it needs to be taken
+into account, and if we're going to build a prototype track, can we build a vehicle
+prototype to work with it? I'm not saying that we need to do that. I'm just saying
+we need to take that into account as a possible consideration of bringing the two
+programs together early on, and if we do that then that gets into where ‘do we
+do’ the prototypes, you know, so where do we site the prototype facility and we
+would need to take into account the availability of test ranges, White Sands,
+Edwards, China Lake, take advantage of those, and also, do the prototyping for
+the vehicle as well as the launcher. And finally, and this has already been

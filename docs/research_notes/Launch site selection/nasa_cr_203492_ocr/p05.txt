@@ -1,0 +1,51 @@
+Page 3
+
+Ground Support System Charactistics:
+
+1. Transportation facilities
+a. Runway/Heliport - for landing flight vehicles, for supply and emergency craft
+b. Rail - local spur to site with connection to a main line.
+c. Surface roads - local and with connection to state, federal or interstate high
+ways
+d. Support facilities for vehicles, vehicle maintenance, and road surfaces
+e. local pipelines for fuels and other fluids/gases
+
+2. Storage facilities and environmental (weather, etc.) protection facilities
+a. Underground fuel tanks segregated for each fuel type
+b. Above-ground storage facilities for fuel and fuel handling
+Pipelines or other transportation to flight vehicle processing facilities
+Hangers for flight vehicles and MagLifter sleds
+Sheds for support vehicles, aircraft, etc.
+Repair shops
+Spare parts and component storage
+
+mmo ae
+
+3. Power generation and storage:
+a. Type - wind, solar, power grid, combination, etc. Depends on location and
+other factors.
+b. Storage - capacitors, fly wheels, etc.
+c. Quantity - to be determined
+d. Source - to be determined
+
+4. Ground support equipment:
+
+a. Support, repair and maintenance equipment
+Vehicles
+MagLifter track and tunnel
+Operations equipment and facilities
+Operations support, e.g., snow removal equipment, snow cats, etc.
+
+b. Emergency equipment
+Flight equipment (helicopters)
+Medical (ambulances and emergency medical)
+Fire fighting equipment
+Other
+
+5. Operations buildings
+
+6. Personnel habitation facilities:
+a. Housing for permanent personnel
+b. Recreational facilities
+c. Emergency/Medical facilities
+d. Educational facilities, if no town nearby

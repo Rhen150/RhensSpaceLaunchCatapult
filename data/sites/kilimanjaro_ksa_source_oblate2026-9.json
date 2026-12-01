@@ -1,0 +1,16 @@
+{
+ "name": "kilimanjaro_ksa",
+ "lat0": -3.0758,
+ "lon0": 37.3533,
+ "half": 30000,
+ "res": 30,
+ "n": 2000,
+ "min_asl_m": 833.09,
+ "max_asl_m": 6039.99,
+ "mean_radius_m": 6371000,
+ "oblate_earth": true,
+ "body": "Earth",
+ "seconds": 60.4,
+ "layout": "row 0 north, column 0 west, cell centres, float32 metres",
+ "sea_level_above_sphere_m": 7053.73
+}

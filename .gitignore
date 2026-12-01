@@ -1,0 +1,16 @@
+blender/renders/
+*.blend1
+data/dem/
+data/sites/*.npz
+data/sites/all.vrt
+__pycache__/
+export/
+src/*/bin/
+src/*/obj/
+export_*/
+src/LaunchCatapult/Meshes/
+src/LaunchCatapult/Textures/
+src/LaunchCatapult/LaunchCatapultAssets.xml
+src/LaunchCatapult/LaunchCatapultSites.txt
+src/LaunchCatapult/LaunchCatapultTrack.txt
+src/LaunchCatapult/LaunchCatapultClear.txt

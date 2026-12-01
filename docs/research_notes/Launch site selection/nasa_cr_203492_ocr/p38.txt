@@ -1,0 +1,44 @@
+it all in one year. | don't think you could, but ! would think that would be
+discussed.
+
+UNIDENTIFIED SPEAKER: That represents a reasonable partition, because no
+one component, you're not looking at $150 million reach. You're looking at
+incremental, ten and 20 pieces.
+
+MR. WOODRING: Marv Woodring, General Atomics. | think just one
+observation, if you're going to have to advance a lot of market knowledge,
+engineering might be prepared to buy some of the separate tests. The people
+that are going to be making investments are probably bankers and accountants
+and people with that sort of background, risk-takers, probably. They're going to
+need to be convinced that what you've done is sufficiently prototypic of the
+system, that they're going to be willing to put up money and risk losing it, so it's
+not engineers we're trying to convince, it's the general public or the investment
+company.
+
+MS. BURKE: Pam Burke. One of the other things that we have to remember is,
+we're trying to convince the people that are going to fly on it, and they're going to
+be very risk adverse, | would think, if you came with a new system. If the
+prototype or demonstrate system doesn't show them that the system is going to
+work and it's capable of flying them, you're not going get passengers. So one of
+the things we considered in the group was, if you don't have a prototype or a
+demonstration that is significant enough to show the concept, proof of concept,
+one, you may not have a market when you're done, and if you don't have a
+market, you don't have funding, and so you're not going to have to bother with
+the prototype, because you're not going to have anything to do with it. So we do
+have to consider that the prototype has to be done to convince a potential
+market that this is a usable system and risk-free or risk-lessened.
+
+UNIDENTIFIED SPEAKER: Another problem with having too large of a chunk is
+that you're putting the old eggs in the basket issue. If you have a failure, then
+that becomes a big issue, a big problem if it's a bigger piece.
+
+MR. HANEY: Yes, | want to clarify one thing. | don't want to give the wrong
+impression, that we thought it had to be a prototype all or nothing type system,
+that even the prototype is somewhat evolutionary. It was just a final step of our
+prototype, had to be somewhat prototypically, so that people would say, like
+Marv said, "I don't have to say, ‘Well, gee, you can test this. Here are the
+equations that get you from this to a full-sized vehicle," that they can visualize
+you did that. | believe this will happen, and so that was our basic process,
+because we don't believe our funding source is the government. We're not
+dealing with engineers and NASA and the Air Force, and that chain of command
+that's used to working that way. We're dealing with a different customer. Yes?

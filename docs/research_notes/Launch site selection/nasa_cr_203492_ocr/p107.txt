@@ -1,0 +1,43 @@
+DR. BLOW: Joe, is this kind of an open issue as far as Marshall is concerned?
+
+MR. HOWELL: Yes, it is. But you certainly have to have a potent enough
+accelerator to overcome the problems when you clear the cap.
+
+DR. BLOW: Sounds to me like there's a modeling challenge built into modeling
+this off-axis ignition possibility, is that something you do?
+
+MR. HOWELL: Well, | don't make those disturbances, but the Holloman sled,
+they've got a vapor lock on there and it stays the thing, too. It's my
+understanding, they got these disturbances in their system that they design
+upon, and surely, we can have the feedback off of them before we want to go
+here, so | certainly think that's something that we can do.
+
+UNIDENTIFIED SPEAKER: Certainly running this thing from horizontal to some
+angle as well, there's got to be hitting the rail as you go.
+
+MR. HOWELL: Certainly.
+DR. BLOW: Mike, did you have a comment?
+
+MR. HENNESSEY: Yes. If the off axis is firing, it can be solved pretty easy at
+the end of the track. You can provide propulsion so that you have both levitation
+and propulsion from the top to hold it in a small tube for a few, | don't know, few
+hundred feet, and fire it there right on center, the propulsion system.
+
+DR. BLOW: And lateral, you have lateral control, too?
+MR. HENNESSEY: Yes.
+
+UNIDENTIFIED SPEAKER: And | had a couple of points to make. One, asking
+an issue about that, | think that an added interest is the duty-up cycle and
+throttling and might be one thirty-second with 600 feet per second, 200 feet per
+second, quarter of a second or so, and | don't know what the throttle rates are on
+the turbine speed at full throttle on the rocket system. The second point is if
+you're at relatively high coefficient, you're coming off 600, 800 miles per hour, in
+600 miles per hour, 800 feet per second or so, | doubt the drag is such that it's
+like slamming through a brick wall. It's going to slow you up, but | think you can
+account for that in the way you handle the propellants and in the positive
+displacement system and make sure --
+
+MR. CASSETTI: You have to go to positive displays.
+
+UNIDENTIFIED SPEAKER: For that start-up session, which is only a couple of
+seconds or so, that you can maintain the fluid positive displacement condition. A

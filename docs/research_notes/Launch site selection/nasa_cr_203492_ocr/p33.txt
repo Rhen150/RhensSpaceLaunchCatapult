@@ -1,0 +1,45 @@
+the guideway be designed for 20 years, ten years, 50 years, and how much
+reusability do you want to put in the system? We chose the 5,000 pound
+payload, that was in the business spec, but then there's a lot of other
+requirements that go with that. Payload, that would drive the design. We didn't
+know, and this would need to be defined. The other approach would be, do we
+want this to be, obviously, a magnetic lift system is revolutionary, but do you
+want to, in the context of developing the MagLev system, make something that's
+evolutionary, that allows you to grow with time, and so maybe you don't start off
+with it. Maybe you find out a way to do it under 700,000 pounds, allow us to
+grow into that. If you do that, then it says you've got to build the guideway in the
+ultimate case, so maybe the vehicle doesn't get there. We've got to consider
+reliability, maintainability, availability of all the parts, and we just were unable to
+address that, and then what -- you know, you may have a failure with any new
+system, and so what's the backup approach? And that got us into thinking, if you
+got this in a tunnel and it fails in a tunnel, what does that mean? One of the
+most likely scenarios for failure is because it's magnetically levitated, you're
+going high speed and you've got small gaps. What happens if you kiss the side
+of the guideway? What does that do to you, or should you design to be able to
+do that at certain speeds, and because you have to have a backup approach
+that says, do you need another launch system or what, whatever, another
+guideway? Sort of summarizing, but not yet to my summary, it looked like, from
+our opinion, that the market we chose was driving the program, and that may be
+just a reality of life. To get funding, you've got to pick a market or a user and
+force it to fit in there. But you don't want to pick something that you don't have a
+chance at achieving and you don't want to start off on something that you know
+will fail, so that was the concern and we think we need to go back and look at
+that and address that.
+
+For the prototype, we need to really say what are the objectives of the
+prototype? What do we want to get out of that prototype system? Because the
+prototype is probably going to be what is the next stepping stone that gives you
+more funding, so we need to carefully understand the prototype. We need to get
+the system's requirements defined, so that you can go cost the system, size the
+system and make a somewhat better estimate on the scheduling of the cost. We
+looked at the tunnel. We sort of shied away from drilling a tunnel through the
+side of a mountain for a number of reasons. One, we might not meet a
+schedule. How fast can you tunnel at 10,000 feet or whatever you're going to
+tunnel? The fact that the geology, the rocks are not consistent as you go
+through that, and that it may be availability to get to the track, that if you did a
+groove in the side of the mountain and then encased that to get away from the
+environmental, you may have a better maintainability and operability aspect.
+Also, if you had a failure, maybe just blow off those panels and that would relieve
+the pressure as opposed to having a major explosion in the tunnel. From the
+overall flight vehicle development and systems integration or the whole system,
+we feel that we need to really go back and look at the overall schedules on that.

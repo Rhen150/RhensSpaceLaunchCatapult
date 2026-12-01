@@ -1,0 +1,44 @@
+MR. HANEY: Well, | think, you know, even subsonic separating vehicles at high
+speed is going to be a challenge, because you want them to separate at the right
+time. Especially if you're in a tunnel, you're probably going to have the engines
+going before you leave the tunnel to make sure that everything is operating, so |
+
+DR. BEER: That's like prototyping an operational, semi-operational system that
+you're describing and why would one need to go that far?
+
+MR. HANEY: Don't really know. | mean, that's why | think we need to
+understand what we're getting out of the prototype. What are the requirements
+for the prototype? And that really drives the financial customer. You know, if
+you went to a bank and said, "Hey, | want you to give me this money. What's
+your requirement to give me that money? What do | have to demonstrate before
+you'll give me the money?”
+
+DR. BEER: Right.
+
+MR. HANEY: And we were guessing that they would want a significant
+demonstration. Whereas, the component stuff maybe NASA or the Air Force
+would be willing to fund the components. Yes?
+
+MR. RODRIGUEZ: Gary Rodriguez again. Is it possible that this prototype
+might be partitioned instead of having one large $150 million prototype, in fact,
+break up pieces of this and work with the MagLift part of it and Mag accelerator
+part of it, et cetera, as discrete, different efforts?
+
+MR. HANEY: Yes, | think there would be component tests, sure, even if your
+goal was to build a full system, you're going to have component tests that tell you
+your prototype is going to be successful, too.
+
+MR. RODRIGUEZ: But what I'm suggesting is that by definition, the prototype is
+going to be not necessarily full to ignition.
+
+MR. HANEY: Go ahead.
+
+MR. CASSETTI: Marlowe Cassetti. We were told in our session that MagLev
+and MagPush have already been developed. To go do a prototype for that really
+doesn't make a lot of sense, it's already been demonstrated. Putting a rocket on
+top of a carriage that is being pushed, levitated and pushed magnetically has not
+been done, and that's where we got into this thinking about demonstrating the
+separation of the rocket from the cradle, and then, gee, wouldn't it be nice to take
+maybe a separating rocket and give it enough delta v so it's got the capability of
+pushing something into orbit. That's kind of -- there was a thought process
+there, that kind of goes back to some of the testing we did on Delta Clipper

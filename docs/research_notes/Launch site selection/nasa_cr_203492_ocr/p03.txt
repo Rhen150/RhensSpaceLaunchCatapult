@@ -1,0 +1,45 @@
+Page 1
+
+Introduction
+
+MagLifter, as defined here, is an advanced, earth-bound catapult system to provide the initial lift for
+earth orbiting vehicles to reduce or eliminate the need for multistage propulsion, thus reducing the
+cost of orbital space flight. It is presumed that magnetic levitation will catapult the vehicle to a
+desired initial velocity sufficient for reaching orbit with the vehicles own engines. Of necessity, the
+system must be located on and around a mountain with sufficient relief to allow the catapult to
+accelerate the launch vehicle to a sufficient speed in the desired direction to allow it to reach orbit.
+Such a mountain site must meet criteria consistent with current and future space launch needs and
+conditions.
+
+It is the purpose of this report to set forth preliminary criteria for choosing a suitable maglifter site.
+This report represents the initial submittal of the MagLifter Siting Criteria Report (MSCR) for
+Subtask 1.A of the MagLifter Site Investigation, Constructability Analysis, and Implementation
+Strategies Study, performed by the Colorado Office of Space Advocacy (COSA) for Marshall Space
+Flight Center.
+
+The report is divided into four major sections: (1) Assumed Launch System and Flight Vehicle
+Characteristics; (2) Task 1.A - Initial Site Selection Criteria; (3) Conclusions; (4) Appendix - Phases
+of the Site Selection Process.
+
+Assumed Launch System and Flight Vehicle Characteristics
+
+The following is assumed to develop the site characteristics and site selection criteria. Further
+clarification and enhancement of these assumptions is necessary to support the completion of Task
+1 and the performance of Task 2.
+
+Flight Vehicle Characteristics:
+
+1. The vehicle will have a rocket or hybrid propulsion system with the following fuels:
+a. Cryogenic fuels
+b. Jet fuel
+c. No hypergolic fuels
+
+2. Profile of the vehicle will be aerodynamic with the following dimensions:
+a. 140 foot length
+b. 60 foot wingspan
+c. 20 foot outside diameter for the payload bay/fuselage
+d. Total weight - about 1 million lbs
+
+3. Payload capability:
+a. 20,000 Ibs to low earth orbit (LEO)
+b. 5,000 Ibs to GEO orbit

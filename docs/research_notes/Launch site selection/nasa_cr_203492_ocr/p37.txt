@@ -1,0 +1,44 @@
+where people said, "Isn't there something that you could push off that thing to get
+something in orbit to do just more than take off and land?"
+
+MR. RODRIGUEZ: But, Marlowe, wouldn't you entertain the notion that perhaps
+taking a 300 knot MagLift train is, you know, going to -- what we are going to do
+with nearly Mach |, that is not necessarily a 2X linear process. There's probably
+a lot more involved in making that vertical, that it may not be as state of the art
+as we like to think.
+
+MR. CASSETTI: We kind of answered that question by looking at if you've got
+some investors out there who want to go invest some money, we want to give
+them a good enough reason so that they don't go to jail, like the guy who was
+playing hedged bonds in Orange County, because he was being fiscally
+irresponsible. We want to give them enough ammunition so they won't go to jail
+for taking somebody's money, you know, and pushing it down a rat hole. So
+you've got to make a meaningful enough prototype to get people to climb on
+board this and feel that they're doing it with an intelligent decision.
+
+MR. HANEY: Either your prototype has to be more complete or your
+development schedule has to stretch out, so that in the development schedule,
+you allow a prototype development process. In other words, you say, "Okay,
+well, I'm going to build a system now and I'm not going to go to the full velocity.
+I'm going to go to partial velocity. I'm going straight. Now | got to go up a
+mountain at an incline." You know, making that turn from level to 45 or 20
+degrees magnetically levitated is going to be a challenge.
+
+MR. TURMAN: Bob Turman from Sandia. | agree that the statement that you
+made earlier, that magnetic levitation has been demonstrated and magnetic
+acceleration has been demonstrated. The two of them together, the combination
+that we're seeing here, | don't think has been demonstrated. Certainly not in an
+engineering sense. So maybe one approach to this prototyping would be an
+incremental prototyping where the first thing | would do is demonstrate the
+MagLev for the vehicle and an acceleration of three Gs or on that order. Do that
+in a scale of a couple of hundred meters, that's a fairly reasonable vehicle, a
+fairly -- maybe a 500 kilograms or something like that, that's a fairly reasonable
+scale, and probably the facility, the launcher cost is like $10 million, | would
+guess. If we do that first, just demonstrate that you can levitate it, you can
+stabilize it, you can accelerate it, that would be a big step beyond what Trans
+Rapid does with their teaching of their MagLev vehicles now. The next step then
+would be to take that vehicle, put a rocket on it, then use that same launcher with
+the rocket stage and use it as a suborbital, then you could use that same test
+facility to look at the separation issues. | would do that all outside the tunnel. If
+we were successful there, maybe put a big tube around it and look at the
+aerodynamics. That's probably three or four steps, and | don't think you could do

@@ -1,0 +1,42 @@
+Technical risk reduction, and this sort of begs the question that Mr. Chisholm and
+some of the other people have addressed and along with the question of Lewis
+Carroll, where do we want to go? What is a prototype concept definition?
+What's the standard? What's the sizing of it going to be?
+
+And more importantly, if we are going to have a low cost demo, what are the
+scalability issues? What is the cost of it? What is the schedule feasibility? |
+don't think this has really been addressed and some of my predecessors here
+sort of said the same thing, that there is much concern about this. It is not a 2X
+linear extrapolation from a 300 to a 600, and scalability is a big problem.
+Everything I've addressed mostly in my life I've been bedeviled by scalability
+issues with the exception of the SMES program, which turns out to be 100
+percent scalable plus support.
+
+Cost factors. My friend here, Ralph, from Merrick has identified that costs are a
+humongous problem and a lot of areas remain to be identified, including the
+power requirements. Chuck had spoke to the fact that -- Chuck Oberly, that
+there are other ways of achieving power besides SMES. | would agree in the first
+prototype, SMES certainly is going to be a very expensive item if it's going to be
+used as a power source for this program. On the other hand, if you went back to
+the ground base free electron laser program, the original concept there was that
+utilities would use any SMES system as an asset in their systems with the
+availability of peaking power being made available to the government for their
+precise requirements and applications, so there might be a system that can be
+co-shared with the local utility grid and they would be willing to take advantage of
+that capability in some of the off-usage periods of time.
+
+ENVIRONMENTAL
+
+OVERFLIGHT/FLIGHT TRAJECTORY
+
+LAUNCH GO/NO-GO
+
+AERODYNAMICALLY FLIGHT CAPABLE
+
+Risk assessment, it's both a legal problem and a technical problem, and the
+launch orbit overflight considerations are a significant part of that. You're going
+to a direct, essentially, ballistic launch. You're over, say, White Sands for a very
+temporary period of time. If you go to an aerodynamically flight capable system
+with a lower trajectory, then you've got to look at the launch go, no-go criteria.
+What are the orbits? How do you control it? And Mr. Chisholm addressed some
+of those, and | thought he did it well.

@@ -1,0 +1,44 @@
+more electrical power to increase the magnetic. Is that too much? |s that over
+the limit? Is really my question.
+
+MR. TURMAN: Well, that's probably another 30 percent or so in power. Now,
+what we're looking at scaling from right now is about a factor of five or something
+like that, scaling in power from where the magnetic propulsion technologies feels
+comfortable, so if your scaling has a factor of five or six or seven, it may not be
+that much of a technology step.
+
+MR. HOWELL: Joe Howell, NASA Marshall. We ran the pyramid studies on this
+to launch with a pure rocket vehicle and that’s one of the charts that John has
+been showing and the optimum angle for launch that we came up with is around
+60 to 70 degrees. It drops off a little bit if you go straight up, and not a whole lot,
+though, and then it drops if you go -- veer hard on, it drops away. The optimum
+angle, just getting the mass to orbit, is around 60 to 70.
+
+UNIDENTIFIED SPEAKER: For payload fraction to orbit, right?
+
+MR. HOWELL: Right.
+
+DR. SIEBENHAAR: The amount of payload basis?
+
+MR. HOWELL: Okay. The amount of payload to orbit just based on launching at
+600 miles an hour at 10,000 foot output, just looking at the velocity and altitude
+and varying angles, and the angle came out at about 60 to 70 degrees.
+
+MR. CASSETTI: Do you know what the losses are taking the -- if you keep that
+setup to go into a polar orbit, you've got the track going to the south, let's say,
+
+and you want to now go to an equatorial orbit or launch to the east, do you know
+what the payload losses are for that?
+
+MR. HOWELL: Okay. We ran some numbers on that also, and launching due
+east from like 33 degrees latitude, say, was putting up 39,000 pounds to orbit, if
+we went over to about 20 from that, plane change to about 20 degrees, it was
+about five, 6,000 pound loss in payload to make that plane change, and this was
+a purely rocket powered plane change, no lift to body effect at all.
+
+MR. CASSETTI: 5,000 off 20,000?
+MR. HOWELL: About 5,000 off of 39,000.
+MR. CASSETTI: Of the 39,000?
+
+MR. HOWELL: Right. Five to 6,000 off of the 39. We did not look going all the
+way to polar on there. That would be quite a number to go all the way to polar.

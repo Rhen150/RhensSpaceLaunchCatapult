@@ -1,0 +1,4 @@
+Chimborazo                   cost  1731.1  heading 107.0  station  4513 m  release  6511 m at 30.0 deg  at grade     0 m  embankment   790 m (max 14.7)  steel  6370 m  max 1463.1 m  pad 26.0
+Kilimanjaro (Kibo)           cost  1606.3  heading 150.0  station  4355 m  release  6248 m at 30.0 deg  at grade     0 m  embankment   990 m (max 14.7)  steel  6170 m  max 772.5 m  pad 47.9
+Pico de Orizaba              cost  1406.3  heading  80.0  station  2999 m  release  4973 m at 30.0 deg  at grade    80 m  embankment  1310 m (max 14.8)  steel  5770 m  max 1315.7 m  pad 27.7
+wrote docs\reference_images\align_profiles_v300_sag0.35g_crest0.25g.png

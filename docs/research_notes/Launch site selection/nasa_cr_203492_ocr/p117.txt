@@ -1,0 +1,50 @@
+The fifth major topic area covered the Flight Vehicle Development and System
+Integration. The panel determined that schedule and cost considerations for
+development of the flight vehicle, the definition and development of the other
+system elements, and the overall system integration process were not sufficiently
+understood and required significant study, in both technical and programmatic
+terms.
+
+Finally, the Development and Integration panel concluded that the concept was
+viable, however, there are several issues to be addressed relative to an
+optimistic, single-user driven schedule. There needs to be effort dedicated to a
+stringent assessment of technology readiness vs. risk and the resultant schedule
+impacts; the need to clearly and comprehensively define system, element, and
+component level requirements early on; and the performance of a set of critical
+trade studies, such as exit velocity, weight vs. speed, manned vs. unmanned,
+and vehicle type; as well as those that are derived from addressing the topics
+detailed above.
+
+Breakout Session #3 -- Construction and Engineering
+
+The Construction and Engineering panel consisted of a balanced and broad
+spectrum of organizations and focus areas: E/A and construction firms with
+focus on engineering design, construction, and operational systems;
+government agencies with a system/market/programmatic focus; higher
+education (academia) with a systems engineering and feasibility support focus;
+mining firms with focus areas in geology and tunnel technology; and
+geotechnical/environmental with a siting focus.
+
+This panel addressed four areas: technical feasibility, economic feasibility;
+programmatic feasibility; and open issue definition. To address these areas the
+panel developed a set of assumptions and groundrules and applied them to two
+theoretical cases based on vehicle style (ballistic vs. aerodynamic), facility
+descriptions (size, inclination, tunnel type), and system elements included in the
+assessment. These two cases are summarized:
+
+CASE |:
+
+e 40-50 degree inclined;
+
+e 10 meter tunnel bored in bedrock; and
+
+e aballistic, 3 meter RLV with vertical landing capability
+
+CASE Il:
+
+e 20 degree inclination;
+
+e 37 meter diameter ‘cut-and-cover’ tunnel with adjacent (<2 miles) landing site;
+and
+
+e anaerodynamic, 30 meter RLV

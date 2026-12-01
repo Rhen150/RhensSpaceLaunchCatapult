@@ -1,0 +1,45 @@
+Page 6
+
+Ground System Topography:
+
+The MagLifter site must have specific characteristics for the ground support system. Those
+topographic features and distances from the launch tunnel depend on final configuration and
+composition of elements of the ground system and operational senario. Initial criteria are as follows.
+Additional criteria will be developed as the ground system definition evolves.
+
+1. There must be contiguous flat areas for support system facilities, including flight vehicle
+processing, and vehicle, equipment, fuels and other storage within an easily transportable distance
+to the launch tunnel entrance.
+
+2. There must be flat to gradual inclines for power systems: power generation and storage
+facilities and for the interface with the power grid. This area may be several miles from the launch
+site.
+
+3. There must be a flat area for one or more runways properly oriented with the prevailing
+wind directions: generally W-NW in winter, W-SW in summer. These runways must serve the
+
+Mag Lifter flight vehicle, support, supply, and emergency aircraft (fixed wing and rotor).
+
+4. There must be sufficient accessable area for emergency support facilities. These facilities
+will be at the launch site, at normal runways, and down range at the emergency abort landing site.
+
+Mountain Environment:
+There are certain criteria that the enviornment must sustain for normal and emergency contingencies:
+
+1. The top of the launch-site mountain should be above tree line to prevent fires from the
+flames from the rocket engines during normal launches and emergency-aborted operations.
+
+2. Down range (the distance to be detemined), in the direction of the launch trajectory, the
+land should be bare of trees and forests to prevent forest fires in case of emergency-aborted flights.
+
+3. The area used for fuel and power storage should be free of trees to limit accidental fires.
+
+4. Wetlands at the base of mountains should be minimal in area to avoid costly construction
+and maintenence costs.
+
+5. Landslide- and snowslide-prevalent areas must be avoided.
+Weather and Climate:
+Although weather and climate extremes should be avoided, almost all mountain environments with
+
+sufficient height, relief, and other attributes to satisfy launch criteria will have some extremes in
+wind, temperature, cloud, and precipitation conditions. The following are desireable criteria:

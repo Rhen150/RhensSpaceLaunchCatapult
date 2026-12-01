@@ -1,0 +1,39 @@
+obvious engineering design, construction and operation interface. We had one
+government representative. His focus was more on the systems, programmatic
+side, the marketing side. One from the educational community. His interest
+focus was systems engineering, and offered to do some facility feasibility
+support. One mining company, obviously, from the tunneling and geology side.
+We feel we had our bases covered there. One geotechnical/environmental firm
+addressing those issues, so | believe it was a good cross-section to be looking at
+the engineering and construction. We wanted to answer the following four
+questions:
+
+ANSWER THE FOLLOWING:
+TECHNICAL FEASIBILITY
+
+ECONOMIC FEASIBILITY
+
+PROGRAMMATIC FEASIBILITY
+
+OPEN ISSUES
+
+| think John Mankins said it best at end of the session this morning, we need to
+look at technical feasibility, economic feasibility and programmatic issues, and
+also any open issues and what are the next steps, so that's kind of how we
+approached it.
+
+We've got two cases. These are the assumptions or the ground rules, if you will.
+Case one, we're going to build this thing on bedrock. Fracturing of material in
+rock was obviously going to be an issue, so we needed to identify an area where
+we can actually mount this thing in bedrock. SMES, we left that to the other
+group, is feasible and we assumed that it was furnished -- it's not in our cost. In
+a minute we're going to show you engineering and construction costs. It does
+not include the SMES. It includes the facilities for the SMES. Many people
+talked about the market, but we just went ahead and assumed there is the
+market to support full-scale deployment. We just said if we get wrapped up in
+thiemarketing discussion, we will never address our issue of what we were
+assigned to do. We looked at 5,000 pounds LEO for | think, John, in your case,
+we went back and chatted with you briefly, but | think we used the Mach Il
+vehicle to satisfy this particular case of 5,000 pounds, because when you look at
+John's analysis, he's got several vehicles there, not just a Mach II, but a Mach |
+and a Mach Ill, and so forth.

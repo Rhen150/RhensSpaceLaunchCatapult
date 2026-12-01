@@ -1,0 +1,43 @@
+MR. CASSETTI: See, that's the problem we get into is you tend to -- there's a
+tendency to be two classes of satellites. Those that like to be in equatorial orbits
+and those that like to be in high inclination.
+
+MR. HOWELL: Right.
+
+MR. CASSETTI: And those are not mutually exclusive for this, but there's a big
+cost here.
+
+UNIDENTIFIED SPEAKER: If you have an aerodynamic vehicle, particularly if
+you have a combined cycle or an air breather engine in there, there might be
+quite a bit of maneuvering ability which would help with the question that you had
+about being able to come to the full range. So a hybrid vehicle might be a good
+thing to look at.
+
+UNIDENTIFIED SPEAKER: I'd like to add that 600 miles per hour, a relative
+cost in delta v feet per second is small in terms of air propulsion, air frame.
+We're talking about 5,000 to 39,999 is a small penalty. The real problem comes
+in is like typically when you have to dog-leg around Cuba or something like that,
+or polar orbit, you pay a penalty to do that, because your velocity time to do that
+dog-leg is high. And so, again, there's trades. If you're vertically launched and
+you come out at four or 5,000, 6,000 feet per second, then you have an
+inclination or not inclination, but a pitch angle problem, that is the flight path
+angle is more of a detriment than it is at 600 miles per hour, and you'd rather be
+down around probably 45 to 30 degrees is where the optimum trajectory point
+would be, but to make a plane change, 90 degrees is perfect, so that gets into
+some issues in terms of the best way to implement this technology.
+
+MR. BLOW: Any other points to made? Yes, Gary?
+
+MR. RODRIGUEZ: I'd like to suggest maybe a possibility for an evolutionary
+delivery might be able to bring in our schedules, and that would be considering
+that electromagnetics might be our ultimate objective, that we might simplify the
+track and simplify recovery from the crash inside the slot or the tunnel, by going
+with a straight rail, and then taking the sled or shuttle part of this thing, and
+putting like four big turbo fans on that thing, and then using it in the ground effect
+mode to move that thing, and just use a straight jet. | mean, you carry enough
+fuel on board to move this 100, 200,000 pound thing to try to get that exit velocity
+and then let it light-off the other side and come down the rail to decelerate, and it
+might speed up this whole process and we're not sitting here with commutators
+and armatures and everything else strung up and down miles and miles to
+alleviate us buying billions of dollars worth of storage and et cetera. You know, it
+may bring the economics to us and make the possibilities.

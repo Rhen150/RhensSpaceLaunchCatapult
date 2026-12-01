@@ -1,0 +1,44 @@
+pretty fast. So once again, it's a question of doing a quick OPS decision to make
+sure that the framework we're talking about is the most efficient one. | think that
+probably what will come up is that you will need more thrust and more engines
+than you can easily get out of a set of jet engines to do it on a short time frame.
+A jet just doesn't accelerate at three Gs, but we may not have to accelerate at
+three Gs either if we get a long enough runway, so | think we need to look at
+that.
+
+MR. RODRIGUEZ: Well, especially, | take it, it takes cost out of some capital
+items and puts them elsewhere, and | think also you eliminate, you reduce the
+cost per mile of this thing, so maybe you can afford at a lower cost to build a
+couple of more miles of it or so. Because the objective, as | see it, is not
+necessarily even to build a magnetic technology. What | see as the objective is
+low cost to orbit, and so | see things like this one to four percent gross liftoff
+weight is our payload, that sort of thing. If this is going to be a problem, we've
+got to work on those little numbers and get those in the larger numbers, two digit
+numbers, that sort of thing, and so it's like | don't want to see us lose our
+objective, which is to get to market quickly, turn a profit as soon as we can
+without getting crazy about it, and then we could work out an evolution delivery
+of even better technologies.
+
+DR. BLOW: | know John Mankins isn't here, but he's talked about before about
+having | would call maybe not innovative, but maybe alternative concepts to get
+the job done that don't necessarily depend on the electromagnetic substances,
+so maybe that's, at least, one to put in a notebook and kick it around. Anybody
+else want to bring up another question altogether?
+
+UNIDENTIFIED SPEAKER: My assumption here is that the tunnel costs are
+proportional to volume, which is proportional to the square of the radius, and |
+think your presentation was driven by the aerodynamic vehicle. Does this argue
+for some study on variable configuration? Variable means, it's very narrow
+through the tunnel and opens up to the air, or has that already been --
+
+DR. BLOW: For air flow advancement you're talking about?
+
+UNIDENTIFIED SPEAKER: Well, to keep the tunnel diameter radius small, but
+then once it leaves the tunnel, it needs to be aerodynamic.
+
+MR. CHRISTIE: | think it needs to be looked at. | mean, the sensitivity is a
+dollar per cubic meter of soil removed or rock removed, that was kind of the
+number we used. So if you can reduce that, obviously then you'll reduce the
+cost. On the other case, we didn't have a tunnel. We had a cover, and then you
+may notice that the costs were cut in half, rough order of magnitude cut in half,
+so, yes, | do think we need to look at that.
