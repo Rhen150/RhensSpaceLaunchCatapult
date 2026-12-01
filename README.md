@@ -1,10 +1,13 @@
-# LaunchCatapult (working name)
+# Rhen's Space Launch Catapult
+
+By Rhen (GitHub [Rhen150](https://github.com/Rhen150)). The mod's id in KSA and StarMap is `LaunchCatapult`.
 
 A Kitten Space Agency mod: an electromagnetic launch-assist catapult that
 accelerates a rocket on a sled up a mountainside before it flies on its own
 engines.
 
-Status: research and Blender concept modules. No game code yet.
+Status: a working StarMap mod for KSA 2026.11.16.5901. The sled is a launch site, holds the craft and
+releases it at the top of the pull-up; the first launches off it worked end to end on 2026-11-16.
 
 ## Layout
 
