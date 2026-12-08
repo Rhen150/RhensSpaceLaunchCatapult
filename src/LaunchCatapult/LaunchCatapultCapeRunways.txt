@@ -1,0 +1,5 @@
+# The Cape airfield's runways, end to end (tools/make_cape_extras.py; read by src/LaunchCatapult/Cape.cs).
+# name lat_a lon_a height_a lat_b lon_b height_b   (degrees; metres above sea level, the fitted centre line)
+Cape_09R_27L 28.586920194 -80.543729187 17.27 28.586920194 -80.500753354 3.94
+Cape_09L_27R 28.590962594 -80.543729187 16.07 28.590962594 -80.500753354 3.15
+Cape_06_24 28.594106683 -80.541682718 14.35 28.605335573 -80.519529086 2.15

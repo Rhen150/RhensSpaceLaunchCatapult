@@ -9,6 +9,12 @@
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
     <Version>0.1.0</Version>
+    <!-- LightPoints.cs fills Vulkan structures through pointers. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- No build-machine path inside the DLL: it ships in the public Cape airfield package (2026-12-08). -->
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=/src/LaunchCatapult</PathMap>
+    <DebugType>embedded</DebugType>
     <KsaDir Condition="'$(KsaDir)' == ''">C:\Program Files\Kitten Space Agency\</KsaDir>
     <StarMapDir Condition="'$(StarMapDir)' == ''">$(USERPROFILE)\Tools\StarMap\</StarMapDir>
   </PropertyGroup>
@@ -20,6 +26,8 @@
     <None Update="LaunchCatapultTrack.txt" CopyToOutputDirectory="Always" />
     <None Update="LaunchCatapultClear.txt" CopyToOutputDirectory="Always" />
     <None Update="LaunchCatapultSledGhost.txt" CopyToOutputDirectory="Always" />
+    <None Update="LaunchCatapultLights.txt" CopyToOutputDirectory="Always" />
+    <None Update="LaunchCatapultCape*.txt" CopyToOutputDirectory="Always" />
     <None Update="Meshes\**\*.glb" CopyToOutputDirectory="Always" />
     <None Update="Textures\**\*.png" CopyToOutputDirectory="Always" />
   </ItemGroup>
@@ -37,6 +45,15 @@
     <Reference Include="$(KsaDir)BepuUtilities.dll" Private="false" />
     <!-- KeyHash, the key of the ground clutter dictionaries (Clutter.cs). -->
     <Reference Include="$(KsaDir)Planet.Render.Core.dll" Private="false" />
+    <!-- Drawing the light points (LightPoints.cs): the game's Vulkan layer and shader compiler. -->
+    <Reference Include="$(KsaDir)Planet.Core.dll" Private="false" />
+    <Reference Include="$(KsaDir)Brutal.Vulkan.dll" Private="false" />
+    <Reference Include="$(KsaDir)Brutal.Vulkan.Abstractions.dll" Private="false" />
+    <Reference Include="$(KsaDir)Brutal.Vulkan.Vma.dll" Private="false" />
+    <Reference Include="$(KsaDir)Brutal.ShaderC.dll" Private="false" />
+    <Reference Include="$(KsaDir)Brutal.Memory.dll" Private="false" />
+    <Reference Include="$(KsaDir)Brutal.Render.Mesh.dll" Private="false" />
+    <Reference Include="$(KsaDir)Brutal.Interop.dll" Private="false" />
     <Reference Include="$(StarMapDir)StarMap.API.dll" Private="false" />
     <Reference Include="$(StarMapDir)0Harmony.dll" Private="false" />
   </ItemGroup>

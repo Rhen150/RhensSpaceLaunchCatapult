@@ -38,6 +38,8 @@ TURN_PAD = (150.0, 85.0)    # length along the runway, outer edge from the centr
 APRON_NEAR = 190.0
 APRON_SIZE = (420.0, 220.0)
 TAXI_HALF = 15.0
+TAXI_FLARE = (20.0, 45.0)   # the taxiway is this much wider (each side) at the runway's edge, narrowing over this length
+TAXI_MOUTH = TAXI_HALF + TAXI_FLARE[0] + 0.3    # half the gap in the runway's parapet or kerb: the flare and its kerb
 COLLIDER_REACH = 250.0
 
 TDZ_GAUGE = 9.0         # half the 18 m between the inner sides of the aiming point and touchdown zone markings
@@ -143,6 +145,15 @@ class Airfield:
         mb.hexa([(u0, v0, zb(u0, v0)), (u1, v0, zb(u1, v0)), (u1, v1, zb(u1, v1)), (u0, v1, zb(u0, v1)),
                  (u0, v0, zt(u0, v0)), (u1, v0, zt(u1, v0)), (u1, v1, zt(u1, v1)), (u0, v1, zt(u0, v1))], mat)
 
+    def outside_mouth(self, u0, u1, v):
+        """The parts of a bay's edge (u0 to u1, at v) that are not in the mouth of the apron taxiway. The runway's
+        parapet and kerb stop there. They used to run straight across it: a wall between the runway and the hangars
+        (owner, 2026-12-04). tools/open_taxiway_mouth.py makes the same cut in an export already written."""
+        if v * self.sd <= 0:
+            return [(u0, u1)]
+        a, b = self.uc - TAXI_MOUTH, self.uc + TAXI_MOUTH
+        return [(x0, x1) for x0, x1 in ((u0, min(u1, a)), (max(u0, b), u1)) if x1 - x0 > 0.01]
+
     def mark(self, u0, u1, v0, v1, mat="paint_white"):
         """Painted marking on the runway surface, split at stations and the crown so it lies flat."""
         if u0 > u1:
@@ -243,10 +254,12 @@ class Airfield:
         open_hi, open_lo = gap and road["runway_gate"]["side"] > 0, gap and road["runway_gate"]["side"] < 0
         for va, vb, open_ in ((hi - 1.2, hi, open_hi), (lo, lo + 1.2, open_lo)):
             if not open_:
-                self.strip(mb, u0, u1, va, vb, 0.3, 0.0, "concrete_dark")
+                for ua, ub in self.outside_mouth(u0, u1, va):
+                    self.strip(mb, ua, ub, va, vb, 0.3, 0.0, "concrete_dark")
         for va, vb, open_ in ((hi - 1.9, hi - 1.3, open_hi), (lo + 1.3, lo + 1.9, open_lo)):
             if not open_:
-                self.strip(mb, u0, u1, va, vb, 0.012, 0.0, "grating")
+                for ua, ub in self.outside_mouth(u0, u1, va):
+                    self.strip(mb, ua, ub, va, vb, 0.012, 0.0, "grating")
         if a.dl > 3.0:
             mb.beam((u0, hi + 0.1, a.ze - 0.1), (u0, hi + a.dl, a.ze - a.dl), 0.6, 0.5, "concrete_dark")
         if a.dr > 3.0:
@@ -272,7 +285,8 @@ class Airfield:
             self.strip(mb, u0 + 0.03, u1 - 0.03, va, vb, -PAVE, zb, "concrete")
         # phase 3: parapets, edge fascia, longitudinal webs under the slab
         for va, vb in ((hi - 0.5, hi), (lo, lo + 0.5)):
-            self.strip(mb, u0, u1, va, vb, 1.1, 0.0, "concrete_dark")
+            for ua, ub in self.outside_mouth(u0, u1, va):
+                self.strip(mb, ua, ub, va, vb, 1.1, 0.0, "concrete_dark")
         for vw in np.arange(lo + 8.0, hi - 7.9, 8.0):
             mb.hexa([(u0, vw - 0.5, self.zc(u0) - DECK_BOT - 1.4), (u1, vw - 0.5, self.zc(u1) - DECK_BOT - 1.4),
                      (u1, vw + 0.5, self.zc(u1) - DECK_BOT - 1.4), (u0, vw + 0.5, self.zc(u0) - DECK_BOT - 1.4),
@@ -835,13 +849,24 @@ class Airfield:
             print(f"WARNING: ground stands {over:.1f} m above the apron deck")
         # stub taxiway from the runway edge, widening at the runway
         ze = self.zs(uc, FORM)
+
+        def rise(u, vabs):
+            """How far the taxiway stands above its own level section at (u, vabs from the centre line). Its end
+            lies on the runway's edge, and that edge climbs with the runway (1.5 % at Kilimanjaro): 0.5 m from one
+            side of a 70 m mouth to the other. Drawn level, the end stood that much off the edge, a step hidden
+            behind the parapet (owner, 2026-12-04: "make it so the road is seamless"). The difference is taken
+            out over the flare. tools/open_taxiway_mouth.py does the same to an export already written."""
+            return (self.zs(u, FORM) - ze) * max(0.0, 1.0 - (vabs - FORM) / TAXI_FLARE[1])
+
+        def T(u, y, t, off=0.0):
+            return (u, y, t + rise(u, abs(y)) + off)
         n = 15
         secs = []
         worst = -1e9
         for k in range(n + 1):
             t = k / n
             v = sd * (FORM + (APRON_NEAR - FORM) * t)
-            w = TAXI_HALF + 20.0 * max(0.0, 1.0 - (APRON_NEAR - FORM) * t / 45.0)
+            w = TAXI_HALF + TAXI_FLARE[0] * max(0.0, 1.0 - (APRON_NEAR - FORM) * t / TAXI_FLARE[1])
             top = ze + (lv - ze) * t
             gs = [self.g1(uc + o, v) for o in (-w, 0.0, w)]
             worst = max(worst, max(gs) - top)
@@ -852,17 +877,17 @@ class Airfield:
             lo, hi = ((va, wa, ta, ba), (vb, wb, tb, bb)) if va < vb else ((vb, wb, tb, bb), (va, wa, ta, ba))
             (ya, wa_, ta_, ba_), (yb, wb_, tb_, bb_) = lo, hi
             mb.hexa([(uc - wa_, ya, ba_), (uc + wa_, ya, ba_), (uc + wb_, yb, bb_), (uc - wb_, yb, bb_),
-                     (uc - wa_, ya, ta_ - 0.06), (uc + wa_, ya, ta_ - 0.06), (uc + wb_, yb, tb_ - 0.06), (uc - wb_, yb, tb_ - 0.06)], "concrete")
-            mb.hexa([(uc - wa_, ya, ta_ - 0.06), (uc + wa_, ya, ta_ - 0.06), (uc + wb_, yb, tb_ - 0.06), (uc - wb_, yb, tb_ - 0.06),
-                     (uc - wa_, ya, ta_), (uc + wa_, ya, ta_), (uc + wb_, yb, tb_), (uc - wb_, yb, tb_)], "asphalt")
-            mb.hexa([(uc - 0.2, ya, ta_), (uc + 0.2, ya, ta_), (uc + 0.2, yb, tb_), (uc - 0.2, yb, tb_),
-                     (uc - 0.2, ya, ta_ + 0.03), (uc + 0.2, ya, ta_ + 0.03), (uc + 0.2, yb, tb_ + 0.03), (uc - 0.2, yb, tb_ + 0.03)], "paint_yellow")
+                     T(uc - wa_, ya, ta_, -0.06), T(uc + wa_, ya, ta_, -0.06), T(uc + wb_, yb, tb_, -0.06), T(uc - wb_, yb, tb_, -0.06)], "concrete")
+            mb.hexa([T(uc - wa_, ya, ta_, -0.06), T(uc + wa_, ya, ta_, -0.06), T(uc + wb_, yb, tb_, -0.06), T(uc - wb_, yb, tb_, -0.06),
+                     T(uc - wa_, ya, ta_), T(uc + wa_, ya, ta_), T(uc + wb_, yb, tb_), T(uc - wb_, yb, tb_)], "asphalt")
+            mb.hexa([T(uc - 0.2, ya, ta_), T(uc + 0.2, ya, ta_), T(uc + 0.2, yb, tb_), T(uc - 0.2, yb, tb_),
+                     T(uc - 0.2, ya, ta_, 0.03), T(uc + 0.2, ya, ta_, 0.03), T(uc + 0.2, yb, tb_, 0.03), T(uc - 0.2, yb, tb_, 0.03)], "paint_yellow")
             for sg in (-1.0, 1.0):          # phase 3: kerbs
-                mb.hexa([(uc + sg * wa_ - 0.3, ya, ta_), (uc + sg * wa_ + 0.3, ya, ta_), (uc + sg * wb_ + 0.3, yb, tb_), (uc + sg * wb_ - 0.3, yb, tb_),
-                         (uc + sg * wa_ - 0.3, ya, ta_ + 0.3), (uc + sg * wa_ + 0.3, ya, ta_ + 0.3), (uc + sg * wb_ + 0.3, yb, tb_ + 0.3), (uc + sg * wb_ - 0.3, yb, tb_ + 0.3)], "concrete_dark")
+                mb.hexa([T(uc + sg * wa_ - 0.3, ya, ta_), T(uc + sg * wa_ + 0.3, ya, ta_), T(uc + sg * wb_ + 0.3, yb, tb_), T(uc + sg * wb_ - 0.3, yb, tb_),
+                         T(uc + sg * wa_ - 0.3, ya, ta_, 0.3), T(uc + sg * wa_ + 0.3, ya, ta_, 0.3), T(uc + sg * wb_ + 0.3, yb, tb_, 0.3), T(uc + sg * wb_ - 0.3, yb, tb_, 0.3)], "concrete_dark")
         # phase 2/4 on the stub taxiway (ICAO 5.2.10 pattern A, 5.3.17, 5.3.18, 5.3.23, 5.4.2)
         def taxi(vabs):         # half width and surface height at vabs from the runway centreline
-            return (TAXI_HALF + 20.0 * max(0.0, 1.0 - (vabs - FORM) / 45.0), ze + (lv - ze) * (vabs - FORM) / (APRON_NEAR - FORM))
+            return (TAXI_HALF + TAXI_FLARE[0] * max(0.0, 1.0 - (vabs - FORM) / TAXI_FLARE[1]), ze + (lv - ze) * (vabs - FORM) / (APRON_NEAR - FORM))
         for j in range(4):      # holding position: two solid lines on the apron side, two broken on the runway side
             vabs = HOLD - j * 0.3
             w, zt = taxi(vabs)
@@ -885,12 +910,14 @@ class Airfield:
             while vabs < APRON_NEAR - 5.0:
                 w, zt = taxi(vabs)
                 for sg in (-1.0, 1.0):
-                    self.elevated(mb, uc + sg * w, sd * vabs, "light_blue", zoff=0.3, z=zt)
-                self.inset(mb, uc + 0.5, sd * vabs, "light_green", "light_green", z=zt)
+                    self.elevated(mb, uc + sg * w, sd * vabs, "light_blue", zoff=0.3, z=zt + rise(uc + sg * w, vabs))
+                self.inset(mb, uc + 0.5, sd * vabs, "light_green", "light_green", z=zt + rise(uc + 0.5, vabs))
                 vabs += 15.0
         slope = (lv - ze) / (APRON_NEAR - FORM)
         phi = math.atan(slope * sd)
         M = self.Mroot @ Matrix.Translation((uc, sd * (FORM + APRON_NEAR) / 2, (ze + lv) / 2 - 0.5)) @ Matrix.Rotation(phi, 4, "X")
+        # One box down the taxiway's middle. It does not cover the flare or follow the end's twist: tools/fit_colliders.py,
+        # which tools/make_ksa_mod.py runs, lays boxes on the drawn pavement where this one is off it or missing.
         self.cols.append((M, (0, 0, 0), (TAXI_HALF, (APRON_NEAR - FORM) / 2 / math.cos(phi), 0.5), "taxiway", None, None))
         self.count("taxiway slope %", round(100 * slope, 2))
         # road ramp down to natural ground
@@ -1022,7 +1049,10 @@ class Airfield:
         B = self.B
         mb = B.MB()
         W2, D, H, DH, DW = 60.0, 85.0, 30.0, 24.0, 50.0
-        mb.box(-W2, W2, 0.0, D, 0.0, 0.15, "concrete")
+        # The floor and the door rail are flush with the apron (2 and 3 cm): they were 0.15 and 0.30 m, two steps in
+        # the way of a craft rolling in (owner, 2026-12-04). tools/flush_hangar_door.py does the same to an export
+        # already written and finds them by these heights, so change both together.
+        mb.box(-W2, W2, 0.0, D, 0.0, 0.02, "concrete")
         mb.box(-W2, W2, D - 0.6, D, 0.0, H, "building")
         for sg in (-1.0, 1.0):
             mb.box(min(sg * W2, sg * (W2 - 0.6)), max(sg * W2, sg * (W2 - 0.6)), 0.0, D, 0.0, H, "building")
@@ -1043,10 +1073,10 @@ class Airfield:
                 xa = sg * (W2 + 2.0 + k * 26.0)
                 xb = sg * (W2 + 27.0 + k * 26.0)
                 y0 = -0.9 - k * 0.7
-                mb.box(min(xa, xb), max(xa, xb), y0 - 0.25, y0 + 0.25, 0.3, DH + 0.2, "building_dark")
+                mb.box(min(xa, xb), max(xa, xb), y0 - 0.25, y0 + 0.25, 0.03, DH + 0.2, "building_dark")
             for xp in (W2 + 28.0, W2 + 53.5):
                 mb.ibeam((sg * xp, -1.0, 0.0), (sg * xp, -1.0, DH + 0.2), 0.6, 0.6, "steel")
-        mb.box(-W2 - 54.0, W2 + 54.0, -1.9, -0.3, 0.0, 0.3, "concrete_dark")
+        mb.box(-W2 - 54.0, W2 + 54.0, -1.9, -0.3, 0.0, 0.03, "concrete_dark")
         if B.FITTINGS:          # phase 4: roof vents, side door, wall lights
             for y in np.arange(12.0, D - 5, 18.0):
                 mb.box(-2.0, 2.0, y - 3.0, y + 3.0, H + 3.2, H + 4.4, "steel_light")

@@ -39,7 +39,10 @@ The Blender step writes `export/` for the site `kilimanjaro` and `export_<site>/
 - Colliders are oriented boxes: `center` and `half` in the object's frame, `quat_wxyz`, and
   `euler_xyz` (KSA's Collider2Asmb, Blender "XYZ" order, checked against the game's own pad file).
   KSA has no mesh collider. A craft only collides with the nearest launch-pad landmark within 300 m,
-  so every object carries colliders out to 250 m from its anchor and neighbours overlap.
+  so every object carries colliders out to 250 m from its anchor and neighbours overlap. That covered
+  an object's own family only (runway pieces carried runway boxes, not the taxiway's); since
+  2026-12-04 `tools/fit_colliders.py` gives every box to every piece that can be the nearest. See
+  "Collision on everything that is drawn" below.
 - UVs are divided by each material's tile size, so each texture maps 0..1 once per tile.
 
 ## Into the game
@@ -62,6 +65,55 @@ The Blender step writes `export/` for the site `kilimanjaro` and `export_<site>/
 
 The whole facility is 78 objects, 1,160 meshes, 44 materials, 8,629 boxes, 2.6 million triangles,
 222 MB. The first test set is the station, the manoeuvring deck and four track pieces (57 MB).
+
+## Wide texture sets (2026-12-05)
+
+The game's static-object shader takes position, normal and one UV, three textures per material and a repeating
+sampler, and nothing else: no vertex colours, no second texture, no noise. A repeat can only be taken out in
+the texture. `tools/make_wide_textures.py` does that for the sets in its `SETS` table: it writes
+`assets/textures/wide/<Set>_{Color,NormalGL,Roughness}.png`, each over K x K of the set's tiles with no part a
+copy of another, and `assets/textures/wide.json` ({set: K}). Its docstring has the method.
+
+Everything reads wide.json, and a set not in it is used as it came:
+
+| Who | What it does |
+|---|---|
+| `blender/build_concept.py` `_image`, `tex_material`, `terrain_tex_material` | the wide picture at K times the tile; `MATINFO` keeps the tile itself |
+| `tools/make_export_textures.py` `bake` | reads the wide set, writes it at twice the size, puts `wide: K` in `Textures/index.json` |
+| `tools/make_ksa_mod.py` | after baking, `wide_uv.apply_all`: texture coordinates divided by K |
+| `tools/make_cape_mod.py` | divides by tile and by K |
+| `tools/wide_uv.py` (run alone) | bakes the textures again and fixes the Kilimanjaro meshes in place, without a new export; touches neither `LaunchCatapultAssets.xml` nor the hulls |
+
+A mesh file remembers the K applied to it, so any of these can be run twice. To change K or the look: edit
+`SETS`, then
+
+    python tools/make_wide_textures.py --sheet <folder for before-and-after pictures>
+    python tools/wide_uv.py
+    python tools/make_cape_mod.py && python tools/check_cape_mod.py
+    ./tools/deploy.sh
+
+A Blender scene built before a set was made wide keeps its old materials (`tex_material` returns a material
+that exists); swap the image and divide the Mapping node's scale by K, or build into a new file.
+`export_cache/before_wide_2026-12-05/` has the textures and Kilimanjaro meshes from before.
+
+## A second site: the Cape airfield (2026-12-05)
+
+The Cape airfield does not come through `export_ksa.py` and `make_ksa_mod.py`. `tools/make_cape_mod.py`
+writes its own assets file (`LaunchCatapultCape.xml`, second in `mod.toml`), its own sites, spawns and
+clearing files (`LaunchCatapultCape*.txt`) and `Meshes/LC_Cape_*.glb`, which `make_ksa_mod.py` leaves alone.
+`StaticSites.cs` and `Clutter.cs` read the Cape's sites and circles after the Kilimanjaro facility's, and
+`Cape.cs` makes its launch sites. `CAPE_AIRFIELD.md`, "In the game: the placeholder", has what was learned
+about the game doing it.
+
+Since the evening of 2026-12-05 the exporter no longer builds anything itself. `blender/cape_airfield.py
+--dump export_cape_c` writes `model.npz` (triangles by material, with normals and texture coordinates in
+metres) and `model.json` (collision boxes as top-face centre, axes, sizes; launch sites; clearing circles;
+each material's tile size), and `tools/make_cape_mod.py` only cuts that into squares. Three things it does
+that the Kilimanjaro export does not need: it stops if the model uses a material `LaunchCatapultAssets.xml`
+does not have; it takes whole repeats off each triangle's texture coordinates (the model is drawn in site
+coordinates, up to 2 km from the origin, and a 0.5 m tile would otherwise put them near 4,000); and it cuts
+every mesh into parts of 21,845 triangles so indices fit 16 bits. `tools/check_cape_mod.py` reads the game
+files back and compares box tops with the drawn pavement; run it after every export.
 
 ## The sled as a launch site (`src/LaunchCatapult/Sled.cs`)
 
@@ -224,6 +276,46 @@ light are exported as plain white emissive lenses plus data:
 In the .blend the same lights already work: the PAPI lens materials read the view direction and the
 flasher materials are driven by the scene frame (press play).
 
+## The lights at night (`src/LaunchCatapult/Lights.cs`, `LightPoints.cs`, 2026-12-04)
+
+Owner: "add the lights to the kilimanjaro facility? runway roads and catapult? as well as flood
+lights around the facility".
+
+The site already has 1,613 modelled lenses. `tools/make_ksa_lights.py --export export_kilimanjaro_ksa`
+cuts them out of the exported meshes into `src/LaunchCatapult/LaunchCatapultLights.txt` (place in the
+object, facing, kind, colour; its header says how a lens's shape gives its kind). Run it again after
+every export, then `./tools/deploy.sh`. A new pole in the model lights up with no code change.
+
+In the game, once the Sun is under 4 degrees (fully on at -1):
+
+- **A glow at every lens**, drawn by the mod in the game's main pass (`LightPoints.cs`: its own two
+  shaders, compiled from strings at first use, depth-tested against the scene, added to the picture).
+  Inset lights are seen only from the side they face, so the threshold is green from the approach and
+  the runway end red from the runway. The PAPI turns from red to white at each unit's setting angle
+  and is seen only from the approach. The threshold flashers, the guard lights and the beacon run on
+  the clock. `dotnet run -c Release --project tools/ShaderCheck` compiles the shaders without the game.
+- **Real game lights** for the 123 floodlights, street lights and walkway lights, and for wall lamps:
+  one each within 900 m of the camera, and one wide light for each group of lamps (a mast, a stretch
+  of walkway) farther out. The game lights the ground itself with only its 8 strongest lights.
+
+`lights` is a KsaBridge command: it reads the state and sets any number in `Lights.Tune` in a running
+game (`Force` 1 switches the lights on in daylight). First seen in the game 2026-12-04: the runway
+reads as a runway from a few hundred metres up, and the hangar and one other building are lit by
+their floodlights.
+
+Not done, not checked:
+
+- The link road has lights only at its two gates (9 street lights). Lights along its 17 km need poles
+  in `blender/road.py`, a new export and the list tool. The same goes for any new mast.
+- Not looked at in the game yet: the apron's and the station's floodlights from near to, the track's
+  obstruction lights, the PAPI's colours on an approach, the flashers, the change at dusk and the cost
+  in frame time. The strengths in `Lights.Tune` are first guesses apart from `Gain` and `MinPx`.
+- A light's glow is hidden when the middle of its lens is hidden. A lens seen through a railing blinks.
+
+With the Moonlight mod (`..\Moonlight`, 2026-12-04) the picture's exposure is 3 times higher at night. The
+glows are drawn that much weaker (`Lights.Tune.EyeComp`), so a lamp looks the same with or without it. The
+real lights are not turned down: lit ground is brighter to eyes used to the dark.
+
 ## Fitting to the game's own ground (2026-11-16)
 
 KSA's Earth is a 4096-pixel cube map (1.5 to 3 km per pixel) plus procedural modifiers added in code, and other mods shift it again (OblateEarth, EarthCoastFix). The ground the player sees can only be read from the running game.
@@ -285,7 +377,7 @@ What came out: the game's Kilimanjaro is 833 to 6,040 m in that square, and unde
 
 `align_fit.py` writes one result file per set of limits and merges sites into it; the Copernicus result for the same limits is `align_results_v650_..._hdg70-110.json`, the game's is the `_rel5000` file.
 
-The export for this build is in `export_kilimanjaro_ksa/`; "Into the game" above covers the rest. Still to do: the first in-game load (`tools/ksa_static_test.sh`), then lights that work without emission, and the landmark clutter.
+The export for this build is in `export_kilimanjaro_ksa/`; "Into the game" above covers the rest. Still to do: the first in-game load (`tools/ksa_static_test.sh`), and the landmark clutter. The lights work since 2026-12-04, see "The lights at night".
 
 ## The runway as a launch site (2026-11-23)
 
@@ -336,3 +428,339 @@ Found when the owner reported the Kilimanjaro pad "placed in the center of the e
 symptom was this fault is not proven, but with it `GEAR_LOCATION="site:Kilimanjaro_Runway"` in
 ProcAeroParts' test now finds the site and the craft is spawned on the deck and laid down. `Runway.cs`
 also refuses to write a pose that is not a number and logs the craft's axes when it lays one down.
+
+## Collision on everything that is drawn, and open joints (2026-12-04)
+
+The owner: "there's some walls that stop the player from rolling off the runway into the hanger or the
+roadway to the electronic catapult, can you make it so the road is seamless between them? also make
+sure all of the kilimanjaro facility has collisions set up."
+
+Four tools now run at the end of `tools/make_ksa_mod.py`, in this order (`--no-fixes` skips them). Each
+works on the files in `src/LaunchCatapult/`, says in its header what it does, and does nothing on a
+second run. `blender/airfield.py` has the same fixes for a fresh export, **edited but not yet run in
+Blender**.
+
+| Tool | What it mends |
+|---|---|
+| `crown_colliders.py` | The runway's boxes follow its crown (2026-11-23, above). It now refuses a file `fit_colliders.py` has fitted: that tool renames every box, so the "already split" mark is gone, and a second crowning tilted the halves twice. |
+| `open_taxiway_mouth.py` | The wall. The runway's 1.1 m deck parapet ran straight across the mouth of the apron taxiway (`deck_bay` drew it with no gap). It is cut out over 70.6 m and the cut ends are capped. Behind it was a step: the taxiway's end was drawn level, but the runway climbs 1.5 % along its length, so across the 70 m mouth the taxiway stood up to 0.46 m above or below the runway's edge. The apron mesh is warped over the 45 m flare so its end lies on the edge. |
+| `flush_hangar_door.py` | The hangar's floor slab stood 0.15 m above the apron and the door rail 0.30 m, across the whole doorway. Both are now 2 to 3 cm. Neither had a box. |
+| `fit_colliders.py` | Everything about the boxes. See below. |
+| `hull_colliders.py` | Last of all: convex hulls in place of the boxes of tapered solids (2026-12-05, below). |
+
+`tools/make_ksa_lights.py` moves the apron taxiway's lights with the warp (it reads the export, which
+still has the level taxiway). Run it after `make_ksa_mod.py`.
+
+The link road's mouth on the runway and the road's joints with the manoeuvring deck and the station
+had no wall: the runway's kerb already stops at the road (`runway_gap_u`).
+
+### What `fit_colliders.py` does
+
+It compares each piece's drawn mesh with the boxes on a 0.5 m grid, looking straight down
+(`tools/facility.py`, cached in `export_cache/surfaces/`), and rewrites the boxes:
+
+1. **Platforms are solid.** A platform was a 0.6 m slab on walls with no collision, so a craft flew
+   through the wall and under the deck. The deck box of the station, manoeuvring deck, power plant,
+   SMES ring, control centre and apron now reaches down to the lowest point of the piece's mesh
+   (23 to 140 m).
+2. **Floor boxes lie on the drawn ground.** 194 floor boxes were more than 4 cm off it and were laid
+   again as 855 (a plane fitted to the drawn surface, cut in two wherever one plane does not fit within
+   3 cm). The worst: the link road's first 60 m, 0.1 to 0.4 m above its boxes; the turn pads at the
+   runway's ends, 0.2 to 1 m above theirs; the power plant's yard, 8 to 20 cm. Track boxes are never
+   touched.
+3. **Buildings have shapes.** Whatever stands more than 1.2 m above the collision surface and is at
+   least 2 m across gets boxes on a 1 m grid, up to its drawn top: 1,687 boxes for the station's hall
+   and tanks, the power plant, the SMES ring, the control centre and the apron's buildings. Thin things
+   (posts, rails, fences, pipes, parapets, kerbs) got none from this pass; since 2026-12-05 they have
+   boxes of their own, see "A box for every object" below. Nothing is added within 8 m of a track box
+   or within 30 m of the sled's path.
+4. **Pavement with no box gets one.** 3,498 m2: the taxiway's flare (1,274 m2, it had a 30 m box in a
+   70 m mouth), the road's mouth and the insides of its bends, strips along platform edges, and low
+   pads (tank pads, plinths) up to 1.2 m high and at least 2.5 m across.
+5. **Every piece carries what a craft near it can touch.** The game collides a craft's body with ONE
+   static object, the pad whose anchor is nearest (`ConstraintSim.UpdateStaticObjectCollider`). On the
+   taxiway's upper half the nearest anchor is the runway's, which had no taxiway box, so a craft's body
+   met nothing there; the same at the road's mouth and over large parts of the station and manoeuvring
+   decks: 25,842 m2 of pavement in all. Each box now goes to every piece whose anchor is the nearest, or
+   within 60 m of the nearest, anywhere on the box's top. (ProcAeroParts' wheels were never affected:
+   `PadSurface` casts rays at every pad in reach.)
+
+5,502 different boxes became 10,363 (7,318 became 16,687 with the copies). The most in one piece went
+from 298 to 1,163 (the station). The game builds a `BigCompound`, a tree, per static object, so the
+number costs little. Boxes the tool made are keyed `Fit`, `Cov` and `Bldg` in the assets file.
+
+### Measured (`python tools/check_colliders.py`, areas in m2 over 827,839 m2 of drawn pavement)
+
+| | before | after |
+|---|---|---|
+| pavement with no box within 8 cm | 31,443 | 6,141 |
+| pavement where the piece the game would use has no box | 25,842 | 0 |
+| pavement with a box more than 30 cm above it | 2,639 | 3,920 |
+| boxes in the sled's corridor that are not the track's own | 0 | 0 |
+
+What is left of the first row is not pavement: tops of kerbs, parapets and bund walls, and 3,400 m2 of
+low concrete beside the road's mouth. The third row grew because a building's boxes are cut on a 1 m
+grid and overhang the pavement beside its walls by up to about 0.7 m. At the taxiway's mouth the box
+tops are within 3 cm of the drawn pavement (95 % within 1.7 cm) and step by at most 4 cm from one to
+the next.
+
+### In the game (KsaBridge, 2026-12-04, two small-window launches)
+
+- Pictures: the parapet is gone from the taxiway's mouth and the taxiway meets the runway
+  (`ksa_20261204_141004`, `_141102`); the road's mouth (`_141117`); the hangar's doorway from inside,
+  floor level with the apron (`_141954`). All in `Documents\My Games\Kitten Space Agency\exports\screenshots\`.
+- A craft with its gear up, dropped on the taxiway's flare 4 m off the runway's edge, came to rest on
+  it (1.25 m over the deck, "Landed"). The same on the road's mouth. Both places had no box for a
+  craft's body before.
+- The same craft dropped on the station hall's roof came to rest on the roof (`_141314`).
+- A craft spawned at "Kilimanjaro Catapult" sits on the sled, level, heading 72 (`_142049`).
+- `LaunchCatapult.log`: 77 static sites placed, no errors.
+
+### Not done, and known
+
+- **No craft was driven across a joint.** The bridge could not steer the test craft on the ground. The
+  joints are measured offline and looked at; the owner should roll across them.
+- **The sled launch was not flown** with the new boxes (`./tools/ksa_static_test.sh --sled` takes the
+  screen, so it waits for the owner). `check_colliders.py` finds no box made by the fit from 0.5 to 40 m
+  above the guideway.
+- **Thin things had no collision.** Done 2026-12-05, see "A box for every object".
+- **Embankment slopes have no collision**: the banks of the runway and of the road. A craft that leaves
+  the pavement there falls through the drawn bank to the game's ground inside it. Covering them would
+  about double the number of boxes.
+- **The game's ground came through the runway** near the link road's junction. Fixed the same day: see
+  "Pavement lifted clear of the game's ground" below.
+- **A craft put inside a platform is thrown out.** The decks are solid now. A bridge spawn 7.7 m under
+  the apron's surface was ejected upwards. The game's own sites put a craft above the deck, so only a
+  test that names a wrong height meets this.
+- Nothing under a roof is seen by these tools: they look straight down. The hangar is open because its
+  boxes were written by hand as three walls and a roof (`blender/airfield.py`).
+- **More of it to CoACD.** The owner, 2026-12-05, after looking in the game: "roll fix and collisions look good
+  for the most part, though i think a lot of things should get coacd", then "can you schedule the CoACD to
+  run on the whole thing at 2am?". See "CoACD over everything" below.
+- `tools/fit_colliders.py --again` refits a fitted file and adds a few tiles each time; the normal
+  route is a fresh `make_ksa_mod.py`.
+
+### A box for every object (2026-12-05)
+
+The owner: "can you work some more on collisions? basically every mesh needs one unless it's a small object,
+for example the flood light can use a single cube for the pole and a single cube for the lights. most
+cylinders can be cubes." Until then columns, footings, girders, parapets, posts, masts and trusses had none.
+
+`tools/fit_colliders.py` has a sixth pass, `objects()`, with the box fitting in `tools/object_colliders.py`:
+
+- **What counts as having no shape.** Every triangle whose middle is not inside an existing box, or within
+  0.3 m of one. Left out as before: what is within 8 m of a track box or within 30 m of the sled's path. New
+  exception: what is drawn more than 4 m under the sled's path is taken (piers and trusses under the guideway).
+- **What an object is.** For solid materials, each connected part of the mesh (corners welded at 1 mm): a
+  column, a footing, a length of parapet. For thin steel (`LATTICE` in the tool: handrail, painted and
+  galvanized steel, grating, signs, lights), whatever stands within 1 m of each other: a handrail's posts and
+  rails are one object, a flood light is one object.
+- **Small objects get none.** Largest size under 1 m (`SMALL`).
+- **The boxes.** Oriented boxes. The object is put on a 0.25 m grid in its own frame, closed outlines are
+  filled (a column drawn as a tube is solid), and the box is cut in two where that saves most, until each part
+  fills 60 % of its box. A flood light comes out as a pole box and a head box. A round column is one square box.
+- **Joined.** Boxes in one line or one plane are joined when the box round them holds under 15 % of air.
+- **Decks first.** Before the pass, the floor boxes of the runway and the link road are deepened to take in the
+  girders under them (`decks()`). The depth is the MEDIAN underside found within 12 m under the box, measured
+  per half-metre cell. It was the lowest underside at first, and the owner found those floors too tall: "it's
+  better to have too little collision than too much generally speaking." Runway floors are now 3.5 m deep
+  (were 9.7), link-road floors up to 5.4 m. Without this step every girder got its own box, 1,700 for one
+  runway piece.
+- **Two rules afterwards (`tidy()`).** No object box may hold a point of the sled's corridor: 4 were taken out.
+  None may stand over open pavement, meaning pavement more than 1 m from anything drawn above it: 53 were
+  lowered under the road and 1 taken out. The link road runs on walled fill in places, and the box round the
+  fill stood up to 2.4 m over the road.
+
+`python tools/fit_colliders.py --objects` adds the pass to a file fitted before it existed, `--tidy` applies the
+two rules again, `--no-objects` leaves the pass out of a fresh fit. A full run takes about 25 minutes at low
+priority.
+
+Measured (`python tools/check_colliders.py`, which has a new column `unseen` for boxes over open pavement):
+
+| | before | after |
+|---|---|---|
+| different boxes | 10,488 | 27,284 (16,796 of them objects) |
+| with the copies given to neighbours | 16,904 | 39,123 |
+| most in one piece | 1,163 (Station) | 1,883 (Station) |
+| `tall`: drawn things with no box, m2 | 139,473 | 23,363 |
+| `no box`: pavement with no box, m2 | 6,684 | 5,416 |
+| `unseen`: box over open pavement, m2 | 1,340 | 1,358 |
+| sled corridor | clear | clear |
+
+Known, and left: `LinkRoad_00` gained 78 m2 of `unseen` (its mouth is buried in the knoll, none of it is road
+anyone drives). The 23,363 m2 still `tall` is small things, what is near the sled's path, and tops of objects
+whose box was lowered. The sled launch has not been flown with these boxes. In the game (2026-12-05, the first
+run's 37,183 boxes): loaded in 39 s, the mod's log clean, a jet stood and rolled 300 m at 17 m/s with no bumps,
+75 to 82 frames a second with the collision view on. The table is the second run, with the shallower decks.
+
+### Convex hulls where a box is the wrong shape (2026-12-05)
+
+`tools/hull_colliders.py`, run LAST (`fit_colliders.py` refuses a file that holds hulls). The owner asked
+whether a few hulls beat hundreds of boxes and named CoACD. A solid part of a piece's mesh becomes one convex
+hull when it is convex, is a closed solid whose volume fills its hull, is not box-shaped, and already had object
+boxes in it. Those boxes are taken out. Tapered buttresses are the case: 1,052 hulls (1,656 with the copies, in
+25 pieces) replace 2,216 boxes, leaving 35,778 boxes with their copies. `--coacd` adds 146 more, below.
+
+- The hulls are meshes in `Meshes/<piece>_Col.glb`, listed as `<MeshAtlas ... HostOnly="true" />`, and each
+  collider is `<ConvexHull><Mesh Ref=".."/></ConvexHull>`, the stock parts' own layout
+  (`Content/Core/CoreCommandAAssets.xml`).
+- The game takes them on a static object. Loaded in 30 s with no error; over a buttress whose nearest box was
+  32 m lower the ray test read the hull's top (telemetry `deck_m`). A craft resting on one has not been seen yet.
+- "Show collisions" draws hulls in blue (`ColliderView.cs`, which now needs `Brutal.Render.Mesh.dll`).
+- `check_colliders.py` does not see hulls; its `tall` counts what they cover as bare.
+- Trap paid for: "nearly all of the surface lies on the hull" passes anything flat and bent. A curved kerb's top
+  and bottom lie on its hull's top and bottom, and the hull is a slab over the inside of the bend. The first run
+  made 44 such hulls on the link road, 200,000 m2 of plan over air and 82,000 m2 standing on open pavement.
+  Now the part's volume must fill 88 % of the hull, and every hull's top is measured against the drawn surface
+  (`clear()`): after that, 3 m2 over air in all, none on pavement, none in the sled's corridor.
+- `--coacd` runs CoACD (`pip install coacd`, https://github.com/SarahWeiii/CoACD) on parts that are not convex
+  and have eight or more boxes in their bounds. Every hull it gives goes through the same checks, and what
+  stands is kept only when it is under half as many hulls as the boxes inside them. Run 2026-12-05 over the
+  whole facility: 39 parts decomposed, 146 hulls, 910 boxes taken out. With the convex ones that is 1,198 hulls
+  (1,912 with the copies, in 43 pieces) and 34,611 boxes with their copies. Measured afterwards: 680 m2 of
+  65,419 m2 of hull plan over nothing drawn, no hull over 10 % air, 6 m2 on open pavement. Not seen in the game.
+  - CoACD's threshold is a share of the part's size (`FINE`, 0.03). On a 280 m part the default 0.08 allows
+    20 m, and a curved kerb came back as one hull. Its finest is 0.01, so long thin curved things stay boxes.
+  - A hull whose top is the pavement is a deck with its girders. It is not made (`FLOOR`): that is the deep
+    floor the owner found too tall.
+  - **The game can refuse a sound hull, and one refusal stops it while loading.** Two CoACD hulls on
+    `LC_Track_14` (30 and 42 corners, some bunched close together, 41 m3) gave "collision mesh .. has no volume.
+    It needs to be a closed, non-degenerate solid" from `ConvexHullColliderTemplate.EnsureBaseHull`: the physics
+    library's hull builder answered false. `tools/hullcheck/` is a few lines of C# that call that same library
+    the same way. `hull_colliders.py` puts every copy of every hull through it before writing; a refused one is
+    tried with 16 corners, then 8, then left out. Both passed with 16.
+  - A convex part must have an object box INSIDE its hull, not only inside its bounds. Without that a second
+    run made 68 hulls twice, and the first run had made 187 hulls for parts the fit had left bare on purpose.
+    Final count 2026-12-05: 1,011 hulls (865 convex, 146 CoACD), 1,635 with the copies, in 43 pieces; 3,128
+    boxes taken out, 34,609 left with their copies. Loaded in the game in 30 s with no error.
+  - It is slow: 30 to 70 s a part, about 50 minutes for the facility at low priority. Running it again keeps
+    the hulls already in the `_Col.glb` files and only looks for more.
+
+#### CoACD over everything (scheduled for 2026-12-06, 02:00)
+
+`hull_colliders.py --coacd-all` is `--coacd` without its two economies: every part that is not convex and has
+even one object box is tried (1,623 parts, counted 2026-12-05, against 297), and the hulls that pass the checks
+are kept however many they are, so long as they hold a box. The checks stay: clear of the sled's corridor, no
+more than what is drawn, no hull whose top is pavement. So does the 3 m floor on size (38,320 smaller parts stay
+boxes) and the rule that a part the fit left without a box stays bare. `--piece NAME` takes pieces by exact
+name (`--only LC_Track_1` also takes `LC_Track_10` to `19`).
+
+Tried on three pieces without writing: the Control Centre gave nothing (1 part, 8 hulls, none passed), the
+Power Plant 3 hulls for 1 box, `LC_LinkRoad_05` 40 hulls for 41 boxes (32 parts, 147 hulls made, 116 passed,
+7.6 minutes). About 14 s a part: seven hours for the facility.
+
+`tools/coacd_night.sh` is the unattended run: it copies the assets file and the `_Col.glb` files to
+`export_cache/coacd_night/before_<stamp>/`, runs the tool one piece at a time (a part CoACD crashes on costs
+that piece, not the night), stops starting pieces after nine hours, then runs `check_colliders.py`. Its log is
+`export_cache/coacd_night/<stamp>.log` and its last line says how it ended. **It does not deploy.**
+`tools/coacd_night.ps1` starts it and keeps the PC awake (it sleeps after an hour idle). The Windows scheduled
+task "LaunchCatapult CoACD night" runs that once at 02:00 on 2026-12-06, waking the PC; delete the task
+afterwards. `--dry` (`-Dry`) is one small piece with nothing written, and was run through the scheduler once.
+
+To undo a night: copy the assets file and the `_Col.glb` files back from the `before_` folder, and delete any
+`Meshes/*_Col.glb` that folder does not hold.
+
+**How the night went (2026-12-06, 02:00 to 09:45).** All 77 pieces done, none failed, none left unstarted. Log:
+`export_cache/coacd_night/2026-12-06_0200.log`; the files as they were: `export_cache/coacd_night/before_2026-12-06_0200/`.
+
+| | before the night | after |
+|---|---|---|
+| hulls | 1,011 | 3,270 (4,530 with the copies, in 69 pieces) |
+| different boxes | 27,284 | 21,369 (31,081 with the copies) |
+| most boxes in one piece | 1,883 (Station) | 1,344 (Track_00) |
+| `_Col.glb` files | 43, 2.3 MB | 69, 12 MB |
+| sled corridor | clear | clear |
+
+CoACD was given 1,612 parts and made 5,424 hulls; 4,334 passed the checks (drawn, clear of the sled) and the rest
+were dropped, their boxes kept. The game's physics refused one hull (`LC_Track_00`, part 1020); the script made it
+again with 16 corners and that one was taken. `check_colliders.py` reads boxes only, so its `tall` (51,993 m2,
+from 23,363) and `no box` (5,552 m2, from 5,416) rose. The likely reason is hulls standing where boxes were
+taken out; that was not checked hull by hull. `unseen` is 1,356 m2 (1,358) and `body` is 0. No mesh was changed for CoACD: nothing failed that a changed mesh would mend.
+**Not deployed and not seen in the game.** Next: `./tools/deploy.sh`, load the game, read the mod's log, and roll
+a jet along the link road and the apron. Then delete the scheduled task "LaunchCatapult CoACD night".
+
+Traps paid for, all in `object_colliders.py`:
+
+- A ring of sampled surface points has cells missing all the way up, because the judging grid is turned against
+  the sampling grid. One gap let the air out of a 92 m column and it came out as four plates. The outline is
+  thickened by a cell before it is judged closed.
+- Closing with a large element does not close a small gap in a thin line. It only closes gaps between bulky things.
+- A solid cut in two is two open shells unless each half is given a lid at the cut. Without lids a 176 m
+  buttress under the Station became 116 boxes; with them, 5.
+- Joining judged pair by pair snowballs: 4,898 boxes of the Station became one box 337 m long, 15 % of air at a
+  time. Each joined box now carries the sum of the volumes that went into it.
+- A fence round a yard is a closed outline. Filling it laid one box over the whole apron. Only outlines up to
+  150 m2 are filled (`HOLE`).
+
+### Pavement lifted clear of the game's ground (2026-12-04)
+
+The owner: "can you fix the runway terrain bump at the end?" The grass patch on the runway's threshold at the
+link road's junction was the game's ground standing above the pavement. A mod cannot cut that ground at run
+time (`research_notes/KSA terrain holes/code_findings.md`, sections 1 and 7), so the pavement goes up.
+
+- `src/LaunchCatapult/CatapultMod.cs` answers a second request, `logs/launchcatapult_points_request.txt`
+  ("name file"): the ground at a list of points, not a square grid. 965,186 points take two seconds.
+- `tools/terrain_clearance.py ask` (game running and loaded) asks for the ground under every square metre of
+  pavement of every piece; `read` keeps the answer in `data/sites/pavement_ground_kilimanjaro_ksa.npz` (not in
+  git, like the other ground samples) and prints where the ground is above the pavement.
+- `tools/lift_over_ground.py` lifts every mesh in reach so the pavement of the runway and of the link road
+  ends at least 0.30 m above the ground. The runway's lift falls away at 0.3 %, smoothed over 50 m so its crest
+  has a radius of about 21 km. The link road's falls away at 1.5 %, smoothed over 20 m (radius about 1.7 km, a
+  twentieth of a craft's weight at 30 m/s). One field for every piece, feet and toes more than 2.5 m under the
+  pavement left where they are.
+  It lifts and tilts the boxes of the assets file the same way (a line in the file's head says so) and never
+  moves track pieces. It runs in `make_ksa_mod.py` after `flush_hangar_door.py` and before `fit_colliders.py`.
+  The lift is kept in `data/sites/pavement_lift_kilimanjaro_ksa.npz`; `make_ksa_lights.py` moves the lights
+  by it. `--dry` writes nothing. A second run finds nothing to do.
+
+**Measured.** One knoll under `Airfield_Runway_12`, 47 m from its anchor (-3.032480, 37.246978): the ground was
+above the runway over 697 m2, by up to 2.11 m, far more than the 0.1 m read at one point earlier that day. The
+30 m sample the runway was sited on steps over it.
+
+**Done.** Lift of up to 2.42 m, reaching about 1 km: `Airfield_Runway_09` to `_13` (0.45, 1.35, 2.25, 2.42,
+1.98 m) and `LinkRoad_00` to `_03` (2.39, 1.69, 0.82, 0.01 m). 215 boxes lifted with it; after the fit the box
+tops on those pieces are within 0.5 to 2.6 cm of the pavement (95 %), as before the lift. `check_colliders.py`:
+10,430 different boxes, pavement where the game's chosen piece has no box 0 m2, sled corridor clear.
+
+**In the game** (same day): asked again against the lifted meshes, the ground's highest point under
+`Airfield_Runway_12` is 0.30 m below the pavement, and no runway piece has ground above it. A craft put down on
+the knoll's top stands on the threshold markings, "Landed", deck 0.31 m over the ground. Pictures
+`ksa_20261204_190323` and `_190333`: no grass on the runway, the road's mouth still meets it. Log clean.
+
+**The link road, later the same day.** The owner, asked what to run: "Lift the road spots". The same
+measurement showed eight places where the hillside came over the road's uphill edge, 1 to 4.5 m in from the
+edge of a road 30 m wide: `LinkRoad_07` 33 m2 up to 1.61 m, `_22` 26 m2 up to 1.01 m, `_16` 36 m2 up to 0.78 m,
+`_27` 14 m2 up to 0.73 m, `_28` 4 m2 up to 0.45 m, `_18` 6 m2 up to 0.29 m, `_10` 24 m2 up to 0.22 m, `_29` 3 m2.
+`ONLY` in the tool now names both kinds of pavement, each with its slope, and `LEAVE` names `LinkRoad_00`.
+
+- Lift of up to 1.92 m (`LinkRoad_07`), within about 210 m of each spot: `_07` 1.92, `_08` 1.72, `_22` 1.31,
+  `_16` 1.09, `_27` and `_28` 1.03, `_15` 0.92, `_21` 0.70, `_18` 0.60, `_17` 0.56, `_10` 0.53 m, the rest of
+  `_09` to `_30` under 0.4 m. 29 meshes and 428 boxes moved in all, the runway's included. The runway's own
+  lift came out the same to the centimetre. No track piece is within reach of any lift (checked at every
+  measured track point: 0).
+- The road stands on piers and deep walls there (its sides go 40 m and more under the slab), so nothing is left
+  hanging by the lift.
+- `_29`'s "3.44 m above the road" was three cells of a ledge 3 m under the slab at its edge. Points more than
+  1 m under the highest pavement within 3 m are not counted (`LOW`). The real need there was 0.36 m.
+- `check_colliders.py` afterwards: 10,488 different boxes, 16,904 with copies, "body" 0 m2, sled corridor
+  clear, box tops within 2.3 to 3.5 cm (95 %) on the road, as before.
+- In the game, asked again at 630,854 points of the lifted runway and road: no pavement of either has ground
+  nearer than 0.30 m under it (`LinkRoad_00` aside, and one ledge cell of `_29`). A craft dropped on `_07`'s
+  spot stands on the road. Pictures `ksa_20261204_210054` and `_210110`: clean pavement up to the barrier.
+
+**Left as it is, on purpose:**
+
+- Every platform's ramp runs down into natural ground, so its foot is "under the ground": PowerPlant, SMESRing,
+  ControlCentre, the apron's road ramp (19 to 92 m2 each, up to 1.9 m).
+- `LinkRoad_00`: 2,800 m2 of concrete beside the road's mouth is buried in the same knoll, up to 21 m deep.
+  None of it is road surface.
+- The track's pieces were asked with their highest drawn surface, banks included, so their numbers say nothing
+  about the guideway. A check of the guideway alone is not written.
+
+Traps paid for: the fit took 2.4 m of raised runway for buildings while the old boxes were still down (72,000 m2
+of "plant" boxed), hence the box lift; and a box's depth under the pavement must be judged from before the lift.
+The first runs of the lift left the copy of the file before the fit in `export_cache/prefit/`; a fresh
+`make_ksa_mod.py` needs none of that. To lift more pavement on an export that is already lifted, put back the
+meshes and the assets file from before the lift first: the tool refuses meshes that are partly lifted. And never
+run `terrain_clearance.py read` after a lift: it would replace the measurement the lift is worked out from.
+

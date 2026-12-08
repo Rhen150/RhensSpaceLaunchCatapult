@@ -25,14 +25,28 @@ namespace LaunchCatapult;
 /// above sea level, metres, float32, row-major), &lt;name&gt;_sphere.f32 (height above the body's mean
 /// sphere, what the game's own call returns) and &lt;name&gt;.json, then deletes the request.
 /// Sampling is spread over frames (20 ms each) so the game stays responsive.
+///
+/// A second request, logs/launchcatapult_points_request.txt holding
+///     name file
+/// reads the ground at given points in place of a grid (tools/terrain_clearance.py, 2026-12-04: the
+/// ground under every bit of pavement, to find where it stands above the pavement). The file is
+/// latitude, longitude pairs in degrees, float64. The answer is exports/LaunchCatapult/&lt;name&gt;.f32,
+/// one height above sea level per point, and &lt;name&gt;.json.
 /// </summary>
 [StarMapMod]
 public sealed class CatapultMod
 {
     private static readonly string UserDir = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "My Games", "Kitten Space Agency");
+        global::KSA.Constants.DocumentsFolderPath /* the profile; a Borea instance moves it */);
     private static readonly string RequestPath = Path.Combine(UserDir, "logs", "launchcatapult_terrain_request.txt");
     private static readonly string OutDir = Path.Combine(UserDir, "exports", "LaunchCatapult");
+
+    private static readonly string PointsPath = Path.Combine(UserDir, "logs", "launchcatapult_points_request.txt");
+    private static string _pointsName = "";
+    private static double[]? _points;
+    private static float[] _pointsAsl = [];
+    private static int _pointsNext;
+    private static Stopwatch _pointsTook = new();
 
     private static readonly Stopwatch Clock = Stopwatch.StartNew();
     private static double _nextPoll;
@@ -72,6 +86,7 @@ public sealed class CatapultMod
     [StarMapAfterGui]
     public void AfterGui(double dt)
     {
+        Perf.OnMainThread();
         if (!_guiSeen)
         {
             _guiSeen = true;
@@ -102,8 +117,20 @@ public sealed class CatapultMod
             Clutter.Tick(home);       // clears trees and grass under the objects; cheap after the first frame
             Sled.Tick(home);
             Runway.Tick(home);        // the runway's launch site; after StaticSites has placed the pieces
+            Cape.Tick(home);          // the Cape airfield's launch sites; after StaticSites too
+            Lights.Tick(home);        // the site's lights; after StaticSites has placed the pieces
             ContactProbe.Drain(home);
             TestRun.Tick(home);       // only when tools/ksa_sled_test.sh asked for it
+        }
+        try
+        {
+            if (Universe.CurrentSystem?.HomeBody is Celestial body) Points(body);
+        }
+        catch (Exception e)
+        {
+            Log.Error($"reading the ground at points failed: {e}");
+            _points = null;
+            try { File.Delete(PointsPath); } catch { /* leave it */ }
         }
         try
         {
@@ -127,6 +154,50 @@ public sealed class CatapultMod
             _job = null;
             try { File.Delete(RequestPath); } catch { /* leave it */ }
         }
+    }
+
+    private static double _pointsPoll;
+
+    private static void Points(Celestial earth)
+    {
+        if (_points is null)
+        {
+            double now = Clock.Elapsed.TotalSeconds;
+            if (now < _pointsPoll) return;
+            _pointsPoll = now + 1.0;
+            if (!File.Exists(PointsPath)) return;
+            string[] p = File.ReadAllText(PointsPath).Split((char[]?)null, 2, StringSplitOptions.RemoveEmptyEntries);
+            if (p.Length < 2) throw new InvalidDataException("the points request needs: name file");
+            byte[] bytes = File.ReadAllBytes(p[1].Trim());
+            _pointsName = p[0];
+            _points = new double[bytes.Length / sizeof(double) / 2 * 2];
+            Buffer.BlockCopy(bytes, 0, _points, 0, _points.Length * sizeof(double));
+            _pointsAsl = new float[_points.Length / 2];
+            _pointsNext = 0;
+            _pointsTook = Stopwatch.StartNew();
+            Log.Info($"ground at points '{_pointsName}': {_pointsAsl.Length} points");
+        }
+        var frame = Stopwatch.StartNew();
+        while (_pointsNext < _pointsAsl.Length && frame.Elapsed.TotalMilliseconds < 20.0)
+        {
+            for (int k = 0; k < 256 && _pointsNext < _pointsAsl.Length; k++, _pointsNext++)
+            {
+                double3 dir = earth.GetDirCcfFromLatLon(_points[2 * _pointsNext], _points[2 * _pointsNext + 1]);
+                _pointsAsl[_pointsNext] = (float)(earth.GetTerrainHeightFromDirCcf(dir, accurate: true) - SeaLevelOffset(earth, dir));
+            }
+        }
+        if (_pointsNext < _pointsAsl.Length) return;
+        Directory.CreateDirectory(OutDir);
+        WriteFloats(Path.Combine(OutDir, _pointsName + ".f32"), _pointsAsl);
+        var inv = CultureInfo.InvariantCulture;
+        File.WriteAllText(Path.Combine(OutDir, _pointsName + ".json"),
+            $"{{\"name\": \"{_pointsName}\", \"points\": {_pointsAsl.Length}, \"mean_radius_m\": {earth.MeanRadius.ToString("R", inv)}, " +
+            $"\"oblate_earth\": {(_seaLevel is null ? "false" : "true")}, \"body\": \"{earth.Id}\", " +
+            $"\"seconds\": {_pointsTook.Elapsed.TotalSeconds.ToString("F1", inv)}, \"layout\": \"height above sea level per point, float32 metres\"}}",
+            Encoding.UTF8);
+        File.Delete(PointsPath);
+        Log.Info($"ground at points '{_pointsName}' written to {OutDir}: {_pointsAsl.Length} points, {_pointsTook.Elapsed.TotalSeconds:F0} s");
+        _points = null;
     }
 
     private static Job? Read()
@@ -236,8 +307,7 @@ internal static class Log
     {
         try
         {
-            string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
-                                      "My Games", "Kitten Space Agency", "logs");
+            string dir = Path.Combine(global::KSA.Constants.DocumentsFolderPath /* the profile; a Borea instance moves it */, "logs");
             Directory.CreateDirectory(dir);
             string p = Path.Combine(dir, "LaunchCatapult.log");
             File.WriteAllText(p, "", Encoding.UTF8);

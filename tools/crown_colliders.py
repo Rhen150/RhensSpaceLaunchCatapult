@@ -11,7 +11,8 @@ mesh?").
 This rewrites those boxes in src/LaunchCatapult/LaunchCatapultAssets.xml: each becomes two, one per
 side of the centre line, tilted with the crown, their tops on the pavement. blender/airfield.py now
 writes the same pair on a fresh export; this tool brings an already exported mod up to date without
-a Blender run. Safe to run twice: boxes it has already split are left alone.
+a Blender run. Safe to run twice: boxes it has already split are left alone, and so is a file that
+tools/fit_colliders.py has fitted (that tool runs after this one and renames every box).
 
     python tools/crown_colliders.py
 """
@@ -111,6 +112,17 @@ def split_object(body):
 
 s = open(XML, encoding="utf-8").read()
 total = made_all = 0
+# tools/fit_colliders.py runs after this tool and writes every box again under a new key, so the "a"/"b" endings that
+# mark a box as split are gone from a file it has fitted. Such a file is crowned already: splitting its halves once
+# more would tilt them twice (it did, 2026-12-04, before this check). Its own boxes are keyed Fit, Cov and Bldg.
+if re.search(r'<Box Key="(Fit|Cov|Bldg)\d', s):
+    print("nothing to do: tools/fit_colliders.py has fitted this file, and that runs after the crowning")
+    raise SystemExit(0)
+# tools/lift_over_ground.py runs after this tool as well and also writes the boxes of the pieces it lifts under plain
+# keys. It leaves a line in the file's head.
+if "tools/lift_over_ground.py" in s:
+    print("nothing to do: tools/lift_over_ground.py has lifted this file's boxes, and that runs after the crowning")
+    raise SystemExit(0)
 
 
 def one(m):

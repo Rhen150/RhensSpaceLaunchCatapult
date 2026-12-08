@@ -150,7 +150,9 @@ internal static class Clutter
         _earth = earth;
         var inv = CultureInfo.InvariantCulture;
         var list = new List<Circle>();
-        foreach (string raw in File.ReadAllLines(file))
+        // The Cape airfield's circles follow (tools/make_cape_mod.py).
+        string[] cape = StaticSites.FindFile("LaunchCatapultCapeClear.txt") is { } capeFile ? File.ReadAllLines(capeFile) : [];
+        foreach (string raw in File.ReadAllLines(file).Concat(cape))
         {
             string line = raw.Trim();
             if (line.Length == 0 || line[0] == '#') continue;

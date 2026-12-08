@@ -199,10 +199,16 @@ MATINFO = {}            # material name -> how it is built, written to export/ma
 
 
 TEX_DIR = os.path.normpath(os.path.join(HERE, "..", "assets", "textures", "cc0"))
+# {set: K}: the sets tools/make_wide_textures.py has laid out over K of their own tiles each way, with no part a
+# copy of another, because the game can only repeat a texture and the repeat showed. A material on one of them
+# uses that picture and K times its tile; MATINFO keeps the tile itself, and the exporters divide by K.
+WIDE = json.load(open(os.path.join(TEX_DIR, "..", "wide.json"))) if os.path.exists(os.path.join(TEX_DIR, "..", "wide.json")) else {}
 
 
 def _image(tex_set, kind):
     path = os.path.join(TEX_DIR, tex_set, f"{tex_set}_1K-JPG_{kind}.jpg")
+    if tex_set in WIDE:
+        path = os.path.join(TEX_DIR, "..", "wide", f"{tex_set}_{kind}.png")
     img = bpy.data.images.load(path, check_existing=True)
     if kind != "Color":
         img.colorspace_settings.name = "Non-Color"
@@ -234,7 +240,8 @@ def tex_material(name, tex_set, tile, tint=None, gain=1.0, metal=0.0, rough_mul=
     N, L = nt.nodes.new, nt.links.new
     uv = N("ShaderNodeTexCoord")
     mp = N("ShaderNodeMapping")
-    mp.inputs["Scale"].default_value = (1.0 / tile, 1.0 / tile, 1.0)
+    wide = tile * WIDE.get(tex_set, 1)
+    mp.inputs["Scale"].default_value = (1.0 / wide, 1.0 / wide, 1.0)
     L(uv.outputs["UV"], mp.inputs["Vector"])
     col, rgh, nrm = N("ShaderNodeTexImage"), N("ShaderNodeTexImage"), N("ShaderNodeTexImage")
     col.image, rgh.image, nrm.image = _image(tex_set, "Color"), _image(tex_set, "Roughness"), _image(tex_set, "NormalGL")
@@ -293,6 +300,7 @@ def terrain_tex_material():
 
     def tex(tex_set, tile, kind):
         mp = N("ShaderNodeMapping")
+        tile *= WIDE.get(tex_set, 1)
         mp.inputs["Scale"].default_value = (1.0 / tile, 1.0 / tile, 1.0)
         L(uv.outputs["UV"], mp.inputs["Vector"])
         t = N("ShaderNodeTexImage")

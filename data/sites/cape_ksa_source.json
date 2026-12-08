@@ -1,0 +1,16 @@
+{
+ "name": "cape_ksa",
+ "lat0": 28.6083,
+ "lon0": -80.6041,
+ "half": 15000,
+ "res": 30,
+ "n": 1000,
+ "min_asl_m": -7.18,
+ "max_asl_m": 165.74,
+ "mean_radius_m": 6371000,
+ "oblate_earth": false,
+ "body": "Earth",
+ "seconds": 2.6,
+ "layout": "row 0 north, column 0 west, cell centres, float32 metres",
+ "sea_level_above_sphere_m": 0.0
+}

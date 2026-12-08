@@ -17,6 +17,7 @@ namespace LaunchCatapult;
 ///   of the craft (its speed times one 1/60 s step, plus the craft's size). Orange boxes are the ones that
 ///   can give the craft contacts, including the straight-line guesses that tipped the craft into the
 ///   trough before the release stretch was left bare (tools/make_ksa_mod.py, drop_release_colliders);
+/// - convex hulls (tools/hull_colliders.py, 2026-12-05) the same way, as the edges of their faces;
 /// - the craft's own colliders, by the game's own debug drawing (Program.DrawColliders);
 /// - red circles where the game reported real overlap between the craft and anything, for 3 s, sized by
 ///   the overlap depth (ContactProbe);
@@ -36,6 +37,8 @@ internal static class ColliderView
     private static readonly byte4 Active = new(80, 220, 120, 190);
     private static readonly byte4 InReach = new(255, 165, 40, 240);
     private static readonly byte4 Hit = new(255, 60, 60, 255);
+    private static readonly byte4 HullIdle = new(150, 190, 230, 130);       // hulls in blue, so they tell from boxes
+    private static readonly byte4 HullActive = new(90, 190, 255, 210);
 
     // per landmark: box corners in the object's frame (x up, y east, z north) and each box's centre
     // and half diagonal, read once from its static object
@@ -44,6 +47,10 @@ internal static class ColliderView
         public double3[] Corners = [];          // 8 per box
         public double3[] Centres = [];
         public double[] Radii = [];
+        public double3[] HullEdges = [];        // two ends per edge, every hull's one after another
+        public int[] HullStart = [];            // where each hull's edges begin in HullEdges; one more entry than hulls
+        public double3[] HullCentres = [];
+        public double[] HullRadii = [];
         public double3 GroundCcf;               // the landmark's ground point, as the physics takes it
         public double Extent;                   // farthest corner from the object's origin, m
     }
@@ -119,10 +126,36 @@ internal static class ColliderView
         var corners = new List<double3>();
         var centres = new List<double3>();
         var radii = new List<double>();
+        var hullEdges = new List<double3>();
+        var hullStart = new List<int> { 0 };
+        var hullCentres = new List<double3>();
+        var hullRadii = new List<double>();
         foreach (ColliderModule.Template module in so.Template.Colliders)
         {
             foreach (ColliderTemplate c in module.Colliders)
             {
+                if (c is ConvexHullColliderTemplate hull)
+                {
+                    try
+                    {
+                        double3[] p = HullPoints(hull);
+                        if (p.Length < 4) continue;
+                        double3 mid = default;
+                        foreach (double3 v in p) mid += v;
+                        mid /= p.Length;
+                        double r = 0.0;
+                        foreach (double3 v in p) r = Math.Max(r, (v - mid).Length());
+                        AddHullEdges(p, hullEdges);
+                        hullStart.Add(hullEdges.Count);
+                        hullCentres.Add(mid);
+                        hullRadii.Add(r);
+                    }
+                    catch (Exception e)
+                    {
+                        Log.Warn($"collision view: hull {c.Key} of {so.Template.Id} not drawn: {e.Message}");
+                    }
+                    continue;
+                }
                 if (c is not BoxColliderTemplate box) continue;
                 doubleQuat q = QuaternionEx.CreateFromXyzRadians(c.Collider2Asmb.ToDouble3());
                 double3 centre = c.LocationAsmb.ToDouble3();
@@ -141,9 +174,82 @@ internal static class ColliderView
             Corners = corners.ToArray(),
             Centres = centres.ToArray(),
             Radii = radii.ToArray(),
+            HullEdges = hullEdges.ToArray(),
+            HullStart = hullStart.ToArray(),
+            HullCentres = hullCentres.ToArray(),
+            HullRadii = hullRadii.ToArray(),
             GroundCcf = lm.ForwardCcf * (earth.MeanRadius + earth.GetTerrainHeightFromDirCcf(lm.ForwardCcf)),
-            Extent = corners.Count == 0 ? 0.0 : corners.Max(c => c.Length()),
+            Extent = Math.Max(corners.Count == 0 ? 0.0 : corners.Max(c => c.Length()), hullEdges.Count == 0 ? 0.0 : hullEdges.Max(c => c.Length())),
         };
+    }
+
+    /// <summary>A hull collider's points in the object's frame, from the mesh the game builds the hull from.</summary>
+    private static double3[] HullPoints(ConvexHullColliderTemplate hull)
+    {
+        MeshReference? mesh = hull.Mesh?.Value;
+        if (mesh?.HostPrimitives is null) return [];
+        Span<float3> span = mesh.HostMesh.GetVertexSpan<float3>(RenderCore.MeshAttribute.Position);
+        doubleQuat q = QuaternionEx.CreateFromXyzRadians(hull.Collider2Asmb.ToDouble3());
+        double3 at = hull.LocationAsmb.ToDouble3();
+        double3 scale = hull.ScaleValue;
+        var p = new double3[span.Length];
+        for (int i = 0; i < span.Length; i++)
+            p[i] = at + new double3(span[i].X * scale.X, span[i].Y * scale.Y, span[i].Z * scale.Z).Transform(q);
+        return p;
+    }
+
+    /// <summary>
+    /// The edges of the convex hull of a few points, found the plain way: every plane through three of them that
+    /// has all the others on one side is a face; of the points on a face, a pair is an edge if the rest of the
+    /// face lies on one side of the line through them. Hulls here have 8 corners, 48 at most, and each is done
+    /// once and kept.
+    /// </summary>
+    private static void AddHullEdges(double3[] p, List<double3> edges)
+    {
+        int n = p.Length;
+        double size = 0.0;
+        for (int i = 1; i < n; i++) size = Math.Max(size, (p[i] - p[0]).Length());
+        double eps = Math.Max(1e-4 * size, 1e-4);
+        var done = new HashSet<long>();
+        var face = new List<int>();
+        for (int i = 0; i < n; i++)
+        for (int j = i + 1; j < n; j++)
+        for (int k = j + 1; k < n; k++)
+        {
+            double3 nrm = double3.Cross(p[j] - p[i], p[k] - p[i]);
+            double len = nrm.Length();
+            if (len < eps * eps) continue;
+            nrm /= len;
+            bool above = false, below = false;
+            face.Clear();
+            for (int m = 0; m < n && !(above && below); m++)
+            {
+                double d = double3.Dot(p[m] - p[i], nrm);
+                if (d > eps) above = true;
+                else if (d < -eps) below = true;
+                else face.Add(m);
+            }
+            if (above && below) continue;
+            for (int a = 0; a < face.Count; a++)
+            for (int b = a + 1; b < face.Count; b++)
+            {
+                int ia = face[a], ib = face[b];
+                long key = (long)ia * n + ib;
+                if (done.Contains(key)) continue;
+                double3 side = double3.Cross(p[ib] - p[ia], nrm);
+                bool left = false, right = false;
+                foreach (int m in face)
+                {
+                    double d = double3.Dot(p[m] - p[ia], side);
+                    if (d > eps) left = true;
+                    else if (d < -eps) right = true;
+                }
+                if (left && right) continue;
+                done.Add(key);
+                edges.Add(p[ia]);
+                edges.Add(p[ib]);
+            }
+        }
     }
 
     private static void Draw(Celestial earth)
@@ -194,7 +300,7 @@ internal static class ColliderView
         }
         foreach (LandmarkReference lm in StaticSites.Placed)
         {
-            if (!Cache.TryGetValue(lm, out Boxes? b) || b.Centres.Length == 0) continue;
+            if (!Cache.TryGetValue(lm, out Boxes? b) || (b.Centres.Length == 0 && b.HullCentres.Length == 0)) continue;
             StaticObject so = lm.GetStaticObject()!;
             lm.GetAxesCcf(out double3 up, out double3 east, out double3 north);
             double3 o = ToEgo(b.GroundCcf + up * so.GroundOffset);
@@ -218,6 +324,20 @@ internal static class ColliderView
                 }
                 if (!ok) continue;
                 ImGuiHelper.DrawWireBox(list, pts, near ? InReach : isActive ? Active : Idle, near ? 2.5f : isActive ? 1.5f : 1f);
+                _drawn++;
+            }
+            for (int i = 0; i < b.HullCentres.Length; i++)
+            {
+                double3 c = Ego(b.HullCentres[i]);
+                if (c.Length() > Range || double3.Dot(c, forward) < b.HullRadii[i] + 1.0) continue;
+                bool near = isActive && !held && (c - craftEgo).Length() - b.HullRadii[i] < reach;
+                byte4 colour = near ? InReach : isActive ? HullActive : HullIdle;
+                float thick = near ? 2.5f : isActive ? 1.5f : 1f;
+                for (int k = b.HullStart[i]; k < b.HullStart[i + 1]; k += 2)
+                {
+                    float2 p0 = Screen(Ego(b.HullEdges[k])), p1 = Screen(Ego(b.HullEdges[k + 1]));
+                    if (!float.IsNaN(p0.X) && !float.IsNaN(p1.X)) list.AddLine(in p0, in p1, colour, thick);
+                }
                 _drawn++;
             }
         }

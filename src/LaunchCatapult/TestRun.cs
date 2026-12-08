@@ -21,7 +21,7 @@ namespace LaunchCatapult;
 internal static class TestRun
 {
     private static readonly string RequestPath = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "My Games", "Kitten Space Agency",
+        global::KSA.Constants.DocumentsFolderPath /* the profile; a Borea instance moves it */,
         "logs", "launchcatapult_test.txt");
 
     private enum Stage { Idle, Daylight, Spawn, WaitPickup, Hold, Run, Fly, Editor, Done }

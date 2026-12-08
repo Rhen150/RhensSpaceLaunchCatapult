@@ -589,6 +589,7 @@ internal static class Sled
         private static void Postfix(IViewport viewport, int frameIndex)
         {
             if (!Ready) return;
+            using var perfZone = Perf.Zone(Perf.Sled);
             try
             {
                 StaticSites.DrawHidden(viewport, frameIndex);

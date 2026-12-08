@@ -41,6 +41,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_export_textures  # noqa: E402
+import wide_uv  # noqa: E402
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 MOD = os.path.join(ROOT, "src", "LaunchCatapult")
@@ -316,6 +317,8 @@ def main():
     ap.add_argument("--export", default="export_kilimanjaro_ksa", help="export folder, relative to the repository")
     ap.add_argument("--only", default="", help="comma-separated object ids; default is every object")
     ap.add_argument("--tex", type=int, default=1024, help="texture size in pixels")
+    ap.add_argument("--no-fixes", action="store_true",
+                    help="stop after writing the export as it is: no crown_colliders, open_taxiway_mouth, flush_hangar_door, lift_over_ground or fit_colliders")
     ap.add_argument("--no-track-colliders", action="store_true",
                     help="leave out every box collider of the track pieces (by default only the release stretch goes, see below)")
     a = ap.parse_args()
@@ -332,9 +335,11 @@ def main():
         cut, kept, lo, hi = drop_release_colliders(manifest, objs)
         print(f"track colliders: {cut} boxes left out between chainage {lo:.0f} and {hi:.0f} m (the release stretch), {kept} kept")
 
-    for sub in ("Meshes", "Textures"):
-        shutil.rmtree(os.path.join(MOD, sub), ignore_errors=True)
-        os.makedirs(os.path.join(MOD, sub))
+    for sub in ("Meshes", "Textures"):                    # all of it but the Cape airfield's meshes, which tools/make_cape_mod.py writes
+        os.makedirs(os.path.join(MOD, sub), exist_ok=True)
+        for f in os.listdir(os.path.join(MOD, sub)):
+            if not f.startswith("LC_Cape_"):
+                os.remove(os.path.join(MOD, sub, f))
 
     used = []
     for o in objs:
@@ -348,6 +353,8 @@ def main():
     else:
         car = None
     index = make_export_textures.bake(os.path.join(exp, "materials.json"), os.path.join(MOD, "Textures"), only=used, size=a.tex)
+    # a material on a wide texture set: its texture covers K tiles each way, so its coordinates are divided by K
+    wide_uv.apply_all({n: t["wide"] for n, t in index.items() if t.get("wide", 1) > 1})
 
     # KSA 2026.11 asset XML (read from the game's own CoreLaunchPadAAssets.xml of build 5901; the
     # 2026.9 form had Path= on the material's maps, Id= on PartModel/Collider/Box and no wrappers):
@@ -443,6 +450,21 @@ def main():
     print(f"{len(objs)} static objects, {sum(len(o['mesh_names']) for o in objs)} meshes, {len(used)} materials, "
           f"{boxes} box colliders, {sum(o['triangles'] for o in objs):,} triangles, {mb:.0f} MB of meshes and textures, "
           f"{circles} clutter-clearing circles -> {os.path.relpath(MOD, ROOT)}")
+
+    # What an export from Blender does not yet have right, mended in the files just written. Each is safe to run
+    # on files it has already mended, and each says in its own header what it does and why:
+    #   crown_colliders.py       the runway's boxes follow its crown
+    #   open_taxiway_mouth.py    no parapet across the apron taxiway, and its end on the runway's edge
+    #   flush_hangar_door.py     the hangar's floor and door rail level with the apron
+    #   lift_over_ground.py      pavement lifted where the game's ground stands above it (needs the ground read
+    #                            from the game once: tools/terrain_clearance.py; without it this does nothing)
+    #   fit_colliders.py         every box on the drawn surface, pavement and buildings that had none, and each
+    #                            piece given its neighbours' boxes (must be last: it reads the meshes the others leave)
+    if not a.no_fixes:
+        import subprocess
+        for tool in ("crown_colliders.py", "open_taxiway_mouth.py", "flush_hangar_door.py", "lift_over_ground.py", "fit_colliders.py"):
+            subprocess.run([sys.executable, os.path.join(ROOT, "tools", tool)], check=True)
+        print("the taxiway's lights moved with its end, and lights on lifted pavement with it: run tools/make_ksa_lights.py --export <the same folder> as well")
 
 
 if __name__ == "__main__":

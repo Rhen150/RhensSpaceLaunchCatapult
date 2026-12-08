@@ -51,6 +51,24 @@ internal static class Runway
 
     public static bool Ready => _earth is not null;
 
+    /// <summary>Other places where a new craft is laid down on its wheels, as on the runway's launch site:
+    /// the Cape airfield's hangars and runways (Cape.cs). At: the floor there, planet-fixed.</summary>
+    private static readonly List<(Celestial Body, double3 At, double3 Fwd, double3 Left, double3 Up)> Spots = new();
+
+    public static void AddSpot(Celestial body, double3 at, double3 fwd, double3 up) => Spots.Add((body, at, fwd, double3.Cross(up, fwd), up));
+
+    private static readonly List<(string Name, Celestial Body, double3 A, double3 B)> ExtraStrips = new();
+
+    /// <summary>A runway of another airfield (Cape.cs), for <see cref="Strips"/>.</summary>
+    public static void AddStrip(string name, Celestial body, double3 a, double3 b) => ExtraStrips.Add((name, body, a, b));
+
+    /// <summary>
+    /// Every runway besides the Kilimanjaro one (that is <see cref="Ends"/>): its name and the two ends of its centre
+    /// line, planet-fixed, on the surface. Read by name by ProcAeroParts' automatic landing (AutoLand.CatapultStrips),
+    /// so keep the name and the shape.
+    /// </summary>
+    public static List<(string Name, Celestial Body, double3 A, double3 B)> Strips => ExtraStrips;
+
     /// <summary>
     /// The two ends of the runway deck's centre line, planet-fixed: its short end (780 m behind the launch
     /// site) and its long end (3,420 m ahead of it). Null until the runway has been found. Read by name by
@@ -157,7 +175,7 @@ internal static class Runway
         [HarmonyPrefix]
         private static void Prefix(Vehicle __instance, SimStep simStep)
         {
-            if (!Ready) return;
+            if (!Ready && Spots.Count == 0) return;
             try { Step(__instance, simStep); }
             catch (Exception e) { Log.Error($"runway: laying a craft down failed: {e}"); }
         }
@@ -171,7 +189,14 @@ internal static class Runway
         if (!ps.Origin.BubFrame.IsCcf()) return;
         Seen.Add(v);
         double3 at = ps.Origin.PositionBub + ps.Kinematic.PositionPhys;
-        if ((at - _spot).Length() > CaptureRadius || v is KittenEva) return;
+        if (v is KittenEva) return;
+        // The Kilimanjaro runway's launch site, or one of the Cape airfield's.
+        (Celestial Body, double3 At, double3 Fwd, double3 Left, double3 Up)? found = null;
+        if (Ready && (at - _spot).Length() <= CaptureRadius) found = (_earth!, _spot, _fwd, _left, _up);
+        else
+            foreach (var s in Spots)
+                if ((at - s.At).Length() <= CaptureRadius) { found = s; break; }
+        if (found is not { } sp) return;
 
         // Which way is up and which way is forward for this craft: from its gear if it has any (a
         // ProcAeroParts gear part's +Z points up its leg and its +X is the way it rolls), whatever
@@ -271,11 +296,11 @@ internal static class Runway
         if (feet.Count > 0) belly = double3.Dot(top, com) - feet.Min(f => double3.Dot(top, f));
 
         // Craft axes onto the runway's: nose along it, its left to the runway's left, its top up.
-        double3 Image(double3 e) => _fwd * double3.Dot(e, ahead) + _left * double3.Dot(e, side) + _up * double3.Dot(e, top);
+        double3 Image(double3 e) => sp.Fwd * double3.Dot(e, ahead) + sp.Left * double3.Dot(e, side) + sp.Up * double3.Dot(e, top);
         double3 ix = Image(double3.UnitX), iy = Image(double3.UnitY), iz = Image(double3.UnitZ);
         doubleQuat body2Ccf = doubleQuat.CreateFromRotationMatrix(new double4x4(
             ix.X, ix.Y, ix.Z, 0.0, iy.X, iy.Y, iy.Z, 0.0, iz.X, iz.Y, iz.Z, 0.0, 0.0, 0.0, 0.0, 1.0));
-        double3 place = _spot + _up * (belly + LayGap);
+        double3 place = sp.At + sp.Up * (belly + LayGap);
         // Never write a pose that is not a number: the game would put the craft at the middle of the
         // planet (owner, 2026-11-23). Leave the craft where the game spawned it and say why.
         if (!(double.IsFinite(place.X + place.Y + place.Z) && double.IsFinite(body2Ccf.X + body2Ccf.Y + body2Ccf.Z + body2Ccf.W) && double.IsFinite(belly)))
@@ -284,10 +309,10 @@ internal static class Runway
                       $"lowest point {belly:F2} m, {gear} gear parts); left as the game spawned it");
             return;
         }
-        ps.UpdateFromSurface(simStep.NextTime, _earth!, place, body2Ccf, Situation.Maneuvering);
+        ps.UpdateFromSurface(simStep.NextTime, sp.Body, place, body2Ccf, Situation.Maneuvering);
         ps.Kinematic.VelocityPhys = -ps.Origin.VelocityBub;       // at rest on the runway
         Log.Info($"runway: craft axes up {top.X:F2} {top.Y:F2} {top.Z:F2}, forward {ahead.X:F2} {ahead.Y:F2} {ahead.Z:F2}; box {bmin.X:F1} {bmin.Y:F1} {bmin.Z:F1} to {bmax.X:F1} {bmax.Y:F1} {bmax.Z:F1}; " +
-                 $"it was at {(at - _spot).Length():F1} m from the launch point, {double3.Dot(at - _spot, _up):F1} m over the deck");
+                 $"it was at {(at - sp.At).Length():F1} m from the launch point, {double3.Dot(at - sp.At, sp.Up):F1} m over the deck");
         Log.Info($"runway: laid '{v.Id}' down on the deck, nose along the runway, {(gear > 0 ? $"wheels down by its {gear} gear parts" : "its -Z side down (no ProcAeroParts gear aboard)")}; " +
                  $"lowest point {belly:F2} m under its centre of mass, set {LayGap:F2} m over the deck");
     }

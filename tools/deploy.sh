@@ -40,6 +40,13 @@ if [[ -f "$OUT/LaunchCatapultAssets.xml" ]]; then
     [[ -f "$OUT/LaunchCatapultTrack.txt" ]] && cp "$OUT/LaunchCatapultTrack.txt" "$DEST/"
     [[ -f "$OUT/LaunchCatapultClear.txt" ]] && cp "$OUT/LaunchCatapultClear.txt" "$DEST/"
     [[ -f "$OUT/LaunchCatapultSledGhost.txt" ]] && cp "$OUT/LaunchCatapultSledGhost.txt" "$DEST/"
+    [[ -f "$OUT/LaunchCatapultLights.txt" ]] && cp "$OUT/LaunchCatapultLights.txt" "$DEST/"
+    # The Cape airfield (tools/make_cape_mod.py). mod.toml lists its assets file, so it has to be there.
+    if [[ ! -f "$OUT/LaunchCatapultCape.xml" ]]; then
+        echo "error: no LaunchCatapultCape.xml; run tools/make_cape_mod.py first (mod.toml lists it)" >&2
+        exit 1
+    fi
+    cp "$OUT"/LaunchCatapultCape* "$DEST/"
 else
     echo "error: no LaunchCatapultAssets.xml; run tools/make_ksa_mod.py first (mod.toml lists it)" >&2
     exit 1
@@ -49,5 +56,11 @@ MANIFEST="$USERDIR/manifest.toml"
 if ! grep -q 'id = "LaunchCatapult"' "$MANIFEST"; then
     printf '\n[[mods]]\nid = "LaunchCatapult"\nenabled = true\n' >> "$MANIFEST"
     echo "enabled LaunchCatapult in $MANIFEST"
+fi
+# The textures go to the game as compressed KTX2, as the stock parts' are: a PNG is held uncompressed, four times
+# the video memory and program memory (KSA_Modding/CLAUDE.md, "Measuring what the mods cost"). The PNGs in the
+# project stay as they are; this changes the installed copy only. Set KEEP_PNG=1 to install the PNGs as they are.
+if [[ -z "${KEEP_PNG:-}" ]]; then
+    python "$REPO/../scripts/compress_textures.py" "$DEST"
 fi
 echo "deployed to $DEST ($(grep -vc '^#' "$DEST/LaunchCatapultSites.txt") static objects, $(du -sh "$DEST" | cut -f1))"

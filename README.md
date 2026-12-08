@@ -28,3 +28,13 @@ releases it at the top of the pull-up; the first launches off it worked end to e
 
 Sibling projects in `..\` (Airships, OblateEarth) show the deploy and
 scenario-test patterns this mod will reuse once it has code.
+
+## Launch menus list only the launch sites (2026-12-06)
+
+Every piece of the facility and of the Cape airfield is a landmark, because that is the only kind of static object
+the game draws and collides with, and the game offers every landmark as a place to launch from. The three lists
+(the vehicle editor's LAUNCH window, the launch menu in flight, the start-up settings) had some 150 pieces in them.
+`src/LaunchCatapult/SiteExtras.cs`, `LaunchLists`, takes every entry whose key starts with `LC_` out of each list
+after the game has filled it. What is left of this mod's: Kilimanjaro Catapult, Kilimanjaro Runway, and the Cape's
+eight hangars, airship hangar and three runways. Checked in the log only ("patched VehicleEditor.SetLocations" and
+the two others); not yet looked at on screen.

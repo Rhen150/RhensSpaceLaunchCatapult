@@ -1,0 +1,14 @@
+# The Cape airfield's launch sites (tools/make_cape_mod.py; read by src/LaunchCatapult/Cape.cs).
+# id heading_deg: a new craft there is laid on its wheels facing this way, on the static object's origin, which is the floor.
+Cape_Hangar_1 0.0
+Cape_Hangar_2 0.0
+Cape_Hangar_3 0.0
+Cape_Hangar_4 0.0
+Cape_Hangar_5 0.0
+Cape_Hangar_6 0.0
+Cape_Hangar_7 0.0
+Cape_Hangar_8 0.0
+Cape_Airship_Hangar 0.0
+Cape_Runway_09R 90.0
+Cape_Runway_09L 90.0
+Cape_Runway_06 60.0

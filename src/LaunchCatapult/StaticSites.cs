@@ -29,6 +29,8 @@ internal static class StaticSites
     private static readonly List<LandmarkReference> Ours = new();
     internal static IReadOnlyList<LandmarkReference> Placed => Ours;
     private static Celestial? _earth;
+    /// <summary>Where each placed object stands, in the planet's own turning axes, m from its centre. In step with Ours.</summary>
+    private static double3[] _fixed = [];
 
     /// <summary>
     /// Draws the objects the game skips. The game draws a landmark's static object only while the
@@ -43,8 +45,23 @@ internal static class StaticSites
         if (_earth is not { } e || Ours.Count == 0) return;
         Camera camera = viewport.GetCamera();
         doubleQuat q = e.GetCcf2Cce();
-        foreach (LandmarkReference lm in Ours)
+        // Far from all of it, nothing below can draw (its own limit is 150 km), and finding that out one place at
+        // a time cost 1.3 ms of every frame anywhere on Earth or in orbit: each place had the game work out its
+        // ground position under the camera's frame first (measured 2026-12-07, new game, the game's own recorder;
+        // the owner: "i need to make sure nothing in my mods will cause problems for other people's potato
+        // computers"). So the camera is put into the planet's own axes once, and each place's fixed position there
+        // is compared with it: a subtraction. 160 km, a little over the 150 below, so that test still decides.
+        if (_fixed.Length != Ours.Count)
         {
+            _fixed = new double3[Ours.Count];
+            for (int i = 0; i < _fixed.Length; i++)
+                _fixed[i] = Ours[i].ForwardCcf * (e.MeanRadius + e.GetTerrainHeightFromDirCcf(Ours[i].ForwardCcf));
+        }
+        double3 cam = e.GetPositionCceFromEcl(camera.PositionEcl).Transform(e.GetCce2Ccf());
+        for (int i = 0; i < Ours.Count; i++)
+        {
+            if ((cam - _fixed[i]).LengthSquared() > 160000.0 * 160000.0) continue;
+            LandmarkReference lm = Ours[i];
             StaticObject? so = lm.GetStaticObject();
             if (so is null) continue;
             double3 dirCce = lm.ForwardCcf.Transform(q);
@@ -76,11 +93,16 @@ internal static class StaticSites
     /// <summary>A data file installed beside the mod's DLL, or null.</summary>
     public static string? FindFile(string name)
     {
-        string?[] dirs =
+        // The mods/LaunchCatapult folder only when this DLL is not in a mod folder of its own. The Cape
+        // airfield is also packaged alone (RhensCapeAirfield, RhensProceduralAeronautics_release/
+        // make_cape_package.py), and it read the Kilimanjaro track, sites and lights out of an installed,
+        // disabled LaunchCatapult beside it (clean-install test, 2026-12-08).
+        string? own = Path.GetDirectoryName(typeof(StaticSites).Assembly.Location);
+        bool ownMod = !string.IsNullOrEmpty(own) && File.Exists(Path.Combine(own, "mod.toml"));
+        string?[] dirs = ownMod ? [own] :
         [
-            Path.GetDirectoryName(typeof(StaticSites).Assembly.Location),
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
-                         "My Games", "Kitten Space Agency", "mods", "LaunchCatapult"),
+            own,
+            Path.Combine(global::KSA.Constants.DocumentsFolderPath /* the profile; a Borea instance moves it */, "mods", "LaunchCatapult"),
         ];
         foreach (string? d in dirs)
         {
@@ -118,6 +140,9 @@ internal static class StaticSites
         }
     }
 
+    /// <summary>The landmark's name for a static object's id in a sites file.</summary>
+    public static string KeyOf(string id) => id.StartsWith("LC_", StringComparison.Ordinal) ? id : id.Replace('_', ' ');
+
     /// <summary>Makes a landmark find its static object (the game only does this once, at load).</summary>
     public static bool Resolve(LocationReference lm)
     {
@@ -154,7 +179,9 @@ internal static class StaticSites
         int placed = 0, missing = 0;
         double worst = 0.0, sum = 0.0, rawWorst = 0.0;
         string worstId = "";
-        foreach (string raw in File.ReadAllLines(file))
+        // The Cape airfield's pieces and launch sites follow the Kilimanjaro facility's (tools/make_cape_mod.py, Cape.cs).
+        string[] cape = FindFile("LaunchCatapultCapeSites.txt") is { } capeFile ? File.ReadAllLines(capeFile) : [];
+        foreach (string raw in File.ReadAllLines(file).Concat(cape))
         {
             string line = raw.Trim();
             if (line.Length == 0 || line[0] == '#') continue;
@@ -162,11 +189,14 @@ internal static class StaticSites
             if (p.Length < 4) continue;
             string id = p[0];
             double lat = double.Parse(p[1], inv), lon = double.Parse(p[2], inv), elev = double.Parse(p[3], inv);
-            if (template.Locations.Any(l => l.Key == id)) continue;
+            // A piece's landmark has its object's name. A launch site's (no "LC_": the Cape airfield's) is what the
+            // launch menu shows, so its underscores become spaces: "Cape Hangar 1".
+            string key = KeyOf(id);
+            if (template.Locations.Any(l => l.Key == key)) continue;
 
             var lm = new LandmarkReference
             {
-                Key = id,
+                Key = key,
                 IsLaunchPad = true,
                 StaticObjectReference = Ref(id),
                 Latitude = new RadianReference { Degrees = lat },
@@ -177,7 +207,7 @@ internal static class StaticSites
             if (lm.GetStaticObject() is null)
             {
                 missing++;
-                Log.Warn($"static object '{id}' is not loaded (is it in LaunchCatapultAssets.xml and mod.toml?)");
+                Log.Warn($"static object '{id}' is not loaded (is it in LaunchCatapultAssets.xml or LaunchCatapultCape.xml, and that file in mod.toml?)");
                 continue;
             }
             template.Locations.Add(lm);

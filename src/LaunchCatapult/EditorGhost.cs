@@ -67,7 +67,7 @@ internal static class EditorGhost
     private const double TroughReach = 62.0;        // m of trough drawn ahead of and behind the sled's middle
 
     private static readonly string SettingsPath = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "My Games", "Kitten Space Agency", "LaunchCatapult_settings.txt");
+        global::KSA.Constants.DocumentsFolderPath /* the profile; a Borea instance moves it */, "LaunchCatapult_settings.txt");
 
     private static readonly System.Diagnostics.Stopwatch Clock = System.Diagnostics.Stopwatch.StartNew();
 
