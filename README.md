@@ -11,6 +11,11 @@ Pick the launch site "Kilimanjaro Catapult". The craft is laid on the sled, and 
 the craft: 300 m/s takes 0.85 g. The slider's lowest speed is the slowest at which a craft without thrust still
 flies clear of the track. The speed you pick is kept for the next launch.
 
+**Launch with the landing gear up.** A craft riding the sled on its wheels can break up on the run: the wheels
+touch the deck and pull the craft off the sled's hold. Since 0.1.2 the catapult raises Procedural Aeronautics
+landing gear by itself when it picks a craft up, and Launch waits until the gear is stowed. Landing gear from
+other mods is not raised for you: raise it before you press Launch.
+
 A Kitten Space Agency mod: an electromagnetic launch-assist catapult that
 accelerates a rocket on a sled up a mountainside before it flies on its own
 engines.

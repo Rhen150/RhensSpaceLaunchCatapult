@@ -10,14 +10,14 @@ namespace LaunchCatapult;
 /// see-through sled in the vehicle editor (EditorGhost), so the editor shows what the launch does.
 ///
 /// Why this file exists. Until 2026-11-25 each of the two had the rule written into it as "the craft's
-/// own +X goes down the track and its +Z away from the deck". The owner's jet showed what was wrong
+/// own +X goes down the track and its +Z away from the deck". Rhen's jet showed what was wrong
 /// with that ("there's an issue where the catapult doesn't orient the vehicle as it shows on the
 /// preview"):
 ///
 ///   - The two were not in the same axes. When a craft leaves the editor the game turns its whole part
 ///     tree so that the root part has no rotation (VehicleEditor: PartTree.NormalizeRootRotation), and
 ///     the craft's axes in flight are the root part's. The editor's are the building's. For a rocket
-///     built standing up they are the same. The owner's jet was built lying down, its root part turned
+///     built standing up they are the same. Rhen's jet was built lying down, its root part turned
 ///     a quarter turn, so the editor's preview and the hold disagreed by that quarter turn.
 ///   - And neither was right for an aeroplane. A plane wants its wheels to the deck and its nose down
 ///     the track, whichever way it was built.
@@ -34,7 +34,7 @@ namespace LaunchCatapult;
 ///
 /// How high it sits. The centre of mass rides above the craft's lowest side, measured along "away
 /// from the deck": the lower of the parts' drawn boxes and their colliders' box. With the gear up and
-/// stowed, the gear parts' drawn boxes are left out (owner, the same day: "can you make sure the
+/// stowed, the gear parts' drawn boxes are left out (Rhen, the same day: "can you make sure the
 /// closed landing gear put the vehicle as close as possible to the launch catapult"). The game keeps
 /// a part's drawn box as it was built, wheels down, whatever the wheels have done since, and a gear's
 /// collider is its pod, so with the gear stowed the pods and the body are what is left to sit on.
@@ -150,7 +150,7 @@ internal static class Lie
 
     // ---- ProcAeroParts, by name: whether the craft's gear is up and stowed
     private static bool _looked;
-    private static MethodInfo? _flightStowed, _editorStowed;
+    private static MethodInfo? _flightStowed, _editorStowed, _setGear, _anyUp;
 
     private static void Look()
     {
@@ -162,7 +162,8 @@ internal static class Lie
             const BindingFlags any = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
             _flightStowed = gear?.GetMethod("AllStowed", any, new[] { typeof(Vehicle) });
             _editorStowed = gear?.GetMethod("EditorAllStowed", any, Type.EmptyTypes);
-            Log.Info(gear is null ? "lie: ProcAeroParts is not installed; a craft's landing gear is taken as down"
+            _setGear = gear?.GetMethod("Set", any, new[] { typeof(Vehicle), typeof(bool) });
+            _anyUp = gear?.GetMethod("AnyUp", any, new[] { typeof(Vehicle) });            Log.Info(gear is null ? "lie: ProcAeroParts is not installed; a craft's landing gear is taken as down"
                 : $"lie: ProcAeroParts found; gear state {(_flightStowed is null || _editorStowed is null ? "NOT readable (an older ProcAeroParts): gear is taken as down" : "readable")}");
         }
         catch (Exception e)
@@ -177,6 +178,38 @@ internal static class Lie
         Look();
         try { return _flightStowed?.Invoke(null, new object[] { v }) is true; }
         catch (Exception) { return false; }
+    }
+
+    /// <summary>Whether this mod can both raise a craft's gear and tell when it is stowed (ProcAeroParts 0.5 or later).</summary>
+    public static bool CanRaise
+    {
+        get { Look(); return _setGear is not null && _flightStowed is not null; }
+    }
+
+    /// <summary>
+    /// Raises every landing gear on the craft, the same as the pilot's gear key (ProcAeroParts GearParts.Set,
+    /// by name). Does nothing if they are already on their way up. A craft that rides the sled on its wheels
+    /// is taken off rails by the wheels' contact with the deck, and Concordia broke up on the pull-up that way
+    /// at 536 m/s (2026-12-09); the same craft with its gear up flew off clean at 650 m/s. Owner, the same day:
+    /// "can we adjust the catapult mod to always force the gear" up. True if a gear was told to go up.
+    /// </summary>
+    public static bool Raise(Vehicle v)
+    {
+        if (!CanRaise) return false;
+        try
+        {
+            if (Stowed(v)) return false;
+            // already told to go up and on its way (AnyUp, ProcAeroParts 0.5): nothing to do. The pilot's gear key
+            // sets every gear at once, so "any" is "all" in practice.
+            if (_anyUp?.Invoke(null, new object[] { v }) is true) return false;
+            _setGear!.Invoke(null, new object[] { v, true });
+            return true;
+        }
+        catch (Exception e)
+        {
+            Log.Warn($"lie: could not raise the landing gear: {(e.InnerException ?? e).Message}");
+            return false;
+        }
     }
 
     /// <summary>In the editor: every landing gear on the craft is set to start retracted. False if that cannot be told.</summary>

@@ -8,7 +8,7 @@ namespace LaunchCatapult;
 
 /// <summary>
 /// The catapult sled drawn see-through in the vehicle editor, where it will sit under the craft at
-/// launch, with the launch direction (owner, 2026-11-19: "the player can see the sled in relation to
+/// launch, with the launch direction (Rhen, 2026-11-19: "the player can see the sled in relation to
 /// where it is placed in the VAB as well as the direction it points ... an xray material
 /// (transparent) and should be toggleable").
 ///
@@ -22,7 +22,7 @@ namespace LaunchCatapult;
 /// Until 2026-11-25 this drew the sled along the EDITOR's own axes, +X forward and +Z up, on the word
 /// that the editor's frame is the craft's frame in flight. It is not, for a craft whose root part is
 /// turned: the game turns the whole craft at launch so that the root has no rotation (Lie.cs). The
-/// owner's jet, built lying down, was shown one way and launched another.
+/// Rhen's jet, built lying down, was shown one way and launched another.
 ///
 /// How it is drawn. The game's mesh pipelines are all opaque, so the x-ray look is drawn on the
 /// editor's screen overlay, as the game draws its own collider and aero debug views there
@@ -138,7 +138,7 @@ internal static class EditorGhost
                     ImGui.Text(_lie.Gear > 0
                         ? $"It lies by its landing gear: {(_lie.Stowed ? "gear stowed, on its pods and body" : "gear down, on its wheels")}, nose down the track."
                         : "No landing gear: its root part's top points down the track.");
-                    if (_lie.Gear > 0 && !_lie.Stowed) ImGui.Text("Set every gear to start retracted and it sits lower.");
+                    if (_lie.Gear > 0 && !_lie.Stowed) ImGui.Text("The catapult raises the gear before the run, and the craft sits lower.");
                     ImGui.Text($"Craft {size.X:F1} m long, {size.Y:F1} m wide, {size.Z:F1} m tall off the deck.");
                     ImGui.Text($"Deck {_deckLength:F1} m long, {_deckWidth:F1} m wide.");
                     if (size.Y > 2.0 * ClearHalf)

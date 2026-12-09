@@ -7,7 +7,7 @@ using KSA;
 namespace LaunchCatapult;
 
 /// <summary>
-/// The sled as a launch site (owner's choice, 2026-11-16: "the rocket spawns on it and the mod
+/// The sled as a launch site (Rhen's choice, 2026-11-16: "the rocket spawns on it and the mod
 /// carries it up the track").
 ///
 /// How it plays:
@@ -44,11 +44,11 @@ namespace LaunchCatapult;
 ///
 /// Untested in game as of this writing.
 /// </summary>
-internal static class Sled
+internal static partial class Sled
 {
     public const string SiteId = "Kilimanjaro Catapult";
     private const double CaptureRadius = 60.0;    // m from the deck point over the sled's start
-    // Where the craft is let go, and nothing after it. The owner's rule (2026-11-17): "after release the
+    // Where the craft is let go, and nothing after it. Rhen's rule (2026-11-17): "after release the
     // catapult shouldn't do anything". The release is one write of the track's velocity; from then on the
     // game's physics has the craft and the mod never touches it again.
     //
@@ -56,7 +56,7 @@ internal static class Sled
     // track is steepest. The alignment's own release chainage (where 650 m/s is reached) comes 280 m
     // earlier, and the track is still curving upward there, 22.8 degrees on its way to 25.8. Let go at
     // that point a craft flies straight on while the rail rises into its path: it was 13 m below the
-    // rail a second later (owner: "it's supposed to pull a few gs and go up but it flies through the
+    // rail a second later (Rhen: "it's supposed to pull a few gs and go up but it flies through the
     // rails instead"). Earlier tries papered over this with a mod-flown arc after release, first a
     // free-fall one, then a 3 g pull-up; both are gone. From the top of the pull-up the track only falls
     // away: a free-falling craft is 0.4 m clear of the rail line after 0.1 s, 2.5 m after 0.25 s and
@@ -77,7 +77,7 @@ internal static class Sled
     private static double _startLen, _accelEndLen, _releaseLen, _stopLen;
     private static double _releaseSpeed, _accel, _brake, _deckTop, _releaseSlopeDeg;
     // The release speed is the player's choice (2026-12-09: players' craft broke up at the design speed, and the
-    // owner asked for "a slider to adjust power at launch"). The track's design speed is the most; the least is
+    // Rhen asked for "a slider to adjust power at launch"). The track's design speed is the most; the least is
     // the slowest an unpowered craft can be let go at and still fly clear of the track (MinSafeSpeed). The
     // acceleration follows from it over the same stretch of track: 4 g at 650 m/s, 0.85 g at 300.
     private static double _designSpeed, _minSpeed;
@@ -114,6 +114,14 @@ internal static class Sled
     public static Vehicle? Held => _held;
     public static string StatusLine => _status;
     public static void RequestLaunch() => _launchRequested = true;
+
+    /// <summary>When Launch was pressed and the run is waiting on the gear (NaN: not waiting), and the longest wait, s.</summary>
+    private static double _launchWaitSince = double.NaN;
+    private const double LaunchWaitMax = 20.0;
+    private static bool _gearWarned;
+    /// <summary>Since when the held craft's gear has read as stowed (NaN: not stowed), and how long it must before a launch, s.</summary>
+    private static double _stowedSince = double.NaN;
+    private const double StowedSettle = 2.0;
     internal static Vehicle? Watched => _watch;
     internal static Celestial? Earth => _earth;
 
@@ -464,7 +472,7 @@ internal static class Sled
                          $"{Math.Asin(Math.Clamp(double3.Dot(nose, rl), -1, 1)) * 180 / Math.PI:F1} deg left of the rail, {ps.Props.Situation}");
             }
         }
-        // A new craft at a catapult that has been used (owner, 2026-11-25: "can you also make the catapult
+        // A new craft at a catapult that has been used (Rhen, 2026-11-25: "can you also make the catapult
         // automatically reset and clear the area when it has already been used?"). Three things may be in its way:
         // a craft still held on the sled that was never launched, the sled itself away up the track after a
         // launch, and whatever is lying about from before. The first is recovered here, the other two just below.
@@ -480,6 +488,18 @@ internal static class Sled
                 _phase = Phase.Waiting;
                 _launchRequested = false;
             }
+        }
+        // The held craft was destroyed on the sled (Concordia on its wheels, 2026-12-09): nothing calls this for it any
+        // more, so the sled stood frozen halfway up with its last status. It is let go here, on the next craft's or
+        // wreck's step; the sled runs on to the end of its motion and comes back as after a launch.
+        if (_held is { IsDisposed: true } lost)
+        {
+            Log.Warn($"sled: '{lost.Id}' was lost on the sled ({_status})");
+            _status = $"Lost {lost.Id} on the sled";
+            _held = null;
+            _phase = Phase.Waiting;
+            _launchRequested = false;
+            _launchWaitSince = double.NaN;
         }
         if (_held is null)
         {
@@ -515,7 +535,13 @@ internal static class Sled
             _held = v;
             _phase = Phase.Armed;
             _launchRequested = false;
+            _launchWaitSince = double.NaN;
+            _stowedSince = _lie.Stowed ? _now - StowedSettle : double.NaN;      // stowed from the start: no wait
             Log.Info($"sled: picked up '{v.Id}' {(at - p0).Length():F0} m from the start; centre of mass {_belly:F2} m above its lowest side");
+            // Always on its pods and body, never on its wheels (Lie.Raise has why): the gear goes up now, and the
+            // craft settles lower as it does (the Armed step below follows it).
+            if (_lie.Gear > 0 && !_lie.Stowed && Lie.Raise(v))
+                Log.Info($"sled: raising the landing gear of '{v.Id}' for the run");
         }
         if (v != _held) return;
         // The game took the craft off rails last frame (engines, SAS, an animation...): count it.
@@ -535,16 +561,43 @@ internal static class Sled
                     Log.Info($"sled: the craft's centre of mass is now {now.Belly:F2} m above its lowest side (was {_lie.Belly:F2})" +
                              (now.Gear > 0 ? $", landing gear {(now.Stowed ? "stowed" : "down")}" : ""));
                 _lie = now;
+                if (!now.Stowed) _stowedSince = double.NaN;
+                else if (double.IsNaN(_stowedSince)) _stowedSince = _now;
+                if (now.Gear > 0 && !now.Stowed && Lie.Raise(v))
+                    Log.Info($"sled: the landing gear of '{v.Id}' was lowered on the sled; raising it again");
             }
             double ease = 0.5 * Math.Clamp(simStep.DeltaTime, 0.0, 0.1);
             _belly += Math.Clamp(_lie.Belly - _belly, -ease, ease);
         }
+        else if (_phase == Phase.Running && _now >= _lieNext)
+        {
+            // gear lowered during the run: straight back up (the craft is not lowered or raised for it mid-run)
+            _lieNext = _now + 0.25;
+            if (_lie.Gear > 0 && Lie.Raise(v) && !_gearWarned && (_gearWarned = true))
+                Log.Warn($"sled: the landing gear of '{v.Id}' was lowered during the run, {_now - _t0:F1} s in; raising it again");
+        }
         if (_phase == Phase.Armed && _launchRequested)
         {
-            _phase = Phase.Running;
-            _t0 = simStep.NextTime.Seconds();
-            _launchRequested = false;
-            Log.Info($"sled: launch, '{v.Id}'");
+            // Launch waits for the gear to be stowed and the craft to have settled onto its pods and body, so
+            // the run never starts on wheels. Twenty seconds at most: a gear that never reads as stowed (a
+            // broken one) does not keep the craft on the sled for ever.
+            // Stowed for a moment, not just this frame: launched 1.3 s after the gear read as stowed, Concordia was
+            // off rails for 53 frames at the start of the run (2026-12-09); with the gear up from the start, none.
+            bool gearUp = _lie.Gear == 0 || !Lie.CanRaise || _lie.Stowed && _now - _stowedSince >= StowedSettle;
+            bool settled = Math.Abs(_lie.Belly - _belly) < 0.02;
+            if (double.IsNaN(_launchWaitSince)) _launchWaitSince = _now;
+            bool tooLong = _now - _launchWaitSince > LaunchWaitMax;
+            if ((gearUp && settled) || tooLong)
+            {
+                if (tooLong && !(gearUp && settled))
+                    Log.Warn($"sled: launching '{v.Id}' after {LaunchWaitMax:F0} s with its landing gear {(gearUp ? "up but the craft not settled" : "not stowed")}");
+                _phase = Phase.Running;
+                _t0 = simStep.NextTime.Seconds();
+                _launchRequested = false;
+                _launchWaitSince = double.NaN;
+                _gearWarned = false;
+                Log.Info($"sled: launch, '{v.Id}'");
+            }
         }
         double tau = _phase == Phase.Running ? _now - _t0 : 0.0;
         Motion(tau, out double length, out double speed, out bool released, out _);
@@ -570,7 +623,9 @@ internal static class Sled
         {
             ps.UpdateFromSurface(simStep.NextTime, _earth!, com, body2Ccf, Situation.Landed);
             if (ccf) ps.Kinematic.VelocityPhys = vel - ps.Origin.VelocityBub;      // so the speed read-outs show the run
-            _status = _phase == Phase.Armed ? $"Holding {v.Id}" : $"{speed:F0} m/s, {length - _startLen:F0} of {_releaseLen - _startLen:F0} m";
+            _status = _phase == Phase.Armed
+                ? $"Holding {v.Id}"   // LAUNCH underlined while the run waits for the gear (SledPanel)
+                : $"{speed:F0} m/s    {length - _startLen:F0} / {_releaseLen - _startLen:F0} m";
             return;
         }
         // release: one last write, off rails, with the track's velocity
@@ -655,7 +710,7 @@ internal static class Sled
                 // While a craft is on the deck the sled is drawn under the craft as the game draws it this
                 // frame, not where the sled's own clock puts it. The craft's state is written for the next
                 // physics step, and what is on screen can be a step behind: at 650 m/s that is metres, and
-                // the craft seemed to slide about on the deck (owner 2026-11-16: "the vehicle appears to
+                // the craft seemed to slide about on the deck (Rhen 2026-11-16: "the vehicle appears to
                 // not be attached to the sled"). The craft's drawn position is projected onto the path.
                 if (_held is { } held && _onSled)
                 {
@@ -707,38 +762,5 @@ internal static class Sled
         }
     }
 
-    // ------------------------------------------------------------------ the window
-    public static void Gui()
-    {
-        if (!Ready) return;
-        // Shown while the sled holds or runs, and whenever the flown craft is within 20 km of the site, so
-        // the collision view can be switched on near the track.
-        bool near = false;
-        if (Program.ControlledVehicle is { } cv && cv.Parent == _earth)
-        {
-            Frame(_startLen, out double3 p0, out _, out _, out _);
-            near = (_earth!.GetPositionCceFromEcl(cv.GetPositionEcl()).Transform(_earth.GetCce2Ccf()) - p0).Length() < 20000.0;
-        }
-        if (_held is null && double.IsNaN(_t0) && !near && !ColliderView.On) return;
-        if (ImGui.Begin("Catapult", ImGuiWindowFlags.AlwaysAutoResize))
-        {
-            ImGui.Checkbox("Show collisions", ref ColliderView.On);
-            if (_status.Length > 0) ImGui.Text(_status);
-            if (_cleared.Length > 0) ImGui.Text(_cleared);
-            if (_phase == Phase.Armed)
-            {
-                float speed = (float)_releaseSpeed;
-                if (ImGui.SliderFloat("Release speed m/s", ref speed, (float)_minSpeed, (float)_designSpeed, "%.0f"))
-                {
-                    ApplySpeed(Math.Round(speed / 10.0) * 10.0);
-                    ChosenSpeed = _releaseSpeed;
-                    EditorGhost.SaveSetting();
-                }
-                ImGui.Text($"Release at {_releaseSpeed:F0} m/s, {_releaseSlopeDeg:F0} deg up, after {_releaseSpeed / _accel:F1} s at {_accel / 9.80665:F1} g");
-                ImGui.TextDisabled($"Below {_minSpeed:F0} m/s a craft without thrust falls back onto the track.");
-                if (ImGui.Button("Launch")) _launchRequested = true;
-            }
-        }
-        ImGui.End();
-    }
+    // the panel: SledPanel.cs
 }
