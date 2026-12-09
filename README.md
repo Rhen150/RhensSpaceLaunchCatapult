@@ -1,6 +1,15 @@
-# Rhen's Space Launch Catapult
+# Rhenium Aerospace Launch Facilities
+
+An electromagnetic launch catapult on Kilimanjaro and a military-style airfield at the Cape. Rhenium Aerospace is the label Rhen (GitHub [Rhen150](https://github.com/Rhen150)) publishes his Kitten Space Agency mods under.
 
 By Rhen (GitHub [Rhen150](https://github.com/Rhen150)). The mod's id in KSA and StarMap is `LaunchCatapult`.
+
+## Launching from the catapult
+
+Pick the launch site "Kilimanjaro Catapult". The craft is laid on the sled, and the Catapult window shows a
+**Release speed** slider and a Launch button. The highest speed is 650 m/s at 4 g. A slower release is gentler on
+the craft: 300 m/s takes 0.85 g. The slider's lowest speed is the slowest at which a craft without thrust still
+flies clear of the track. The speed you pick is kept for the next launch.
 
 A Kitten Space Agency mod: an electromagnetic launch-assist catapult that
 accelerates a rocket on a sled up a mountainside before it flies on its own

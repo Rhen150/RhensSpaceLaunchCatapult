@@ -8,7 +8,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <!-- LightPoints.cs fills Vulkan structures through pointers. -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <!-- No build-machine path inside the DLL: it ships in the public Cape airfield package (2026-12-08). -->

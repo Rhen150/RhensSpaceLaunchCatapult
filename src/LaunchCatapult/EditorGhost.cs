@@ -103,7 +103,7 @@ internal static class EditorGhost
         if (!_loadTried)
         {
             _loadTried = true;
-            LoadSetting();
+            ReadSettings();
             Load();
         }
         Window(viewport);
@@ -150,6 +150,17 @@ internal static class EditorGhost
         ImGui.End();
     }
 
+    private static bool _settingsRead;
+
+    /// <summary>Reads the settings file once. The catapult calls it too, for its release speed, and before it
+    /// writes the file, so a write from flight never puts back the editor sled's default.</summary>
+    internal static void ReadSettings()
+    {
+        if (_settingsRead) return;
+        _settingsRead = true;
+        LoadSetting();
+    }
+
     private static void LoadSetting()
     {
         try
@@ -159,6 +170,9 @@ internal static class EditorGhost
             {
                 string[] f = line.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
                 if (f.Length == 2 && f[0] == "editor_sled") On = f[1] != "0";
+                if (f.Length == 2 && f[0] == "release_speed_mps"
+                    && double.TryParse(f[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double v))
+                    Sled.ChosenSpeed = v;
             }
         }
         catch (Exception e)
@@ -167,11 +181,13 @@ internal static class EditorGhost
         }
     }
 
-    private static void SaveSetting()
+    internal static void SaveSetting()
     {
+        ReadSettings();
         try
         {
-            File.WriteAllText(SettingsPath, $"# LaunchCatapult mod settings\neditor_sled {(On ? 1 : 0)}\n");
+            string speed = double.IsNaN(Sled.ChosenSpeed) ? "" : $"release_speed_mps {Sled.ChosenSpeed.ToString("F0", System.Globalization.CultureInfo.InvariantCulture)}\n";
+            File.WriteAllText(SettingsPath, $"# LaunchCatapult mod settings\neditor_sled {(On ? 1 : 0)}\n{speed}");
         }
         catch (Exception e)
         {

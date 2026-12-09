@@ -16,7 +16,7 @@ namespace LaunchCatapult;
 /// 2. A craft that is landed within <see cref="CaptureRadius"/> of the sled's start is picked up: laid
 ///    on the sled's deck, nose along the track, and held there.
 /// 3. The catapult window's Launch button starts the run. The sled accelerates at a constant rate
-///    (about 4 g) to the release speed (650 m/s), holds it to the top of the track's pull-up, and lets
+///    to the release speed the player set in the window (up to 650 m/s, at 4 g), holds it to the top of the track's pull-up, and lets
 ///    the craft go there along the track. From there the game's own physics flies it and the mod does
 ///    nothing more to it.
 /// 4. The empty sled brakes to the end of the track, waits, and goes back to the start.
@@ -76,6 +76,13 @@ internal static class Sled
     private static double[] _len = [];            // true distance along the path to each point
     private static double _startLen, _accelEndLen, _releaseLen, _stopLen;
     private static double _releaseSpeed, _accel, _brake, _deckTop, _releaseSlopeDeg;
+    // The release speed is the player's choice (2026-12-09: players' craft broke up at the design speed, and the
+    // owner asked for "a slider to adjust power at launch"). The track's design speed is the most; the least is
+    // the slowest an unpowered craft can be let go at and still fly clear of the track (MinSafeSpeed). The
+    // acceleration follows from it over the same stretch of track: 4 g at 650 m/s, 0.85 g at 300.
+    private static double _designSpeed, _minSpeed;
+    /// <summary>The release speed the player picked, m/s; NaN for the track's design speed. Kept in the settings file.</summary>
+    internal static double ChosenSpeed = double.NaN;
     // The sled's units, front to back as in the file: static object id, the unit's middle ahead of the
     // sled's middle, and its two bogies from the unit's middle (m).
     private static readonly List<(string Id, double Offset, double Rear, double Front)> Units = new();
@@ -224,7 +231,10 @@ internal static class Sled
             }
         }
         _releaseSlopeDeg = Math.Asin(steepest) * 180.0 / Math.PI;
-        _brake = _releaseSpeed * _releaseSpeed / (2.0 * (_stopLen - _releaseLen));
+        _designSpeed = _releaseSpeed;
+        _minSpeed = MinSafeSpeed();
+        EditorGhost.ReadSettings();
+        ApplySpeed(double.IsNaN(ChosenSpeed) ? _designSpeed : ChosenSpeed);
 
         // The launch site: a landmark with no static object, at the sled's start.
         CelestialTemplate template = earth.BodyTemplate;
@@ -263,8 +273,53 @@ internal static class Sled
         Log.Info($"collider angle check: length axis ({cx.X:F3}, {cx.Y:F3}, {cx.Z:F3}), height axis ({cz.X:F3}, {cz.Y:F3}, {cz.Z:F3})");
         Log.Info($"sled ready: {_accel / 9.80665:F2} g for {_releaseSpeed / _accel:F1} s over {_accelEndLen - _startLen:F0} m to {_releaseSpeed:F0} m/s, " +
                  $"held for {_releaseLen - _accelEndLen:F0} m to the top of the pull-up, release at {_releaseSlopeDeg:F1} deg; " +
+                 $"release speed {_minSpeed:F0} to {_designSpeed:F0} m/s (the least an unpowered craft clears the track at); " +
                  $"brakes at {_brake / 9.80665:F1} g over {_stopLen - _releaseLen:F0} m; " +
                  $"sled: {Units.Count(u => StaticObject.Find(u.Id) is not null)} of {Units.Count} units loaded; launch site '{SiteId}' added");
+    }
+
+    /// <summary>Sets the release speed, and the acceleration and braking that go with it over the fixed
+    /// stretches of track. Only while the sled is at its start: the run's timing is worked out from these.</summary>
+    private static void ApplySpeed(double v)
+    {
+        _releaseSpeed = Math.Clamp(v, _minSpeed, _designSpeed);
+        _accel = _releaseSpeed * _releaseSpeed / (2.0 * (_accelEndLen - _startLen));
+        _brake = _releaseSpeed * _releaseSpeed / (2.0 * (_stopLen - _releaseLen));
+    }
+
+    /// <summary>
+    /// The slowest release speed, in steps of 10 m/s, at which a craft let go at the release point with no thrust
+    /// and no drag stays clear of the track: its underside never more than half a metre below the deck line,
+    /// which leaves the half metre to the top of the guideway trough (the deck is 3.25 m over the guideway
+    /// underside, the trough's top 2.2 m). Followed under gravity until it is past the end of the track. A
+    /// craft with its engines burning does better; this is the floor for one that is only thrown.
+    /// </summary>
+    private static double MinSafeSpeed()
+    {
+        const double Margin = -0.5, Dt = 0.01;
+        Chord(_releaseLen, -BogieDefault, BogieDefault, out double3 r0, out double3 f0, out _, out double3 n0);
+        for (double v = 100.0; v < _designSpeed; v += 10.0)
+        {
+            double3 p = r0 + n0 * (_deckTop + DeckClearance), vel = f0 * v;
+            double along = _releaseLen, worst = double.MaxValue;
+            for (double t = 0.0; t < 120.0; t += Dt)
+            {
+                double r = p.Length();
+                vel -= p / r * (9.80665 * Math.Pow(_earth!.MeanRadius / r, 2) * Dt);
+                p += vel * Dt;
+                for (int k = 0; k < 3; k++)
+                {
+                    Chord(along, -BogieDefault, BogieDefault, out double3 cp, out double3 cf, out _, out _);
+                    along += double3.Dot(p - cp, cf);
+                }
+                if (along >= _len[^1] - 10.0) break;
+                Chord(along, -BogieDefault, BogieDefault, out double3 rp, out _, out _, out double3 rn);
+                worst = Math.Min(worst, double3.Dot(p - rp, rn) - _deckTop);
+                if (worst < Margin) break;
+            }
+            if (worst >= Margin) return v;
+        }
+        return _designSpeed;
     }
 
     // ------------------------------------------------------------------ the path
@@ -672,7 +727,15 @@ internal static class Sled
             if (_cleared.Length > 0) ImGui.Text(_cleared);
             if (_phase == Phase.Armed)
             {
+                float speed = (float)_releaseSpeed;
+                if (ImGui.SliderFloat("Release speed m/s", ref speed, (float)_minSpeed, (float)_designSpeed, "%.0f"))
+                {
+                    ApplySpeed(Math.Round(speed / 10.0) * 10.0);
+                    ChosenSpeed = _releaseSpeed;
+                    EditorGhost.SaveSetting();
+                }
                 ImGui.Text($"Release at {_releaseSpeed:F0} m/s, {_releaseSlopeDeg:F0} deg up, after {_releaseSpeed / _accel:F1} s at {_accel / 9.80665:F1} g");
+                ImGui.TextDisabled($"Below {_minSpeed:F0} m/s a craft without thrust falls back onto the track.");
                 if (ImGui.Button("Launch")) _launchRequested = true;
             }
         }
